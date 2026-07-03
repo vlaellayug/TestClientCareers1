@@ -24,9 +24,9 @@
       },
       "HappyDance.ContentBlocks": {
         "type": "Direct",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "jYzXEe7BMI2Xz35XoNFXUTh4kN75SoD7M0yAE2hAFoleU5MG4VBK1yMTJFfF0htWueDFv8qeaH6ysAh48KqVlw=="
+        "requested": "[1.0.5, )",
+        "resolved": "1.0.5",
+        "contentHash": "AjpZTD67b/VE7VbSzjz/wfeJI4SplQaKZPp+4j+1FUG6/4ewFQh17pAsEjHfhzS1Ls5B4wWcJ1CrouewN8WifQ=="
       },
       "Microsoft.AspNetCore.Authentication.MicrosoftAccount": {
         "type": "Direct",
