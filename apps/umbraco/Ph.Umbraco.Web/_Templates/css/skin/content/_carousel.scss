@@ -1,0 +1,37 @@
+/* Table of Contents
+==================================================
+
+    #Spacing
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#Spacing
+========================================================================== */
+
+.section-carousel {
+    margin: $global-spacing-sm 0;
+    @include media-breakpoint-up(lg) {
+        margin: $global-spacing 0;
+    }
+    img {
+        @include media-breakpoint-down(lg) {
+            margin-bottom: 1rem;
+        }
+    }
+
+    .swiper-carousel {
+        @include media-breakpoint-up(lg) {
+            padding-left: 40px;
+            padding-right: 40px;
+        }
+    }
+    .swiper-button-prev, 
+    .swiper-button-next {
+        display: none;
+        @include media-breakpoint-up(lg) {
+            display: block;
+        }
+    }
+}

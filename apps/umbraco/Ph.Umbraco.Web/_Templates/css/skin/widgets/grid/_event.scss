@@ -1,0 +1,20 @@
+.card-event {
+    margin-bottom: 1.5rem;
+    .event-meta {
+        margin-bottom: 0.875rem;
+        @include media-breakpoint-up(lg) {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+    }
+    .event-meta-item {
+        strong {
+            @include media-breakpoint-up(lg) {
+                display: block;
+            }
+        }
+    }
+}

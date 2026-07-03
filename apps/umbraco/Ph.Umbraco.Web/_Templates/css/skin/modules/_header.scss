@@ -1,0 +1,260 @@
+/* Table of Contents
+==================================================
+
+    #Body spacing to accommodate header
+    #Header General
+    #Header Toggle
+    #Logo
+    #Header Saved
+    #Nav
+    #Misc
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#Body spacing to accommodate header
+========================================================================== */
+
+body {
+    @include media-breakpoint-down(lg) {
+        padding-top: 82px;
+    }
+}
+
+/* ==========================================================================
+#Header General
+========================================================================== */
+.header {
+    position: relative;
+    top: 0;
+    padding: 1rem 0;
+    z-index: $zindex-fixed;
+    background-color: $primary;
+
+    @include media-breakpoint-down(lg) {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 82px;
+        transition: height 0.5s ease-in;
+    }
+
+    @include media-breakpoint-up(lg) {
+        @supports (position: sticky) {
+            position: sticky;
+        }
+    }
+
+    &.is-open {
+
+        @include media-breakpoint-down(lg) {
+            height: 100vh;
+            margin-bottom: 0;
+            overflow-y: auto;
+            background: $primary;
+        }
+    }
+    
+    &-simple {
+        display: flex;
+        align-items: center;
+        @include media-breakpoint-up(lg) {
+            padding: 1.5rem 0;
+        }
+    }
+}
+
+/* ==========================================================================
+#Header Toggle
+========================================================================== */
+
+.btn.header-toggle {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    width: 50px;
+    height: 50px;
+    color: $white;
+    background-color: transparent;
+    box-shadow: none;
+
+    &:hover,
+    &:focus,
+    &:active {
+        color: $white;
+    }
+
+    .icon-sprite {
+        display: block;
+        width: 24px;
+        height: 24px;
+    }
+
+    .is-open {
+        display: none;
+    }
+
+    &[aria-expanded="true"] {
+        .is-collapsed {
+            display: none;
+        }
+
+        .is-open {
+            display: block;
+        }
+    }
+}
+
+/* ==========================================================================
+#Logo
+========================================================================== */
+
+.logo {
+    display: inline-block;
+
+    img {
+        @include media-breakpoint-down(lg) {
+            width: auto;
+            height: 35px;
+        }
+    }
+}
+
+/* ==========================================================================
+#Header Saved
+========================================================================== */
+
+.header-saved {
+    &-link {
+        position: relative;
+        padding: 0 5px;
+        color: $navbar-dark-color;
+        @include media-breakpoint-down(lg) {
+            display: inline-block;
+            margin: 1rem 0;
+        }
+        @include media-breakpoint-up(lg) {
+            display: inline-block;
+            margin-right: 1rem;
+        }
+        &:hover,
+        &:focus {
+            color: $navbar-dark-hover-color;
+        }
+    }
+
+    .icon-sprite {
+        width: 24px;
+        height: 24px;
+    }
+
+    .badge {
+        position: absolute;
+        top: -5px;
+        right: -7px;
+        background-color: $danger;
+    }
+}
+
+/* ==========================================================================
+#Header Lang
+========================================================================== */
+.header-lang {
+    .btn-link {
+        color: $navbar-dark-color;
+        &:hover,
+        &:focus {
+            color: $navbar-dark-hover-color;
+        }
+    }
+}
+
+/* ==========================================================================
+#Nav
+========================================================================== */
+.navbar {
+
+    .nav-item:not(.header-lang) {
+
+        &:hover,
+        &:active,
+        &:focus {
+            >.dropdown-menu {
+                @include media-breakpoint-up(lg) {
+                    display: block;
+                }
+            }
+        }
+    }
+
+    .btn-sm {       
+        @include media-breakpoint-down(lg) {
+            width: 100%;
+        }
+    }
+
+    .dropdown-toggle {
+        &:after {
+            content: "";
+            display: inline-block;        
+            margin-left: .25rem;
+            width: 16px;
+            height: 12px;
+            vertical-align: middle;
+            border: 0;
+            background-image: escape-svg($caret-indicator);
+            background-repeat: no-repeat;
+            background-position: right center;
+            background-size: 16px 12px;
+        }
+        &.btn {
+            display: flex;
+            align-items: center;
+            width: calc(100% - 1.5rem);
+            @include media-breakpoint-up(lg) {
+                width: auto;
+            }
+            &:after {
+                margin-left: auto;
+                @include media-breakpoint-up(lg) {
+                    margin-left: .25rem;
+                }
+            }
+        }
+    }
+
+    &.navbar-dark {
+        .btn-outline-secondary {
+            color: $white;
+        }
+    }
+
+    .dropdown-menu {
+        @include media-breakpoint-down(lg) {
+            background: none;
+
+            .dropdown-item {
+                color: $navbar-dark-color;
+
+                &:hover,
+                &:focus,
+                &:active {
+                    background: none;
+                }
+            }
+        }
+    }
+}
+
+.navbar-nav {
+    @include media-breakpoint-down(lg) {
+        padding: 2rem 0;
+    }
+
+    @include media-breakpoint-up(lg) {
+        align-items: center;
+    }
+}

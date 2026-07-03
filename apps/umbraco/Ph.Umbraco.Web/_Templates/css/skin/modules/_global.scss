@@ -1,0 +1,67 @@
+/* Table of Contents
+==================================================
+
+    #View All Button
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#View All Button
+========================================================================== */
+
+.view-all {
+    text-align: center;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999999999999;
+}
+
+#js-consent-modal .modal-content, .embed-video-no-consent {
+    background: #F0F0F0;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    margin: auto;
+
+    svg {
+        text-align: center;
+        margin: auto;
+        width: 24px;
+        height: 24px;
+        margin-bottom: 1rem;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+}
+
+.embed-video-no-consent {
+    margin-top: 1rem;
+}
+
+.modal-close {
+	position: absolute;
+	top: 1rem;
+	right: 2rem;
+	background: none;
+	border: 0;
+	color: white;
+
+	svg {
+		width: 20px;
+		height: 20px;
+	}
+}

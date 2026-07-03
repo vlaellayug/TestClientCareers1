@@ -1,0 +1,45 @@
+﻿
+.welcome-dashboard a {
+    text-decoration: underline;
+    text-decoration-color: #aaa;
+    text-underline-offset:2px;
+    color:#000;
+}
+
+    .welcome-dashboard a:hover {
+        text-decoration-color: #2bc37c;
+        color: var(--uui-palette-space-cadet);
+    }
+
+.welcome-dashboard ul.bullet-list li {
+    margin: 10px;
+}
+
+.welcome-dashboard .alert a {
+    color: white;
+}
+
+    .welcome-dashboard .alert a:hover {
+        color: white;
+    }
+
+.welcome-dashboard .heading-happydance {
+    margin-top: 0;
+    background-color: var(--uui-palette-space-cadet);
+    color: #fff;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+    .welcome-dashboard .heading-happydance .logo {
+        float: right;
+        height: 40px
+    }
+
+.welcome-dashboard .media-heading a {
+    text-decoration:none;
+}
+
+.welcome-dashboard .media p {
+    color:#666;
+}

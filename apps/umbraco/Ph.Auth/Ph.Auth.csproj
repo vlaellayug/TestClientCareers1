@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<PackageReference Include="AspNet.Security.OAuth.Okta" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.MicrosoftAccount" />
+		<PackageReference Include="Microsoft.Identity.Web" />
+		<PackageReference Include="Umbraco.Cms" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.BasePackage\Ph.BasePackage.csproj" />
+	</ItemGroup>
+</Project>

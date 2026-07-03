@@ -1,0 +1,31 @@
+using Ph.BasePackage.DataAnnotations;
+using Ph.BasePackage.Helpers;
+using Ph.Rest;
+
+namespace Ph.Ats.{Ats}
+{
+    /// <summary>
+    /// Configuration for the {ServiceName} ATS integration.
+    /// </summary>
+    public sealed class {Ats}Config : IRestConfig{API_KEY_INTERFACE}
+    {
+        /// <summary>
+        /// The name of the section in appSettings (under "PhCreative").
+        /// </summary>
+        public const string ConfigSectionName = "{Section}";
+
+        public string ServiceName => "{ServiceName}";
+
+        /// <summary>
+        /// Base URL of the {ServiceName} API.
+        /// </summary>
+        [NotEmptyUri]
+        public Uri ApiBaseUri { get; set; } = UriHelper.EmptyUri;
+
+        // {API_KEY_PROPERTY} Include only when auth = ApiKey
+        /// <summary>
+        /// API key used to authenticate requests.
+        /// </summary>
+        public string? ApiKey { get; set; }
+    }
+}

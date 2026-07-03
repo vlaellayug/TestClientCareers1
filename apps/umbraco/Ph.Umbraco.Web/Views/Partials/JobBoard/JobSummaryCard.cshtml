@@ -1,0 +1,19 @@
+﻿@using Ph.Jobs.Contracts
+@inherits UmbracoViewPage<AzureJobResult>
+
+<div class="card card-job" data-id="@Model.Id">
+    <div class="card-body">
+        <h2 class="card-title"><a class="stretched-link js-view-job" href="@Model.Url(Umbraco.CultureDictionary.Culture.Name)">@Model.Title</a></h2>
+
+        <partial name="JobBoard/JobSaveButtons" model="@Model" />
+
+        <ul class="list-inline job-meta">
+            <li umb-if="Model.HasLocation" class="list-inline-item">
+                <svg-icon name="map-marker"></svg-icon> @Model.LocationDisplay
+            </li>
+            <li umb-if="Model.HasTeam" class="list-inline-item">
+                <svg-icon name="briefcase"></svg-icon> @Model.TeamDisplay
+            </li>
+        </ul>
+    </div>
+</div>

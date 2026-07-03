@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<PackageReference Include="Google.Cloud.Talent.V4" />
+		<PackageReference Include="Protobuf.System.Text.Json" />
+		<PackageReference Include="Umbraco.Cms" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.BasePackage\Ph.BasePackage.csproj" />
+		<ProjectReference Include="..\Ph.Import.Core\Ph.Import.Core.csproj" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+{
+  "javascript": [
+    "~/App_Plugins/Ph.Dashboard.Scripts/ph.Scripts.Resources.js",
+    "~/App_Plugins/Ph.Dashboard.Scripts/ph.Scripts.Controller.js"
+  ],
+  "css": [
+    "~/App_Plugins/Ph.Dashboard.Scripts/ph.Scripts.css"
+  ]
+}

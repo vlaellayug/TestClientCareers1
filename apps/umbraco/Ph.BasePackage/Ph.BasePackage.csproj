@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Azure.Core.Spatial" />
+		<PackageReference Include="Schema.NET.Pending" />
+		<PackageReference Include="Umbraco.Cms" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.Video\Ph.Video.csproj" />
+	</ItemGroup>
+</Project>

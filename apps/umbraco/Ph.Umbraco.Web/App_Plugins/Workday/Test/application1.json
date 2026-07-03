@@ -1,0 +1,119 @@
+{
+	"job_id": "R-00015",
+    "candidate": {
+        "first_name": "Joseph",
+        "last_name": "Smith",
+        "email_address": "jpsmith99@gmail.com",
+        "phone_number": "07777888999",
+		"phone_type": "d691375437c848aea9d5b0874353bfd7",
+		"phone_code": "GBR_44",
+        "location": {
+            "city": "Manchester",
+            "country": "GBR",
+            "post_code": "M1 1AD"
+        },
+        "social_links": [
+            {
+                "url": "https://www.linkedin.com/josmith"
+            }
+        ],
+        "work_experience": [
+            {
+                "job_title": "Web Developer",
+                "company": "Pendulum",
+                "location": "Liverpool",
+                "currently_work_here": true,
+                "from": "2025-08",
+                "to": "2025-08",
+                "description": "I worked as a web developer"
+            }
+        ],
+        "education_experience": [
+            {
+                "school_name": "University of Life",
+                "degree": "13aaf6ceb1e2445b9c18923a8539dc23",
+                "field_of_study": "4dc3d959b8bf4fc4bf49fa7f0eefc606",
+                "grade_average": "honours"
+            }
+        ]
+    },
+    "attachments": [
+        {
+            "name": "Technical-Aberdeen.pdf",
+            "data": "JVBERi0xLjcN=",
+            "type": "CV",
+            "content_type": "application/pdf"
+        }
+    ],
+    "screening_questionnaires": [
+        {
+            "questionnaire_id": "1832a6cbca1b100bb62fbf63e7a90000",
+            "answers": [
+                {
+                    "question_id": "1832a6cbca1b100bb6f2f69bd5f60000",
+                    "type": "TEXT",
+                    "order": "a",
+                    "answer": "dasdsadsadsad"
+                },
+                {
+                    "question_id": "1832a6cbca1b100bb6f2f73584e40000",
+                    "type": "NUMERIC",
+                    "order": "b",
+                    "answer": 12
+                },
+                {
+                    "question_id": "1832a6cbca1b100bb6f2f73584e40001",
+                    "type": "MULTIPLE_CHOICE_SINGLE_SELECT",
+                    "order": "c",
+                    "answer": "1832a6cbca1b100bb680dc206d7c0003"
+                },
+                {
+                    "question_id": "1832a6cbca1b100bb6f2f73584e40002",
+                    "type": "MULTIPLE_CHOICE_MULTI_SELECT",
+                    "order": "d",
+                    "answer": [
+                        "1832a6cbca1b100bb6a0d40bf54c0003",
+                        "1832a6cbca1b100bb6a0d2d86f6e0001",
+                        "1832a6cbca1b100bb6a0d23e98f70001"
+                    ]
+                },
+                {
+                    "question_id": "1832a6cbca1b100bb6f2f7cf21270000",
+                    "type": "DATE",
+                    "order": "e",
+                    "answer": "2025-06-15"
+                },
+                {
+                    "question_id": "1832a6cbca1b100bb6f2f7cf21270002",
+                    "type": "MULTIPLE_CHOICE_SINGLE_SELECT",
+                    "order": "g",
+                    "answer": "1832a6cbca1b100bb6d049354ab40001"
+                },
+                {
+                    "question_id": "1832a6cbca1b100bb6f2f868c8640000",
+                    "type": "MULTIPLE_CHOICE_MULTI_SELECT",
+                    "order": "h",
+                    "answer": [
+                        "1832a6cbca1b100bb6f27a3645df0001",
+                        "1832a6cbca1b100bb6f2799c97730001",
+                        "1832a6cbca1b100bb6f27902ab260000"
+                    ]
+                }
+            ]
+        },
+        {
+            "questionnaire_id": "33c955fcc9800189327530727e0b6022",
+            "answers": [
+                {
+                    "question_id": "33c955fcc9800126a40932727e0b6222",
+                    "type": "MULTIPLE_CHOICE_SINGLE_SELECT",
+                    "order": "b",
+                    "answer": "f2b055847b01109c599a0e8a283b3d61"
+                }
+            ]
+        }
+    ],
+    "gdpr_consent": {
+        "given": true
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "javascript": [
+    "~/App_Plugins/PhSeo/BackOffice/Scripts/Ph.Seo.Resources.js",
+    "~/App_Plugins/PhSeo/BackOffice/Scripts/Ph.BulkUpdate.Controller.js"
+  ],
+  "css": [
+    "~/App_Plugins/PhSeo/BackOffice/phseo.css"
+  ]
+}

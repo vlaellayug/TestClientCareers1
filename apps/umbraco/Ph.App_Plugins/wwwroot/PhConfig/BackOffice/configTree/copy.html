@@ -1,0 +1,45 @@
+<div ng-controller="Ph.Config.Copy.Controller as vm">
+
+    <form name="copyForm" val-form-manager>
+        <umb-editor-view>
+            <umb-editor-header name="'Copy Setting'" name-locked="true" hide-alias="true" hide-description="true" hide-icon="true">
+            </umb-editor-header>
+
+            <umb-editor-container class="form-horizontal">
+                <umb-box>
+                    <umb-box-header title="Copy {{vm.id}}"></umb-box-header>
+
+                    <umb-box-content>
+                        <p>
+                            Copy <strong>{{vm.id}}</strong> from <strong>{{vm.sourceEnvName}}</strong> to a different environment.
+                            The encrypted value is copied as-is; the encryption key is not required.
+                        </p>
+
+                        <p class="help-inline">
+                            If a setting with the same key already exists in the target environment, the copy is refused
+                            &mdash; delete the existing one first if you want to replace it.
+                        </p>
+
+                        <div class="control-group">
+                            <label class="control-label" for="config-copy-target">Target environment</label>
+                            <div class="controls">
+                                <select id="config-copy-target" ng-model="vm.targetEnv" required>
+                                    <option value="" disabled>Choose an environment…</option>
+                                    <option ng-repeat="opt in vm.targetOptions" ng-value="opt.code">{{opt.name}}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </umb-box-content>
+                </umb-box>
+            </umb-editor-container>
+
+            <umb-editor-footer>
+                <umb-editor-footer-content-right>
+                    <umb-button action="vm.close()" type="button" button-style="link" shortcut="esc" label="Close"></umb-button>
+                    <umb-button action="vm.copy()" type="button" button-style="primary" label="Copy" state="vm.saveButtonState" disabled="!vm.targetEnv || !vm.user"></umb-button>
+                </umb-editor-footer-content-right>
+            </umb-editor-footer>
+        </umb-editor-view>
+    </form>
+
+</div>

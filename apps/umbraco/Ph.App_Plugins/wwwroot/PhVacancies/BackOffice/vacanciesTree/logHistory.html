@@ -1,0 +1,108 @@
+﻿<div ng-controller="Ph.LogHistory.Controller as vm" class="ph-vacancies">
+
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+
+        <div class="umb-pane">
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon icon-calendar-alt"></span> Import Log History</h1>
+                    <p class="muted">Here you can view the historical import logs. First select a date and then click <strong>View</strong> to view the entire log for the time.</p>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-if="!vm.log">
+                <umb-box-content>
+
+                    <div class="dropdown-container">
+                        <label for="dateSelect"><strong>Date:</strong></label>
+                        <select id="dateSelect" ng-model="vm.selectedDate"
+                                ng-options="dateKey as (dateKey | date:'fullDate') for dateKey in vm.dateKeys">
+                            <option value="">-- Select a Date --</option>
+                        </select>
+                    </div>
+
+                    <!-- Entries Table: Visible only if a date is selected -->
+                    <div ng-if="vm.selectedDate">
+                        <h3>Import Log Entries for {{ vm.selectedDate | date:'fullDate' : 'UTC' }}</h3>
+                        <table class="table" ng-if="vm.logHistory[vm.selectedDate].length > 0">
+                            <thead>
+                                <tr>
+                                    <th>Started</th>
+                                    <th>Finished</th>
+                                    <th>Success</th>
+                                    <th>Warn</th>
+                                    <th>Error</th>
+                                    <th>Updated</th>
+                                    <th>Created</th>
+                                    <th>Deleted</th>
+                                    <th>Force</th>
+                                    <th>Run By</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Iterate over each entry for the selected date -->
+                                <tr ng-repeat="entry in vm.logHistory[vm.selectedDate]">
+                                    <td title="{{entry.DateStarted}}">{{ entry.DateStarted | date:'mediumTime' : 'UTC' }}</td>
+                                    <td title="{{entry.DateFinished}}">{{ entry.DateFinished | date:'mediumTime' : 'UTC' }}</td>
+                                    <td>
+                                        <span ng-class="{'text-success': entry.Success, 'text-error': !entry.Success}">
+                                            {{ entry.Success ? 'Yes' : 'No' }}
+                                        </span>
+                                    </td>
+                                    <td>{{ entry.Warnings }}</td>
+                                    <td>{{ entry.Errors }}</td>
+                                    <td>{{ entry.UpdateCount }}</td>
+                                    <td>{{ entry.CreatedCount }}</td>
+                                    <td>{{ entry.DeletedCount }}</td>
+                                    <td>{{ entry.Force ? 'Yes' : 'No' }}</td>
+                                    <td>{{ entry.User || 'System' }}</td>
+                                    <td>
+                                        <button class="btn btn-primary" ng-click="vm.getLogById(entry.Id)">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <!-- Message if there are no entries for the selected date -->
+                        <div class="alert alert-warning" ng-if="vm.logHistory[vm.selectedDate].length === 0">
+                            There are no log entries available for this date.
+                        </div>
+                    </div>
+
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-if="vm.umbLogSearch && vm.selectedDate">
+                <umb-box-content>
+                    <h4>Umbraco Logs</h4>
+                    <p>You can also view the Umbraco log for this selected date:</p>
+                    <p>
+                        <a class="btn btn-primary" ng-href="#/settings/logViewer/search?startDate={{vm.selectedDate | date:'yyyy-MM-dd'}}&endDate={{vm.getEndDate() | date:'yyyy-MM-dd'}}&mculture=en-US" target="_blank" title="View all log entries for {{vm.selectedDate}}">
+                            View Umbraco Log
+                        </a>
+
+                        <a class="btn btn-warning" style="margin-left:20px" ng-href="#/settings/logViewer/search?lq=%28%40Level%3D%27Warning%27%29%20or%20%28%40Level%3D%27Error%27%29&startDate={{vm.selectedDate | date:'yyyy-MM-dd'}}&endDate={{vm.getEndDate() | date:'yyyy-MM-dd'}}&mculture=en-US" target="_blank" title="View exception log entries for {{vm.selectedDate}}">
+                            View Warnings &amp; Errors
+                        </a>
+
+                        <a class="btn btn-danger" style="margin-left:20px" ng-href="#/settings/logViewer/search?lq=Has(@Exception)&startDate={{vm.selectedDate | date:'yyyy-MM-dd'}}&endDate={{vm.getEndDate() | date:'yyyy-MM-dd'}}&mculture=en-US" target="_blank" title="View exception log entries for {{vm.selectedDate}}">
+                            View Exceptions
+                        </a>
+                    </p>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-if="vm.log">
+                <umb-box-content>
+                    <h3 style="position:sticky">Import Log: {{vm.logDate | date:'medium'}} <code>{{vm.logDate}}</code> <button ng-click="vm.goBack()" class="btn" style="float:right" title="Back to list">&lt; Back</button></h3>
+                    <div style="max-height: calc(100vh - 370px); overflow-y: auto">
+                        <div class="alert alert-{{a.alertType | lowercase}}" ng-repeat="a in vm.log">{{a.message}}</div>
+                    </div>
+                </umb-box-content>
+            </umb-box>
+
+        </div>
+
+    </umb-editor-view>
+</div>

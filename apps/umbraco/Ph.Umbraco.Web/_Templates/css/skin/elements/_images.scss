@@ -1,0 +1,76 @@
+/* Table of Contents
+==================================================
+
+    #CMS Content Images
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#CMS Content Images
+========================================================================== */
+
+
+.cms-content {
+    img {
+        @extend .img-fluid;
+        margin-bottom: 15px;
+        @include media-breakpoint-up(md) {
+            margin-bottom: 30px;
+        }
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+    figure.float-start,
+    figure.float-end,
+    img[align="left"],
+    img[style*="float: left"],
+    img[style*="float:left"],
+    img[align="right"],
+    img[style*="float: right"],
+    img[style*="float:right"] {
+        display: block;
+        margin: 15px auto;
+        @include media-breakpoint-down(md) {
+            float: none !important;
+        }
+    }
+    @include media-breakpoint-up(md) {
+        img[align="left"],
+        img[style*="float: left"],
+        img[style*="float:left"] {
+            margin: 0 25px 20px 0px;
+        }
+        img[align="right"],
+        img[style*="float: right"],
+        img[style*="float:right"] {
+            margin: 0 0px 20px 25px;
+            + figcaption {
+                margin-left: 25px;
+            }
+        }
+    }
+}
+
+
+figure {
+	@extend .figure;
+    display: table;
+
+	.img-fluid {
+		@extend .figure-img;
+		margin-bottom: 0 !important;
+	}
+
+    &.center { 
+        margin-left: auto; 
+        margin-right: auto; 
+    } 
+}
+
+figcaption {
+	@extend .figure-caption;
+    display: table-caption; 
+    caption-side: bottom 
+}

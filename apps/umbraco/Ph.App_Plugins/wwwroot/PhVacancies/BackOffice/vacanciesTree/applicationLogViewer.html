@@ -1,0 +1,66 @@
+﻿<div ng-controller="Ph.ApplicationLogViewer.Controller as vm" class="ph-vacancies-viewer">
+    <umb-editor-view>
+        <div class="umb-editor-header">
+            <div class="umb-panel-header-name">
+                <h4>{{vm.title}}</h4>
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <small class="muted" ng-if="!vm.isLoading">
+                        Showing <strong>{{vm.getDisplayLogs().length}}</strong>
+                        {{vm.groupBySession ? 'sessions' : 'attempts'}}
+                        across <strong>{{vm.distinctSessionCount}}</strong> unique candidate sessions
+                    </small>
+
+                    <div style="padding-right:26px" ng-if="!vm.isLoading && vm.logs.length > 0">
+                        <umb-toggle checked="vm.groupBySession"
+                                    on-click="vm.groupBySession = !vm.groupBySession"
+                                    show-labels="true"
+                                    label-on="Grouped by Candidate"
+                                    label-off="Show All Attempts">
+                        </umb-toggle>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <umb-editor-container>
+            <umb-box>
+                <umb-box-content>
+                    <umb-load-indicator ng-if="vm.isLoading"></umb-load-indicator>
+
+                    <div ng-if="!vm.isLoading">
+                        <table class="table table-hover" ng-if="vm.logs.length > 0">
+                            <thead>
+                                <tr>
+                                    <th>Date (UTC)</th>
+                                    <th>Job ID</th>
+                                    <th>Ref</th>
+                                    <th>Session</th>
+                                    <th>Message</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="log in vm.getDisplayLogs() track by $index">
+                                    <td><small title="{{log.ApplyDateUtc}}">{{log.ApplyDateUtc | date:'yyyy-MM-dd HH:mm:ss'}}</small></td>
+                                    <td><code>{{log.JobId}}</code></td>
+                                    <td><code style="color:#000066">{{log.JobRef}}</code></td>
+                                    <td><small class="muted">{{log.SubmissionGroupId}}</small></td>
+                                    <td><code style="font-size:smaller; white-space:pre-wrap; color: #660000">{{log.ErrorMessage}}</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div ng-if="vm.logs.length === 0" class="alert alert-info">
+                            No recent instances found.
+                        </div>
+                    </div>
+                </umb-box-content>
+            </umb-box>
+        </umb-editor-container>
+
+        <umb-editor-footer>
+            <umb-editor-footer-content-right>
+                <button type="button" class="btn btn-link" ng-click="vm.close()">Close</button>
+            </umb-editor-footer-content-right>
+        </umb-editor-footer>
+    </umb-editor-view>
+</div>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<PackageReference Include="OpenAI" />
+		<PackageReference Include="Umbraco.Cms" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.EasyApply.Api\Ph.EasyApply.Api.csproj" />
+		<ProjectReference Include="..\Ph.Azure.Search\Ph.Azure.Search.csproj" />
+		<ProjectReference Include="..\Ph.Cognition\Ph.Cognition.csproj" />
+		<ProjectReference Include="..\Ph.Geocoding\Ph.Geocoding.csproj" />
+		<ProjectReference Include="..\Ph.JobsBoard\Ph.JobsBoard.csproj" />
+		<ProjectReference Include="..\Ph.Modules\Ph.Modules.csproj" />
+		<ProjectReference Include="..\Ph.OpenAI\Ph.OpenAI.csproj" />
+		<ProjectReference Include="..\Ph.SignalR\Ph.SignalR.csproj" />
+	</ItemGroup>
+</Project>

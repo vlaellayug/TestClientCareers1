@@ -1,0 +1,81 @@
+<div ng-controller="Ph.Alumni.ListController" class="ph-alumni-section">
+
+    <div class="ph-alumni-section__header">
+        <div>
+            <h1 class="ph-alumni-section__title">Members</h1>
+            <p class="ph-alumni-section__subtitle">All alumni records — active, pending activation, locked out, or disabled.</p>
+        </div>
+        <div class="ph-alumni-section__meta">
+            <strong>{{total | number}}</strong> total
+            <span ng-if="queryMs > 0"> &middot; {{queryMs}}ms</span>
+        </div>
+    </div>
+
+    <div class="ph-alumni-toolbar">
+        <input class="ph-alumni-toolbar__search"
+               type="text"
+               ng-model="searchText"
+               placeholder="Search by email or name"
+               ng-keyup="$event.keyCode === 13 && search()" />
+        <button class="ph-alumni-btn ph-alumni-btn--primary" ng-click="search()">
+            <i class="icon-search"></i> Search
+        </button>
+        <button class="ph-alumni-btn" ng-click="clear()" ng-if="searchText">Clear</button>
+    </div>
+
+    <div class="ph-alumni-card">
+        <div ng-if="loading" class="ph-alumni-loading">Loading…</div>
+
+        <div ng-if="!loading && items.length === 0" class="ph-alumni-empty">
+            <i class="icon-users ph-alumni-empty__icon"></i>
+            <p class="ph-alumni-empty__message">
+                <span ng-if="searchText">No alumni match "<strong>{{searchText}}</strong>".</span>
+                <span ng-if="!searchText">No alumni yet. New submissions will appear here once approved.</span>
+            </p>
+        </div>
+
+        <table class="ph-alumni-table" ng-if="!loading && items.length > 0">
+            <thead>
+                <tr>
+                    <th>Email / Name</th>
+                    <th>Last position</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th class="ph-alumni-table__actions">&nbsp;</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in items track by item.key" ng-click="edit(item)">
+                    <td>
+                        <div class="ph-alumni-table__email">{{item.email}}</div>
+                        <div class="ph-alumni-table__cell--muted" ng-if="item.firstName || item.lastName">
+                            {{item.firstName || ''}} {{item.lastName || ''}}
+                        </div>
+                    </td>
+                    <td>{{item.lastPosition || '—'}}</td>
+                    <td><span class="ph-alumni-badge" ng-class="statusBadgeClass(item.status)">{{statusLabel(item.status)}}</span></td>
+                    <td class="ph-alumni-table__cell--muted">{{item.createdAt | date:'yyyy-MM-dd'}}</td>
+                    <td class="ph-alumni-table__actions">
+                        <button class="ph-alumni-btn ph-alumni-btn--sm" ng-click="edit(item); $event.stopPropagation()">Edit</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="ph-alumni-pager" ng-if="!loading && totalPages > 1">
+            <button class="ph-alumni-btn ph-alumni-btn--sm" ng-click="first()" ng-disabled="pageIndex === 0" title="First page">&laquo;</button>
+            <button class="ph-alumni-btn ph-alumni-btn--sm" ng-click="prev()" ng-disabled="pageIndex === 0">‹ Prev</button>
+            <span class="ph-alumni-pager__label">Page</span>
+            <input class="ph-alumni-pager__page-input"
+                   type="number"
+                   ng-model="jumpPage"
+                   min="1"
+                   max="{{totalPages}}"
+                   ng-keyup="$event.keyCode === 13 && goToPage(jumpPage)" />
+            <span class="ph-alumni-pager__label">of <strong>{{totalPages}}</strong></span>
+            <button class="ph-alumni-btn ph-alumni-btn--sm" ng-click="next()" ng-disabled="pageIndex >= totalPages - 1">Next ›</button>
+            <button class="ph-alumni-btn ph-alumni-btn--sm" ng-click="last()" ng-disabled="pageIndex >= totalPages - 1" title="Last page">&raquo;</button>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,131 @@
+﻿<div ng-controller="Ph.ApplicationLogHistory.Controller as vm" class="ph-vacancies">
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+        <div class="umb-pane">
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon icon-calendar-alt"></span> Monthly Aggregates</h1>
+                    <p class="muted">Historical reporting of application success vs. candidate conversion rates by calendar month.</p>
+                    <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+                </umb-box-content>
+            </umb-box>
+
+            <div style="display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap;">
+
+                <div style="flex: 3; min-width: 650px;">
+                    <umb-box ng-if="vm.monthlyTotals && vm.monthlyTotals.length > 0">
+                        <umb-box-header title="Historical Success & Conversion"></umb-box-header>
+                        <umb-box-content>
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th class="text-right">Total Attempts</th>
+                                        <th class="text-right">Success Rate</th>
+                                        <th class="text-right" style="border-left: 1px solid #eee; padding-left: 15px;">Unique Candidates</th>
+                                        <th class="text-right">Conversion</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="background-color:#ffffee">
+                                        <td>
+                                            <strong>{{vm.mtdTotals.Year}}-{{vm.mtdTotals.Month < 10 ? '0' + vm.mtdTotals.Month : vm.mtdTotals.Month}}</strong>
+                                        </td>
+                                        <td class="text-right">{{vm.mtdTotals.TotalCount | number}}</td>
+                                        <td class="text-right">
+                                            <umb-badge size="s" color="{{vm.mtdTotals.SuccessRate > 80 ? 'success' : 'warning'}}">{{vm.mtdTotals.SuccessRate}}%</umb-badge>
+                                        </td>
+                                        <td class="text-right" style="border-left: 1px solid #eee; padding-left: 15px;">
+                                            {{vm.mtdTotals.DistinctGroupCount | number}}
+                                        </td>
+                                        <td class="text-right">
+                                            <span ng-class="{'color-green': vm.mtdTotals.ConversionRate >= 90, 'color-red': vm.mtdTotals.ConversionRate < 75}" style="font-weight: bold;">
+                                                {{vm.mtdTotals.ConversionRate}}%
+                                            </span>
+                                        </td>
+                                        <td class="text-right">
+                                        </td>
+                                    </tr>
+                                    <tr ng-repeat="month in vm.monthlyTotals">
+                                        <td><strong>{{month.Year}}-{{month.Month < 10 ? '0' + month.Month : month.Month}}</strong></td>
+                                        <td class="text-right">{{month.TotalCount | number}}</td>
+                                        <td class="text-right">
+                                            <umb-badge size="s" color="{{month.SuccessRate > 80 ? 'success' : 'warning'}}">{{month.SuccessRate}}%</umb-badge>
+                                        </td>
+                                        <td class="text-right" style="border-left: 1px solid #eee; padding-left: 15px;">
+                                            {{month.DistinctGroupCount | number}}
+                                        </td>
+                                        <td class="text-right">
+                                            <span ng-class="{'color-green': month.ConversionRate >= 90, 'color-red': month.ConversionRate < 75}" style="font-weight: bold;">
+                                                {{month.ConversionRate}}%
+                                            </span>
+                                        </td>
+                                        <td class="text-right">
+                                            <button type="button" class="btn btn-info btn-small" ng-click="vm.viewMonthlyErrors(month.Year, month.Month)" title="View historical errors">View Errors</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tfoot style="background: #f8f8f8; border-top: 1px solid #ddd;">
+                                    <tr>
+                                        <td><strong>Grand Totals</strong></td>
+                                        <td class="text-right"><strong>{{vm.grandTotals.Total | number}}</strong></td>
+                                        <td class="text-right">
+                                            <umb-badge size="s" color="{{vm.grandTotals.Rate > 80 ? 'success' : 'warning'}}">{{vm.grandTotals.Rate}}%</umb-badge>
+                                        </td>
+                                        <td class="text-right" style="border-left: 1px solid #eee; padding-left: 15px;">
+                                            <strong>{{vm.grandTotals.Sessions | number}}</strong>
+                                        </td>
+                                        <td class="text-right">
+                                            <strong ng-class="{'color-green': vm.grandTotals.ConvRate >= 90}">{{vm.grandTotals.ConvRate}}%</strong>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+
+                            <p class="muted"><strong>Note:</strong> Errors are collated at the end of each month.</p>
+
+                        </umb-box-content>
+                    </umb-box>
+
+                    <div class="alert alert-info text-center" ng-if="!vm.isLoading && vm.monthlyTotals.length === 0">
+                        No historical aggregates found.
+                    </div>
+                </div>
+
+                <div style="flex: 2; min-width: 450px;">
+                    <umb-box ng-if="vm.selectedMonthErrors !== null">
+                        <umb-box-header title="Errors: {{vm.selectedMonthLabel}}"></umb-box-header>
+                        <umb-box-content>
+                            <div class="alert alert-success" ng-if="vm.selectedMonthErrors.length === 0">
+                                No errors recorded for this month!
+                            </div>
+                            <table class="table" ng-if="vm.selectedMonthErrors.length > 0">
+                                <thead>
+                                    <tr>
+                                        <th>Error Code</th>
+                                        <th class="text-right">Count</th>
+                                        <th>AI Insight</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="err in vm.selectedMonthErrors">
+                                        <td><code>{{err.ErrorCode}}</code></td>
+                                        <td class="text-right">{{err.Count | number}}</td>
+                                        <td style="max-width: 600px; min-width:200px">
+                                            <div ng-if="err.AiAnalysis" class="muted"><i class="icon icon-science color-indigo" title="AI Generated Explanation"></i>
+                                            <small style="white-space:pre-wrap; color:#000044">{{err.AiAnalysis}}</small></div>
+                                            <span ng-if="!err.AiAnalysis" class="muted">-</span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </umb-box-content>
+                    </umb-box>
+                </div>
+
+            </div>
+        </div>
+    </umb-editor-view>
+</div>

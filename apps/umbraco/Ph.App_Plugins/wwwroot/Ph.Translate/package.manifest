@@ -1,0 +1,11 @@
+{
+  "javascript": [
+    "~/App_Plugins/Ph.Translate/Ph.Translate.DictController.js",
+    "~/App_Plugins/Ph.Translate/Ph.Translate.ImportController.js",
+    "~/App_Plugins/Ph.Translate/Ph.Translate.Resources.js",
+    "~/App_Plugins/Ph.Hub/Ph.Hub.js"
+  ],
+  "css": [
+    "~/App_Plugins/Ph.Translate/dictImport.css"
+  ]
+}

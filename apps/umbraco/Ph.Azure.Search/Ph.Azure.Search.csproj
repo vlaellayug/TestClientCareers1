@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<PackageReference Include="Azure.Search.Documents" />
+		<PackageReference Include="Microsoft.Azure.Core.Spatial" />
+		<PackageReference Include="Microsoft.Extensions.Http" />
+		<PackageReference Include="Umbraco.Cms" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.Jobs.Contracts\Ph.Jobs.Contracts.csproj" />
+		<ProjectReference Include="..\Ph.BasePackage\Ph.BasePackage.csproj" />
+		<ProjectReference Include="..\Ph.Rest\Ph.Rest.csproj" />
+		<ProjectReference Include="..\Ph.SignalR\Ph.SignalR.csproj" />
+	</ItemGroup>
+</Project>

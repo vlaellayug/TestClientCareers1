@@ -1,0 +1,103 @@
+﻿<div ng-controller="Ph.Candidates.Controller as vm" class="ph-vacancies">
+
+    <umb-editor-view footer="model.infiniteMode" header="false" class="umb-scrollable">
+
+        <div class="umb-pane">
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon icon-employee"></span> Candidates</h1>
+                    <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+                </umb-box-content>
+            </umb-box>
+
+            <form class="row" autocomplete="off" ng-submit="vm.submitForm()">
+                <fieldset>
+                    <legend>You can search by either candidate email <em>or</em> job ID</legend>
+
+                    <div class="span4">
+                        <label class="control-label" for="candidate-email">Email</label>
+                        <div class="controls">
+                            <input type="email" id="candidate-email" placeholder="Candidate email" autocomplete="off" ng-model="vm.email">
+                        </div>
+                    </div>
+
+                    <div class="span4">
+                        <label class="control-label" for="applicationId">Job ID</label>
+                        <div class="controls">
+                            <input type="text" id="applicationId" placeholder="Job ID" autocomplete="off" ng-model="vm.jobId">
+                        </div>
+                    </div>
+
+                    <div class="span4">
+                        <label class="control-label">&nbsp;</label>
+                        <div class="controls">
+
+                            <button type="submit" class="btn btn-primary">Submit</button>
+
+                            <button class="btn" type="button" ng-show="vm.email || vm.jobId || vm.candidates" ng-click="vm.resetForm()" style="margin-left:10px">Clear</button>
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+
+            <div ng-show="vm.alerts && vm.alerts.length > 0">
+                <div ng-repeat="alert in vm.alerts" class="alert alert-{{alert.alertType.toLowerCase()}}">
+                    {{alert.message}}
+                </div>
+            </div>
+
+            <div ng-if="vm.candidates && vm.candidates.length > 0">
+                <umb-box>
+                    <umb-box-content>
+                        <div ng-repeat="c in vm.candidates">
+                            <h3>{{c.candidate.firstName}} {{c.candidate.lastName}} - <a ng-click="vm.searchByEmail(c.candidate.email)">{{c.candidate.email}}</a></h3>
+                            <table class="table">
+                                <colgroup>
+                                    <col style="width:40%" />
+                                    <col style="width:20%" />
+                                    <col style="width:20%" />
+                                    <col style="width:20%" />
+                                </colgroup>
+                                <thead>
+                                    <tr>
+                                        <th>Job Applied For</th>
+                                        <th>Job Id</th>
+                                        <th>View Job</th>
+                                        <th>Outcome</th>
+                                        <th>Stage</th>
+                                    </tr>
+                                </thead>
+                                <tr ng-repeat="a in c.applications">
+                                    <td>{{a.job.title}}</td>
+                                    <td><a ng-click="vm.searchById(a.job.id)" title="Candidates for Job">{{a.job.id}}</a></td>
+                                    <td><button class="btn" ng-click="vm.openJobSearch(a.job.id)" type="button">View Job</button></td>
+                                    <td>{{a.outcome}}</td>
+                                    <td>{{a.stage}}</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div ng-show="vm.candidates.length === 0" class="alert alert-warning text-center">
+                            No candidates where found matching your search. Note that email addresses and job IDs are case-sensitive.
+                        </div>
+
+                    </umb-box-content>
+                </umb-box>
+            </div>
+
+        </div>
+
+        <umb-editor-footer ng-if="model.infiniteMode">
+            <umb-editor-footer-content-right>
+                <umb-button type="button"
+                            button-style="link"
+                            label-key="general_close"
+                            shortcut="esc"
+                            action="model.close()">
+                </umb-button>
+            </umb-editor-footer-content-right>
+        </umb-editor-footer>
+
+    </umb-editor-view>
+</div>

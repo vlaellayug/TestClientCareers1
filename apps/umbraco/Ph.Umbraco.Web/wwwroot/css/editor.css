@@ -1,0 +1,146 @@
+/* Main RTE style */
+
+/* @import url("https://fonts.googleapis.com/css?family=DM+Serif+Display%7CPodkova&display=swap"); */
+
+.umb-rte body {
+    font-family: sans-serif;
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #333;
+    text-align: left;
+    background-color: #fff
+}
+
+.umb-rte h1, .umb-rte h2, .umb-rte h3, .umb-rte h4, .umb-rte h5, .umb-rte h6 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-family: sans-serif;
+    font-weight: bold;
+    line-height: 1.15
+}
+
+.umb-rte h1 {
+    font-size: 2.25rem
+}
+
+.umb-rte h5 {
+    font-size: 1.125rem
+}
+
+.umb-rte h6 {
+    font-size: 1.125rem
+}
+
+.umb-rte hr {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border: 0;
+    border-top: 2px solid rgba(0,0,0,.1)
+}
+
+.umb-rte .small, .umb-rte small {
+    font-size: 80%;
+    font-weight: 400
+}
+
+.umb-rte a {
+    color: #007bee;
+    text-decoration: underline;
+    background-color: transparent
+}
+
+    .umb-rte a:hover {
+        color: #118bff;
+        text-decoration: underline
+    }
+
+.umb-rte img {
+    max-width: 100%;
+    height: auto;
+    margin: 0 10px 10px 10px;
+}
+
+    .umb-rte img[style*="float: left"] {
+        margin: 0 20px 20px 0;
+    }
+
+    .umb-rte img[style*="float: right"] {
+        margin: 0 0 20px 20px;
+    }
+
+.umb-rte ul, .umb-rte ol {
+    line-height: 1.5;
+    margin: 0 0 30px 0;
+}
+
+.umb-rte li {
+    padding: 3px;
+}
+
+.umb-rte table {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 24px;
+    border-collapse: collapse;
+    display: table;
+    color: #646567;
+}
+
+    .umb-rte table td {
+        color: #646567;
+        padding: 8px;
+        font-size: 1rem;
+        line-height: 24px;
+        border-collapse: collapse;
+        border-top-color: rgb(221, 221, 221);
+        border-top-style: solid;
+        border-top-width: 1px;
+    }
+
+.umb-rte blockquote {
+    padding: 10px 20px;
+    margin: 0 0 20px;
+    font-size: 17.5px;
+    border-left: 5px solid #eeeeee;
+}
+
+    .umb-rte blockquote p:last-child, .umb-rte blockquote ul:last-child, .umb-rte blockquote ol:last-child {
+        margin-bottom: 0;
+    }
+
+
+
+    
+
+/**umb_name:Paragraph*/
+p {
+	margin-top: 0;
+	margin-bottom: 1rem;
+}
+
+/**umb_name:Lead Paragraph*/
+p.lead {
+	font-size: 1.40625rem;
+	font-weight: 300;
+}
+
+/**umb_name:Heading*/
+h2 {
+	font-size: 1.72813rem;
+}
+
+/**umb_name:Heading 2*/
+h3 {
+	font-size: 1.44688rem;
+}
+
+/**umb_name:Heading 3*/
+h3 {
+	font-size: 1.26563rem;
+}
+
+/**umb_name:Heading 4*/
+h4 {
+	font-size: 1.1rem;
+}

@@ -1,0 +1,40 @@
+{
+  "propertyEditors": [
+    {
+      "name": "Key Value Pair Editor",
+      "alias": "Ph.KeyValueEditor",
+      "icon": "icon-bulleted-list",
+      "group": "Ph.Creative",
+      "editor": {
+        "valueType": "JSON",
+        "view": "~/App_Plugins/Ph.KeyValueEditor/KeyValueEditor.html"
+      },
+      "prevalues": {
+        "fields": [
+          {
+            "label": "Minimum",
+            "key": "min",
+            "description": "Enter the minimum number of key/value pairs",
+            "view": "number"
+          },
+          {
+            "label": "Maximum",
+            "key": "max",
+            "description": "Enter the maximum number of key/value pairs",
+            "view": "number"
+          }
+        ]
+      },
+      "defaultConfig": {
+        "min": "0",
+        "max": "5"
+      }
+    }
+  ],
+  "css": [
+    "~/App_Plugins/Ph.KeyValueEditor/KeyValueEditor.css"
+  ],
+  "javascript": [
+    "~/App_Plugins/Ph.KeyValueEditor/KeyValueEditor.Controller.js"
+  ]
+}

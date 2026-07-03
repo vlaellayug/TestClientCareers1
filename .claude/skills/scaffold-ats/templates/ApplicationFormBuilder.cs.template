@@ -1,0 +1,30 @@
+using Microsoft.Extensions.Logging;
+using Ph.BasePackage.Services;
+using Ph.EasyApply.Abstractions.Models;
+using Umbraco.Cms.Core.Dictionary;
+
+namespace Ph.Ats.{Ats}.EasyApply
+{
+    /// <summary>
+    /// Builds the generic application form contract for {ServiceName}.
+    /// Mirror <c>GreenhouseApplicationFormBuilder</c> for the field-assembly pattern, then
+    /// adjust for {ServiceName}-specific question shapes.
+    /// </summary>
+    public sealed class {Ats}ApplicationFormBuilder : ApplicationFormBuilderBase
+    {
+        private readonly ILogger<{Ats}ApplicationFormBuilder> logger;
+
+        public {Ats}ApplicationFormBuilder(ICultureDictionaryFactory cultureDictionaryFactory, ILogger<{Ats}ApplicationFormBuilder> logger)
+            : base(cultureDictionaryFactory)
+        {
+            this.logger = logger;
+        }
+
+        public Task<ApplicationFormResponse> BuildAsync(ApplicationFormSourceData sourceData, ApplicationFormContentDto content, ApplicationFormRenderOptions options, CancellationToken ct)
+        {
+            // TODO: assemble the ApplicationFormResponse from sourceData (parsed {ServiceName} questions)
+            // and the CMS-supplied content (labels, help text, terms etc.).
+            throw new NotImplementedException("Implement {ServiceName} form builder.");
+        }
+    }
+}

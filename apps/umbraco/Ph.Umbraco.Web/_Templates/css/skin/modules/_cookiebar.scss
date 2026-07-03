@@ -1,0 +1,150 @@
+/* Table of Contents
+==================================================
+
+    #cookie bar
+	#site message
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#cookie bar
+========================================================================== */
+
+.cookieBar {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	padding: 2rem 0 1rem;
+	background-color: $gray-100;
+	z-index: $zindex-fixed;
+	@include media-breakpoint-up(lg) {
+		right: 1rem;
+		left: auto;
+		bottom: 1rem;
+		padding: 2rem 1rem;
+		width: 600px;
+		border-top: 3px solid $primary;
+		box-shadow: $box-shadow;
+	}
+	p:not(.h4) {
+		margin-bottom: 20px;
+		font-size: $font-size-sm;
+		a {
+			font-weight: 700;
+		}
+	}
+	#js-cookie-manage {
+		display: inline-block;
+		padding: 10px 0;
+		font-weight: 700;
+	}
+	.col-lg-7 {
+		@include media-breakpoint-up(lg) {
+			display: flex;
+		}
+	}
+	.btn {
+		width: 100%;
+		margin-left: 10px;
+		font-size: $font-size-sm;
+		@include media-breakpoint-down(lg) {
+			margin-top: 10px;
+			margin-left: 0;
+		}
+
+	}
+	.alert {
+		margin: 0;
+	}
+}
+
+// styles for the cookies page https://beameryapi.phusemarketing.co.uk/en/cookies/
+
+.card-cookie-category {
+	margin-bottom: 1rem;
+	background: $white;
+	box-shadow: $box-shadow;
+	+ .row {
+		@include media-breakpoint-down(sm) {
+			flex-wrap: wrap;
+			.col {
+				width: 100%;
+				flex: 1 1 auto;
+			}
+			.btn {
+				width: 100%;
+			}
+		}
+	}
+}
+
+#cookie-cleared {
+	.btn-primary {
+		@include media-breakpoint-down(sm) {
+			display: block;
+			width: 100%;
+		}
+	}
+}
+
+.card-cookieprefs {
+	.card-body {
+		padding: 0;
+	}
+}
+
+#js-select-all {
+	margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+#site message
+========================================================================== */
+.site-message {
+	position: fixed;
+	bottom: 20px;
+	left: 20px;
+	right: 20px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: $font-size-sm;
+	color: $dark;
+	background: $light;
+	border: 1px solid $primary;
+	box-shadow: $box-shadow;
+	z-index: $zindex-fixed - 1;
+	@include media-breakpoint-up(lg) {
+		left: auto;
+		width: 400px;
+	}
+	p {
+		margin-bottom: 5px;
+		font-size: $font-size-sm;
+		a {
+			color: $primary;
+			text-decoration: underline;
+			&:hover,
+			&:focus {
+				color: $dark;
+			}
+		}
+	}
+	.container {
+		position: relative;
+		padding: 2rem;
+		max-width: none;
+
+	}
+	.close {
+		top: 0;
+		opacity: 1;
+		text-shadow: none;
+		&:hover,
+		&:focus {
+			color: $secondary;
+		}
+	}
+}

@@ -1,0 +1,22 @@
+{
+  "propertyEditors": [
+    {
+      "alias": "Ph.ImageCrops.Viewer",
+      "name": "Image Crops Viewer",
+      "editor": {
+        "view": "~/App_Plugins/Ph.Dashboard.ImageCrops/cropsviewer.html",
+        "hideLabel": true
+      },
+      "prevalues": {
+        "fields": []
+      }
+    }
+  ],
+  "javascript": [
+    "~/App_Plugins/Ph.Dashboard.ImageCrops/ph.ImageCrops.Controller.js",
+    "~/App_Plugins/Ph.Dashboard.ImageCrops/ph.ImageCrops.Resources.js"
+  ],
+  "css": [
+    "~/App_Plugins/Ph.Dashboard.ImageCrops/ph.ImageCrops.css"
+  ]
+}

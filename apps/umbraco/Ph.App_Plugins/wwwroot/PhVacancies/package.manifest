@@ -1,0 +1,26 @@
+{
+  "javascript": [
+    "~/App_Plugins/Ph.ContentApiPreview/JsonTreeView.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.Resources.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.Hub.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.Dashboard.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.Log.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.LogHistory.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.JobGrader.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.Maintenance.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.Job.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.AtsJob.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.GtsInfo.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.Integration.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.Applications.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.Candidates.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.AtsJobSearch.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.ApplicationLogs.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.ApplicationLogHistory.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.ApplicationLogRecent.Controller.js",
+    "~/App_Plugins/PhVacancies/BackOffice/Scripts/Ph.ApplicationLogViewer.Controller.js"
+  ],
+  "css": [
+    "~/App_Plugins/PhVacancies/BackOffice/vacancies.css"
+  ]
+}

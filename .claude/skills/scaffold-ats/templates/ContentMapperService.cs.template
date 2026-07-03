@@ -1,0 +1,29 @@
+using Ph.Ats.{Ats}.Models;
+using Ph.Azure.Import.Services;
+using Ph.BasePackage.Models;
+using Ph.BasePackage.Services;
+using Ph.Jobs.Contracts;
+
+namespace Ph.Import.Ats.{Ats}
+{
+    /// <summary>
+    /// Maps {ServiceName} job models to <see cref="AzureJob"/>.
+    /// Mirror <c>Ph.Import.Ats.Greenhouse.GreenhouseContentMapperService</c>.
+    /// </summary>
+    public sealed class {Ats}ContentMapperService : AzureContentMapperBase<AzureJob, {Ats}Job>
+    {
+        public {Ats}ContentMapperService(IUrlGenerator<AzureJob> urlGenerator, IValidIdentifierService validIdentifierService)
+            : base(urlGenerator, validIdentifierService)
+        {
+        }
+
+        public override Task UpdateContentWithAsync(AzureJob content, {Ats}Job job, List<AlertModel> alerts)
+        {
+            // TODO: map {ServiceName} job fields onto AzureJob.
+            content.Id = job.Id;
+            content.Title = job.Title ?? string.Empty;
+            content.Description = job.Description;
+            return Task.CompletedTask;
+        }
+    }
+}

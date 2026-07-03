@@ -1,0 +1,37 @@
+/* Table of Contents
+==================================================
+
+    #Global Sidebar Widget Styles
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#Global Sidebar Widget Styles
+========================================================================== */
+
+.sidebar {
+	+ .main-col {
+		@include media-breakpoint-down(lg) {
+			margin-top: $global-spacing-sm;
+		}
+    }
+}
+
+.card-sidebar {
+    margin-bottom: $grid-gutter-width;
+    height: auto;
+    .img-fluid {
+        width: 100%;
+    }
+}
+
+.main-col + .sidebar {
+    @include media-breakpoint-down(lg) {
+        margin-top: $global-spacing-sm;
+    }
+}
+
+.widget-search {
+    margin-bottom: map-get($spacers, 4);
+}

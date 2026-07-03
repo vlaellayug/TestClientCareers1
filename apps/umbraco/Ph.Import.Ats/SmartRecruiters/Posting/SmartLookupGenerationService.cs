@@ -1,0 +1,34 @@
+﻿using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using Ph.Azure.Import.Services;
+using Ph.Azure.Search;
+using Ph.Import.Core;
+using Ph.Import.Core.Localization;
+using Ph.SignalR.Hubs;
+using Umbraco.Cms.Core.Cache;
+
+namespace Ph.Import.Ats.SmartRecruiters.Posting
+{
+    /// <summary>
+    /// This service is responsible for writing out the lookups (the job filters) to disk as JSON files
+    /// It also generates hierarchical location lists if the job location contains Country, Region and City info
+    /// </summary>
+    /// <remarks>
+    /// All the heavy lifting is done in the base service, so not much to see, but you can override these methods here if you wish
+    /// </remarks>
+    public sealed class SmartLookupGenerationService : AzureLookupGenerationServiceBase
+    {
+        public SmartLookupGenerationService(
+            IOptions<ImportConfig> importConfigOptions,
+            ILogger<SmartLookupGenerationService> logger,
+            IImportHubClientService hubClientService,
+            IWebHostEnvironment webHostEnvironment,
+            AppCaches appCaches,
+            IOptions<MultilingualSearchOptions> multilingualOptions,
+            IJobLookupTranslator lookupTranslator)
+            : base(importConfigOptions, logger, hubClientService, webHostEnvironment, appCaches, multilingualOptions, lookupTranslator)
+        {
+        }
+    }
+}

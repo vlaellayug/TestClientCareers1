@@ -1,0 +1,15 @@
+{
+  "javascript": [
+    "~/App_Plugins/PhConfig/BackOffice/Scripts/Ph.Config.Resources.js",
+    "~/App_Plugins/PhConfig/BackOffice/Scripts/Ph.Config.List.Controller.js",
+    "~/App_Plugins/PhConfig/BackOffice/Scripts/Ph.Config.Edit.Controller.js",
+    "~/App_Plugins/PhConfig/BackOffice/Scripts/Ph.Config.Create.Controller.js",
+    "~/App_Plugins/PhConfig/BackOffice/Scripts/Ph.Config.CreateFile.Controller.js",
+    "~/App_Plugins/PhConfig/BackOffice/Scripts/Ph.Config.Import.Controller.js",
+    "~/App_Plugins/PhConfig/BackOffice/Scripts/Ph.Config.Copy.Controller.js",
+    "~/App_Plugins/PhConfig/BackOffice/Scripts/Ph.Config.Env.Controller.js"
+  ],
+  "css": [
+    "~/App_Plugins/PhConfig/BackOffice/phConfig.css"
+  ]
+}

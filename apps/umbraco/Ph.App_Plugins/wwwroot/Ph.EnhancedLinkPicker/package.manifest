@@ -1,0 +1,9 @@
+{
+  "css": [
+    "~/App_Plugins/Ph.EnhancedLinkPicker/enhanced-link-picker.css"
+  ],
+  "javascript": [
+    "~/App_Plugins/Ph.EnhancedLinkPicker/enhanced-link-picker.controller.js",
+    "~/App_Plugins/Ph.EnhancedLinkPicker/fields.prevalue.controller.js"
+  ]
+}

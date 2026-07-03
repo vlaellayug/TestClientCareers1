@@ -1,0 +1,94 @@
+﻿@using Ph.JobsBoard
+@using Ph.JobsBoard.Content
+@using Ph.JobsBoard.Search
+@inherits UmbracoViewPage<JobBoard>
+@*
+    Displays a form that can perform a search request to the jobs board
+*@
+@{
+    var criteria = Model.SearchResponse.Criteria;
+    var lookups = Model.LookUps;
+    string label = criteria.HasCriteria ? Umbraco.Dictionary("Apply Filters") : Umbraco.Dictionary("Search");
+
+    <form class="collapse js-job-search-form" id="job-filter" method="get" action="@Model.Url()#results" autocomplete="off">
+
+        <fieldset>
+            <legend class="d-none d-lg-block">@Umbraco.Dictionary("Filter Jobs")</legend>
+
+            <div class="form-group">
+                <div class="d-flex justify-content-between align-items-center">
+                    <label class="form-label" for="l-@JobSearchCriteria.QsSearchTerm">@Umbraco.Dictionary("Keywords")</label>
+                    <a umb-if="criteria.HasCriteria" class="clear-filter js-cta-link" href="@Model.Url()#results" data-type="clear_filters">@Umbraco.Dictionary("Clear Filters")</a>
+                </div>
+                <input class="form-control" id="l-@JobSearchCriteria.QsSearchTerm" type="search" name="@JobSearchCriteria.QsSearchTerm" value="@criteria.SearchTerm" placeholder="@Umbraco.Dictionary("Search jobs")" autocomplete="off" maxlength="100" data-1p-ignore>
+            </div>
+
+            @{
+                await RenderDropDownGroup(JobSearchCriteria.QsCountry, "Country", lookups.Countries, criteria.Country);
+
+                await RenderDropDownGroup(JobSearchCriteria.QsRegion, "Region", lookups.Regions, criteria.Region);
+
+                await RenderDropDownGroup(JobSearchCriteria.QsLocation, "Location", lookups.Locations, criteria.Location);
+
+                if (lookups.WorkPatterns.Any())
+                {
+                    await RenderDropDownGroup(JobSearchCriteria.QsWorkPattern, "Work Pattern", lookups.WorkPatterns, criteria.WorkPattern);
+                }
+                else
+                {
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="@JobSearchCriteria.QsRemote" value="true" id="l-@JobSearchCriteria.QsRemote" @Html.If(criteria.Remote.HasValue && criteria.Remote.Value, "checked")>
+                            <label class="form-check-label" for="l-@JobSearchCriteria.QsRemote"> @Umbraco.Dictionary("Remote") </label>
+                        </div>
+                    </div>
+                }
+
+                await RenderDropDownGroup(JobSearchCriteria.QsTeam, "Team", lookups.Teams, criteria.Team);
+
+                await RenderDropDownGroup(JobSearchCriteria.QsSubTeam, "Sub Team", lookups.SubTeams, criteria.SubTeam);
+
+                await RenderDropDownGroup(JobSearchCriteria.QsContractType, "Contract", lookups.ContractTypes, criteria.ContractType);
+
+                await RenderDropDownGroup(JobSearchCriteria.QsEmploymentType, "Employment", lookups.EmploymentTypes, criteria.EmploymentType);
+
+                await RenderDropDownGroup(JobSearchCriteria.QsCompany, "Company", lookups.Companies, criteria.Company);
+
+                await RenderDropDownGroup(JobSearchCriteria.QsExperienceLevel, "Experience Level", lookups.ExperienceLevels, criteria.ExperienceLevel);
+            }
+
+            <input type="hidden" name="@JobSearchCriteria.QsPageSize" value="@criteria.PageSize">
+
+            @if (criteria.DebugMode)
+            {
+                <input type="hidden" name="@JobSearchCriteria.QsDebugMode" value="true">
+            }
+
+            <button type="submit" class="btn btn-primary btn-block js-job-search-button" id="js-main-job-search" rel="no-follow">@label</button>
+
+        </fieldset>
+    </form>
+}
+
+@{
+    async Task RenderDropDownGroup(string id, string dictionaryKey, IEnumerable<string> items, IEnumerable<string> criteria, bool multiple = true, bool renderIfEmpty = false)
+    {
+        if (!items.Any() && !renderIfEmpty)
+        {
+            return;
+        }
+
+        <div class="form-group">
+            <label class="form-label" for="l-@id">@Umbraco.Dictionary(dictionaryKey)</label>
+            <div>
+                <select class="js-select" name="@id" id="l-@id" aria-label="@dictionaryKey" @Html.If(multiple, "multiple") autocomplete="off" data-1p-ignore>
+                    <option value="">@Umbraco.Dictionary(dictionaryKey)</option>
+                    @foreach (var item in items)
+                    {
+                        <option value="@item" selected="@criteria.Contains(item)">@item</option>
+                    }
+                </select>
+            </div>
+        </div>
+    }
+}

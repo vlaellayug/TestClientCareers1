@@ -1,0 +1,34 @@
+name: Dependabot auto-merge (HappyDance.ContentBlocks)
+
+# Ships to every client repo created from this template via "Use this
+# template". Only auto-merges Dependabot PRs that bump the internal
+# HappyDance.ContentBlocks package - all other dependency bumps (Umbraco,
+# etc.) still need manual review. Requires "Allow auto-merge" to be turned
+# on in each repo's Settings -> General -> Pull Requests, and, ideally,
+# a required status check in branch protection so this waits on CI
+# rather than merging blind.
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Approve and enable auto-merge
+        if: contains(steps.metadata.outputs.dependency-names, 'HappyDance.ContentBlocks')
+        run: |
+          gh pr review --approve "$PR_URL"
+          gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

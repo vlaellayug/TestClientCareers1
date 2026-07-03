@@ -1,0 +1,31 @@
+{
+  "propertyEditors": [
+    {
+      "name": "CultureHQ Story Picker",
+      "alias": "Ph.CultureHqStoryPicker",
+      "icon": "icon-video",
+      "group": "Ph.Creative",
+      "editor": {
+        "valueType": "JSON",
+        "view": "~/App_Plugins/Ph.CultureHqStoryPicker/CultureHqStoryPicker.html"
+      },
+      "prevalues": {
+        "fields": [
+          {
+            "label": "Single story",
+            "description": "Limit the picker to a single story. The value is stored as one { id, snapshot } object instead of an array.",
+            "key": "singleMode",
+            "view": "boolean"
+          }
+        ]
+      }
+    }
+  ],
+  "css": [
+    "~/App_Plugins/Ph.CultureHqStoryPicker/CultureHqStoryPicker.css"
+  ],
+  "javascript": [
+    "~/App_Plugins/Ph.CultureHqStoryPicker/CultureHqStoryPicker.Resource.js",
+    "~/App_Plugins/Ph.CultureHqStoryPicker/CultureHqStoryPicker.Controller.js"
+  ]
+}

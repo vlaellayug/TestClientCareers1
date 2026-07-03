@@ -1,0 +1,48 @@
+{
+  "propertyEditors": [
+    {
+      "name": "Heading Editor",
+      "alias": "Ph.HeadingEditor",
+      "icon": "icon-display",
+      "group": "Ph.Creative",
+      "editor": {
+        "valueType": "JSON",
+        "view": "~/App_Plugins/Ph.HeadingEditor/HeadingEditor.html"
+      },
+      "prevalues": {
+        "fields": [
+          {
+            "label": "Enable HTML?",
+            "description": "Allows HTML styling to be applied",
+            "key": "htmlEnabled",
+            "view": "boolean"
+          },
+          {
+            "label": "Bold",
+            "description": "Bold button enabled (when HTML mode)",
+            "key": "boldEnabled",
+            "view": "boolean"
+          },
+          {
+            "label": "Italic",
+            "description": "Italic button enabled (when HTML mode)",
+            "key": "italicEnabled",
+            "view": "boolean"
+          },
+          {
+            "label": "Maximum characters",
+            "description": "If empty, 512 character limit for text",
+            "key": "maxChars",
+            "view": "number"
+          }
+        ]
+      }
+    }
+  ],
+  "css": [
+    "~/App_Plugins/Ph.HeadingEditor/HeadingEditor.css"
+  ],
+  "javascript": [
+    "~/App_Plugins/Ph.HeadingEditor/HeadingEditor.Controller.js"
+  ]
+}

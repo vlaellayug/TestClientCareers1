@@ -1,0 +1,81 @@
+﻿<div ng-controller="Ph.Applications.Controller as vm" class="ph-vacancies">
+
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+
+        <div class="umb-pane">
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon icon-inbox-full"></span> Applications</h1>
+                    <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+                </umb-box-content>
+            </umb-box>
+
+            <form class="row" autocomplete="off" ng-submit="vm.submitForm()">
+
+                <div class="span4">
+                    <label class="control-label" for="jobId">Job ID</label>
+                    <div class="controls">
+                        <input type="text" id="jobId" placeholder="Job ID" autocomplete="off" ng-model="vm.jobId">
+                    </div>
+                </div>
+
+                <div class="span4">
+                    <label class="control-label" for="applicationId">Application ID</label>
+                    <div class="controls">
+                        <input type="text" id="applicationId" placeholder="Application ID" autocomplete="off" ng-model="vm.applicationId">
+                    </div>
+                </div>
+
+                <div class="span4">
+                    <label class="control-label">&nbsp;</label>
+                    <div class="controls">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+
+                        <button class="btn" type="button" ng-show="vm.jobId || vm.applicationId" ng-click="vm.resetForm()" style="margin-left:10px">Clear</button>
+                    </div>
+                </div>
+            </form>
+
+            <div ng-show="!vm.isLoading && vm.applications.length === 0" class="alert alert-warning text-center">
+                No applications where found matching your search
+            </div>
+
+            <div ng-show="vm.alerts && vm.alerts.length > 0">
+                <div ng-repeat="alert in vm.alerts" class="alert alert-{{alert.alertType.toLowerCase()}}">
+                    {{alert.message}}
+                </div>
+            </div>
+
+            <umb-box>
+                <umb-box-content>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Job Title</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Email</th>
+                                <th>Changed</th>
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-show="vm.applications && vm.applications.length > 0" ng-repeat="application in vm.applications">
+                                <td ng-click="vm.copy(application.id)">{{application.id}}</td>
+                                <td><a ng-click="vm.openJobSearch(application.job.id)" title="Find job">{{application.job.title}}</a></td>
+                                <td title="{{application.candidate.id}}">{{application.candidate.firstName}}</td>
+                                <td>{{ application.candidate.lastName }}</td>
+                                <td><a ng-click="vm.openCandidate(application.candidate.email)" title="Canidate Details"><strong>{{application.candidate.email}}</strong></a></td>
+                                <td title="{{application.id}}">{{application.changedDate | date: 'medium'}}</td>
+                                <td>{{ application.createDate | date:'medium'}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </umb-box-content>
+            </umb-box>
+        </div>
+
+    </umb-editor-view>
+</div>

@@ -1,0 +1,15 @@
+/* Table of Contents
+
+==================================================
+
+    #Map
+
+   ==================================================
+*/
+
+.section-map {
+    margin: $global-spacing-sm 0;
+    @include media-breakpoint-up(lg) {
+        margin: $global-spacing 0;
+    }
+}

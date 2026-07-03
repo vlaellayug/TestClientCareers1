@@ -1,0 +1,80 @@
+/* Table of Contents
+==================================================
+
+    #list custom
+
+   ==================================================
+*/
+
+
+.cms-content {
+    ul:not(.list-unstyled) {
+        padding: 0;
+        padding-left: 20px;
+        list-style: none;
+        li {
+            position: relative;
+            padding-left: 32px;
+            .text-center & {
+                padding-left: 0;
+            }
+            &:before {
+                content: "\2022";
+                position: absolute;
+                left: 0;
+                top: 9px;
+                font-size: 2rem;
+                color: $primary;
+                line-height: 0;
+                .text-center & {
+                    position: static;
+                    display: inline-block;
+                    transform: translateY(.15em);
+                    margin: 0 .5rem 0 -1rem;
+                }
+            }
+            + li,
+            ul {
+                margin-top: .5rem;
+            }
+            p {
+                display: inline;
+            }
+        }
+    }
+    ol {
+        padding: 0;
+        padding-left: 20px;
+        list-style: none;
+        counter-reset: list;
+        li {
+            position: relative;
+            counter-increment: list;
+            padding-left: 32px;
+            .text-center & {
+                padding-left: 0;
+            }
+            &:before {
+                content: counter(list) ".";
+                position: absolute;
+                top: 0;
+                left: 0;
+                font-weight: $font-weight-bold;
+                color: $primary;
+                .text-center & {
+                    position: static;
+                    display: inline-block;
+                    margin: 0 .5rem 0 -1rem;
+                }
+            }
+            + li,
+            ol {
+                margin-top: .5rem;
+            }
+            
+            p {
+                display: inline;
+            }
+        }
+    }
+}

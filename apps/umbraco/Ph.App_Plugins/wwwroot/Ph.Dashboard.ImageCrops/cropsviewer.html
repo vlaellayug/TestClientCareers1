@@ -1,0 +1,217 @@
+<div id="ph-imagecrops-property" ng-controller="Ph.ImageCrops.Property.Controller as vm">
+    <umb-load-indicator ng-show="vm.loading"></umb-load-indicator>
+
+    <div ng-hide="vm.loading">
+
+        <!-- Summary strip -->
+        <div class="summary">
+            <h1>Image Crops</h1>
+            <div class="counters">
+                <span class="counter"><span class="dot success"></span><b>{{vm.generatedCount()}}</b> generated</span>
+                <span class="counter" ng-if="vm.missingCount() > 0"><span class="dot missing"></span><b>{{vm.missingCount()}}</b> missing</span>
+                <span class="counter" ng-if="vm.busyCount() > 0"><span class="dot busy"></span><b>{{vm.busyCount()}}</b> in progress</span>
+                <span class="counter queue-status" ng-if="vm.status && vm.status.Status && vm.status.Status !== 'Complete'">
+                    <span class="dot" ng-class="'status-' + (vm.status.Status | lowercase)"></span>
+                    Queue: <b>{{vm.status.Status}}</b>
+                </span>
+            </div>
+            <div class="spacer"></div>
+            <div class="toolbar-group" ng-if="vm.groups.length > 0 || vm.originalWebPUrl">
+                <button type="button" class="btn btn-ghost btn-sm" ng-click="vm.expandAll()" title="Expand all groups">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/>
+                    </svg>
+                    Expand all
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" ng-click="vm.collapseAll()" title="Collapse all groups">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/>
+                    </svg>
+                    Collapse all
+                </button>
+            </div>
+            <span class="info-tip" data-tip="Configure sizes in appsettings.json &rarr; ImageCrops">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+            </span>
+            <button type="button"
+                    class="btn btn-primary"
+                    ng-click="vm.regenerateAll()"
+                    ng-disabled="vm.regeneratingAll">
+                <svg ng-class="{'spin': vm.regeneratingAll}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                </svg>
+                <span ng-if="!vm.regeneratingAll">Regenerate all</span>
+                <span ng-if="vm.regeneratingAll">Regenerating&hellip;</span>
+            </button>
+        </div>
+
+        <!-- Empty state -->
+        <div ng-if="vm.crops.length === 0 && !vm.originalWebPUrl" class="umb-empty-state" style="margin-top: 20px;">
+            <p>No crops configured or generated yet.</p>
+        </div>
+
+        <!-- Groups -->
+        <div class="groups" ng-if="vm.crops.length > 0 || vm.originalWebPUrl">
+
+            <!-- Original (synthetic group) -->
+            <section class="group" ng-if="vm.originalWebPUrl" ng-class="{'collapsed': vm.collapsedGroups['__original']}">
+                <div class="group-header" ng-click="vm.toggleGroup('__original')">
+                    <span class="chevron">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <span class="group-title">Original</span>
+                    <span class="count-pill">1 variant</span>
+                    <span class="agg-status">
+                        <span class="dot" ng-class="vm.regeneratingOriginalWebP ? 'busy' : 'success'"></span>
+                        {{vm.regeneratingOriginalWebP ? 'Regenerating' : 'Generated'}}
+                    </span>
+                    <span class="spacer"></span>
+                    <button type="button"
+                            class="btn btn-ghost btn-sm"
+                            ng-click="vm.regenerateOriginalWebP(); $event.stopPropagation()"
+                            ng-disabled="vm.regeneratingOriginalWebP || vm.regeneratingAll">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                        Regenerate
+                    </button>
+                </div>
+                <div class="group-body original-body">
+                    <div class="card">
+                        <div class="thumb original-thumb" ng-class="{'regenerating': vm.regeneratingOriginalWebP}">
+                            <img ng-src="{{vm.getRelativePath(vm.originalWebPUrl, 'original')}}" alt="Original WebP" />
+                            <span class="dim-badge">Full size &middot; WebP</span>
+                            <span class="status-indicator" ng-class="vm.regeneratingOriginalWebP ? 'busy' : 'generated'"></span>
+                        </div>
+                        <div class="meta">
+                            <span class="meta-name">Original (WebP)</span>
+                            <span class="meta-sub">Optimized format</span>
+                        </div>
+                        <div class="actions">
+                            <button type="button"
+                                    class="btn btn-outline btn-sm grow"
+                                    ng-click="vm.regenerateOriginalWebP()"
+                                    ng-disabled="vm.regeneratingOriginalWebP || vm.regeneratingAll">
+                                <svg ng-class="{'spin': vm.regeneratingOriginalWebP}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path ng-if="vm.regeneratingOriginalWebP" d="M21 12a9 9 0 1 1-6.2-8.55"/>
+                                    <g ng-if="!vm.regeneratingOriginalWebP"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></g>
+                                </svg>
+                                <span ng-if="!vm.regeneratingOriginalWebP">Regenerate</span>
+                                <span ng-if="vm.regeneratingOriginalWebP">Regenerating&hellip;</span>
+                            </button>
+                            <a ng-href="{{vm.originalWebPUrl}}" target="_blank" class="btn btn-outline btn-sm btn-icon" title="Open in new tab">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
+                            <button type="button" class="btn btn-outline btn-sm btn-icon" title="Copy URL" ng-click="vm.copyUrl(vm.originalWebPUrl)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Crop groups -->
+            <section class="group"
+                     ng-repeat="group in vm.groups"
+                     ng-class="{'collapsed': vm.collapsedGroups[group.alias]}">
+                <div class="group-header" ng-click="vm.toggleGroup(group.alias)">
+                    <span class="chevron">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </span>
+                    <span class="group-title">{{group.alias}}</span>
+                    <span class="count-pill">{{group.crops.length}} {{group.crops.length === 1 ? 'size' : 'sizes'}}</span>
+                    <span class="agg-status">
+                        <span class="dot" ng-class="'status-dot-' + vm.groupStatus(group)"></span>
+                        {{vm.groupStatusLabel(group)}}
+                    </span>
+                    <span class="spacer"></span>
+                    <button type="button"
+                            class="btn btn-ghost btn-sm"
+                            ng-click="vm.regenerateGroup(group); $event.stopPropagation()"
+                            ng-disabled="vm.regeneratingAll || vm.groupStatus(group) === 'busy'">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                        Regenerate all {{group.alias}}
+                    </button>
+                </div>
+                <div class="group-body">
+                    <div class="card"
+                         ng-repeat="crop in group.crops"
+                         ng-class="{'empty': !crop.url && vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] !== 'busy'}">
+
+                        <!-- Generated / regenerating thumbnail -->
+                        <div class="thumb"
+                             ng-if="crop.url || vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] === 'busy'"
+                             ng-class="{'regenerating': vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] === 'busy'}"
+                             style="--ar: {{crop.width}} / {{crop.height}}; --max-w: {{crop.width}}px; --max-h: {{crop.height}}px;">
+                            <img ng-if="crop.url" ng-src="{{vm.getRelativePath(crop.url, crop.alias + '_' + crop.width + 'x' + crop.height)}}" alt="{{crop.alias}} crop" />
+                            <span class="dim-badge">{{crop.width}} &times; {{crop.height}}</span>
+                            <span class="status-indicator"
+                                  ng-class="{
+                                    'busy': vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] === 'busy',
+                                    'generated': crop.url && vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] !== 'busy',
+                                    'missing': !crop.url && vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] !== 'busy'
+                                  }"></span>
+                        </div>
+
+                        <!-- Not generated placeholder -->
+                        <div class="thumb empty"
+                             ng-if="!crop.url && vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] !== 'busy'"
+                             style="--ar: {{crop.width}} / {{crop.height}}; --max-w: {{crop.width}}px; --max-h: {{crop.height}}px;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <circle cx="8.5" cy="8.5" r="1.5"/>
+                                <polyline points="21 15 16 10 5 21"/>
+                            </svg>
+                            <span class="empty-label">Not generated</span>
+                            <span class="status-indicator missing"></span>
+                            <span class="dim-badge muted">{{crop.width}} &times; {{crop.height}}</span>
+                        </div>
+
+                        <div class="meta">
+                            <span class="meta-name">{{crop.alias}}</span>
+                            <span class="meta-sub">{{crop.width}} &times; {{crop.height}}</span>
+                        </div>
+
+                        <div class="actions" ng-if="crop.url || vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] === 'busy'">
+                            <button type="button"
+                                    class="btn btn-outline btn-sm grow"
+                                    ng-click="vm.regenerateCrop(crop)"
+                                    ng-disabled="vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] === 'busy' || vm.regeneratingAll">
+                                <svg ng-class="{'spin': vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] === 'busy'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <g ng-if="vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] === 'busy'"><path d="M21 12a9 9 0 1 1-6.2-8.55"/></g>
+                                    <g ng-if="vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] !== 'busy'"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></g>
+                                </svg>
+                                <span ng-if="vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] !== 'busy'">Regenerate</span>
+                                <span ng-if="vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] === 'busy'">Regenerating&hellip;</span>
+                            </button>
+                            <a ng-if="crop.url"
+                               ng-href="{{crop.url}}"
+                               target="_blank"
+                               class="btn btn-outline btn-sm btn-icon"
+                               title="Open in new tab">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
+                            <button type="button"
+                                    ng-if="crop.url"
+                                    class="btn btn-outline btn-sm btn-icon"
+                                    title="Copy URL"
+                                    ng-click="vm.copyUrl(crop.url)">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            </button>
+                        </div>
+
+                        <div class="actions" ng-if="!crop.url && vm.regeneratingStates[crop.alias + '_' + crop.width + 'x' + crop.height] !== 'busy'">
+                            <button type="button"
+                                    class="btn btn-generate btn-sm grow"
+                                    ng-click="vm.regenerateCrop(crop)"
+                                    ng-disabled="vm.regeneratingAll">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                                Generate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

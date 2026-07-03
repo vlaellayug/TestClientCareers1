@@ -1,0 +1,26 @@
+<Project Sdk="MSTest.Sdk/4.2.2">
+	<PropertyGroup>
+		<LangVersion>latest</LangVersion>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" PrivateAssets="all" />
+		<PackageReference Include="FluentAssertions" PrivateAssets="all" />
+		<PackageReference Include="HappyDance.ContentBlocks" />
+		<PackageReference Include="Moq" PrivateAssets="all" />
+		<PackageReference Include="Umbraco.Cms" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.BasePackage\Ph.BasePackage.csproj" />
+		<ProjectReference Include="..\Ph.Cognition\Ph.Cognition.csproj" />
+		<ProjectReference Include="..\Ph.ConfigProviders\Ph.ConfigProviders.csproj" />
+		<ProjectReference Include="..\Ph.JobsBoard\Ph.JobsBoard.csproj" />
+		<ProjectReference Include="..\Ph.Modules\Ph.Modules.csproj" />
+		<ProjectReference Include="..\Ph.OpenAI\Ph.OpenAI.csproj" />
+		<ProjectReference Include="..\Ph.Rest\Ph.Rest.csproj" />
+		<ProjectReference Include="..\Ph.Video\Ph.Video.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Update="Microsoft.Testing.Extensions.TrxReport" />
+	</ItemGroup>
+</Project>

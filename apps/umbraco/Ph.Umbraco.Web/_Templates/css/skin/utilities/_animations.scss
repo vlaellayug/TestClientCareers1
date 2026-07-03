@@ -1,0 +1,189 @@
+.fade-in-up {
+   @media (prefers-reduced-motion: 'no-preference') {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+
+      &.js-animate {
+         opacity: 1;
+         transform: translateY(0);
+      }
+   }
+}
+
+.fade-in-down {
+   @media (prefers-reduced-motion: 'no-preference') {
+      opacity: 0;
+      transform: translateY(-50px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+
+      &.js-animate {
+         opacity: 1;
+         transform: translateY(0);
+      }
+   }
+}
+
+.fade-in-left {
+   @media (prefers-reduced-motion: 'no-preference') {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+
+      &.js-animate {
+         opacity: 1;
+         transform: translateX(0);
+      }
+   }
+}
+
+.fade-in-right {
+   @media (prefers-reduced-motion: 'no-preference') {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+
+      &.js-animate {
+         opacity: 1;
+         transform: translateX(0);
+      }
+   }
+}
+
+.fade-in {
+   @media (prefers-reduced-motion: 'no-preference') {
+      opacity: 0;
+      transition: opacity 1.5s ease;
+
+      &.js-animate {
+         opacity: 1;
+      }
+   }
+}
+
+@keyframes fadeInDown {
+   from {
+      opacity: 0;
+      transform: translateY(-50px);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+@keyframes fadeInUp {
+   from {
+      opacity: 0;
+      transform: translateY(50px);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0);
+   }
+}
+
+@keyframes fadeIn {
+   from {
+      opacity: 0;
+   }
+
+   to {
+      opacity: .5s;
+   }
+}
+
+@keyframes fadeInTopRight {
+   from {
+      opacity: 0;
+      transform: translate(25%, -25%);
+   }
+
+   to {
+      opacity: 1;
+      transform: translate(0, 0);
+   }
+}
+
+@keyframes fadeInLeft {
+   from {
+      opacity: 0;
+      transform: translateX(100%);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateX(0);
+   }
+}
+
+@keyframes fadeInRight {
+   from {
+      opacity: 0;
+      transform: translateX(-100%);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateX(0);
+   }
+}
+
+@keyframes bounce {
+   0% {
+      transform: translateY(0);
+   }
+
+   30% {
+      transform: translateY(-20px);
+   }
+
+   50% {
+      transform: translateY(0);
+   }
+
+   100% {
+      transform: translateY(0);
+   }
+}
+
+@keyframes bounceIn {
+
+   from,
+   20%,
+   40%,
+   60%,
+   80%,
+   to {
+      animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+   }
+
+   0% {
+      opacity: 0;
+      transform: scale3d(0.3, 0.3, 0.3);
+   }
+
+   20% {
+      transform: scale3d(1.1, 1.1, 1.1);
+   }
+
+   40% {
+      transform: scale3d(0.9, 0.9, 0.9);
+   }
+
+   60% {
+      opacity: 1;
+      transform: scale3d(1.03, 1.03, 1.03);
+   }
+
+   80% {
+      transform: scale3d(0.97, 0.97, 0.97);
+   }
+
+   to {
+      opacity: 1;
+      transform: scale3d(1, 1, 1);
+   }
+}

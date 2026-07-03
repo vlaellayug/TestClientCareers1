@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect"/>
+		<PackageReference Include="Microsoft.Identity.Web"/>
+		<PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect"/>
+		<PackageReference Include="Umbraco.Cms"/>
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.BasePackage\Ph.BasePackage.csproj" />
+		<ProjectReference Include="..\Ph.ContentApi.Auth.Abstractions\Ph.ContentApi.Auth.Abstractions.csproj" />
+		<ProjectReference Include="..\Ph.ContentApi.Contracts\Ph.ContentApi.Contracts.csproj" />
+	</ItemGroup>
+</Project>

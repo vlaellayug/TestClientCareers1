@@ -1,0 +1,11 @@
+{
+  // array of files we want to inject into the application on app_start
+  "javascript": [
+    "~/App_Plugins/Ph.SeoApp/Ph.SeoApp.Resources.js",
+    "~/App_Plugins/Ph.SeoApp/Ph.SeoApp.Controller.js",
+    "~/App_Plugins/Ph.SeoApp/Ph.SeoApp.Services.js"
+  ],
+  "css": [
+    "~/App_Plugins/Ph.SeoApp/seoApp.css"
+  ]
+}

@@ -1,0 +1,18 @@
+﻿@using Ph.JobsBoard.Content
+@inherits UmbracoViewPage<JobDetail>
+@*
+    Displays some related jobs using an algorithm based on parameters of the currently viewed job
+*@
+
+@{
+    if (Model.HasRelatedJobs)
+    {
+        <div class="related-jobs" id="js-related-jobs">
+            <h2>@Umbraco.Dictionary("Related Jobs")</h2>
+            @foreach (var job in Model.RelatedJobs)
+            {
+                <partial name="JobBoard/JobSummaryRelated" model="@job" />
+            }
+        </div>
+    }
+}

@@ -1,0 +1,197 @@
+<div ng-controller="Ph.Alumni.EditController" class="ph-alumni-editor">
+    <umb-editor-view>
+        <umb-editor-header
+            name="title"
+            name-locked="true"
+            hide-icon="true"
+            hide-alias="true"
+            hide-description="true">
+        </umb-editor-header>
+
+        <umb-editor-container>
+
+            <div ng-if="loading" class="ph-alumni-loading">Loading…</div>
+
+            <div ng-if="!loading && item" class="ph-alumni-editor__body">
+
+                <div class="ph-alumni-editor__subhead">
+                    <span class="ph-alumni-editor__email">{{item.email}}</span>
+                    <span class="ph-alumni-editor__id">ID {{item.id}}</span>
+                    <span class="ph-alumni-badge" ng-class="statusBadgeClass(item.status)">{{statusLabel(item.status)}}</span>
+                </div>
+
+                <form class="ph-alumni-form" ng-submit="save()" novalidate>
+
+                    <fieldset class="ph-alumni-fieldset">
+                        <legend class="ph-alumni-fieldset__legend">Identity</legend>
+                        <div class="ph-alumni-fieldset__body">
+                            <div class="ph-alumni-field">
+                                <label class="ph-alumni-field__label" for="ph-alumni-email">Email</label>
+                                <input id="ph-alumni-email" class="ph-alumni-field__input" type="email" ng-model="item.email" disabled />
+                                <span class="ph-alumni-field__help">Email is the alumni's login identifier and can't be changed here.</span>
+                            </div>
+                            <div class="ph-alumni-field__row">
+                                <div class="ph-alumni-field">
+                                    <label class="ph-alumni-field__label" for="ph-alumni-first">First name</label>
+                                    <input id="ph-alumni-first" class="ph-alumni-field__input" type="text" ng-model="item.firstName" />
+                                </div>
+                                <div class="ph-alumni-field">
+                                    <label class="ph-alumni-field__label" for="ph-alumni-last">Last name</label>
+                                    <input id="ph-alumni-last" class="ph-alumni-field__input" type="text" ng-model="item.lastName" />
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="ph-alumni-fieldset">
+                        <legend class="ph-alumni-fieldset__legend">Profile</legend>
+                        <div class="ph-alumni-fieldset__body">
+                            <div class="ph-alumni-field__row">
+                                <div class="ph-alumni-field">
+                                    <label class="ph-alumni-field__label" for="ph-alumni-pos">Last position</label>
+                                    <input id="ph-alumni-pos" class="ph-alumni-field__input" type="text" ng-model="item.lastPosition" />
+                                </div>
+                                <div class="ph-alumni-field">
+                                    <label class="ph-alumni-field__label" for="ph-alumni-loc">Location</label>
+                                    <input id="ph-alumni-loc" class="ph-alumni-field__input" type="text" ng-model="item.location" />
+                                </div>
+                            </div>
+                            <div class="ph-alumni-field">
+                                <label class="ph-alumni-field__label" for="ph-alumni-bio">Biography</label>
+                                <textarea id="ph-alumni-bio" class="ph-alumni-field__textarea" ng-model="item.biography" rows="5"></textarea>
+                            </div>
+                            <div class="ph-alumni-field__row">
+                                <div class="ph-alumni-field">
+                                    <label class="ph-alumni-field__label" for="ph-alumni-video">Video URL</label>
+                                    <input id="ph-alumni-video" class="ph-alumni-field__input" type="url" ng-model="item.videoUrl" placeholder="https://…" />
+                                </div>
+                                <div class="ph-alumni-field">
+                                    <label class="ph-alumni-field__label" for="ph-alumni-link">Link URL</label>
+                                    <input id="ph-alumni-link" class="ph-alumni-field__input" type="url" ng-model="item.linkUrl" placeholder="https://…" />
+                                </div>
+                            </div>
+                            <div class="ph-alumni-field__row">
+                                <div class="ph-alumni-field">
+                                    <label class="ph-alumni-field__label" for="ph-alumni-dept">Department</label>
+                                    <input id="ph-alumni-dept" class="ph-alumni-field__input" type="text" ng-model="item.department" />
+                                </div>
+                                <div class="ph-alumni-field">
+                                    <label class="ph-alumni-field__label" for="ph-alumni-emp">Last employed date</label>
+                                    <input id="ph-alumni-emp" class="ph-alumni-field__input" type="text" ng-model="item.lastEmployedDate" placeholder="yyyy-MM-dd" />
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="ph-alumni-fieldset">
+                        <legend class="ph-alumni-fieldset__legend">Tags</legend>
+                        <div class="ph-alumni-fieldset__body">
+                            <p class="ph-alumni-field__help">
+                                Tags are normally set by the alumni on their profile. Edit here to correct or seed.
+                            </p>
+                            <div class="ph-alumni-tagpicker" ng-if="availableTags.length">
+                                <button type="button"
+                                        class="ph-alumni-tag"
+                                        ng-class="{'ph-alumni-tag--selected': isTagAssigned(tag)}"
+                                        ng-repeat="tag in availableTags"
+                                        ng-click="toggleTag(tag)">
+                                    {{tag.name}}
+                                </button>
+                            </div>
+                            <p class="ph-alumni-empty" ng-if="!availableTags.length">
+                                No tags have been authored yet. Add tags under Settings &rsaquo; Alumni Tags.
+                            </p>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="ph-alumni-fieldset">
+                        <legend class="ph-alumni-fieldset__legend">Historical teams</legend>
+                        <div class="ph-alumni-fieldset__body">
+                            <p class="ph-alumni-field__help">
+                                Admin-only. Pick the historical teams this alumni was on. Teams are managed under Content &rsaquo; Home &rsaquo; Alumni &rsaquo; Historical Teams.
+                            </p>
+                            <div class="ph-alumni-tagpicker" ng-if="availableTeams.length">
+                                <button type="button"
+                                        class="ph-alumni-tag"
+                                        ng-class="{'ph-alumni-tag--selected': isTeamAssigned(team)}"
+                                        ng-repeat="team in availableTeams"
+                                        ng-click="toggleTeam(team)">
+                                    {{team.name}}
+                                </button>
+                            </div>
+                            <p class="ph-alumni-empty" ng-if="!availableTeams.length">
+                                No historical teams have been authored yet. Add team pages under Home &rsaquo; Alumni &rsaquo; Historical Teams.
+                            </p>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="ph-alumni-fieldset">
+                        <legend class="ph-alumni-fieldset__legend">Status &amp; audit</legend>
+                        <div class="ph-alumni-fieldset__body">
+                            <div class="ph-alumni-field">
+                                <label class="ph-alumni-field__label" for="ph-alumni-status">Lifecycle state</label>
+                                <select id="ph-alumni-status"
+                                        ng-if="isStatusEditable()"
+                                        class="ph-alumni-field__select"
+                                        ng-model="item.status"
+                                        ng-options="opt.value as opt.label for opt in getEditableStatusOptions()"></select>
+                                <div ng-if="!isStatusEditable()" class="ph-alumni-field__readonly">
+                                    <span class="ph-alumni-badge" ng-class="statusBadgeClass(item.status)">{{statusLabel(item.status)}}</span>
+                                    <p class="ph-alumni-field__hint">{{statusReadOnlyHint()}}</p>
+                                </div>
+                            </div>
+
+                            <dl class="ph-alumni-audit">
+                                <dt ng-if="item.reason">Reason for joining</dt>
+                                <dd ng-if="item.reason">{{item.reason}}</dd>
+
+                                <dt>Failed attempts</dt>
+                                <dd>{{item.failedAttempts}}</dd>
+
+                                <dt>Last login</dt>
+                                <dd>{{(item.lastLoginAt | date:'yyyy-MM-dd HH:mm') || 'never'}}</dd>
+
+                                <dt ng-if="item.approvedAt">Approved</dt>
+                                <dd ng-if="item.approvedAt">
+                                    {{item.approvedAt | date:'yyyy-MM-dd HH:mm'}}
+                                    <span ng-if="item.approvedByUserId"> by user {{item.approvedByUserId}}</span>
+                                </dd>
+                            </dl>
+                        </div>
+                    </fieldset>
+
+                </form>
+
+            </div>
+
+        </umb-editor-container>
+
+        <umb-editor-footer ng-if="!loading && item">
+            <umb-editor-footer-content-left>
+                <umb-button
+                    type="button"
+                    button-style="danger"
+                    icon="icon-trash"
+                    label="Delete"
+                    state="deletingState"
+                    action="remove()">
+                </umb-button>
+            </umb-editor-footer-content-left>
+            <umb-editor-footer-content-right>
+                <umb-button
+                    type="button"
+                    button-style="link"
+                    label="Cancel"
+                    action="back()">
+                </umb-button>
+                <umb-button
+                    type="button"
+                    button-style="success"
+                    label="Save changes"
+                    state="savingState"
+                    action="save()">
+                </umb-button>
+            </umb-editor-footer-content-right>
+        </umb-editor-footer>
+    </umb-editor-view>
+</div>

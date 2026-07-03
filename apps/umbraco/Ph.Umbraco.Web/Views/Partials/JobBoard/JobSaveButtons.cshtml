@@ -1,0 +1,14 @@
+﻿@using Ph.Jobs.Contracts
+@inherits UmbracoViewPage<AzureJobResult>
+
+<div class="card-job-actions js-job" data-id="@Model.Id" data-jobtitle="@Model.Title">
+    <button type="button" class="btn-add-job @Html.If(Model.IsSaved, "d-none")" aria-label="@Umbraco.Dictionary("Save") @Model.Title" @Html.If(Model.IsSaved, "hidden") title="@Umbraco.Dictionary("Save")">
+        <svg-icon name="heart"></svg-icon>
+        <span class="visually-hidden">@Umbraco.Dictionary("Save")</span>
+    </button>
+
+    <button type="button" class="btn-remove-job @Html.If(!Model.IsSaved, "d-none")" aria-label="@Umbraco.Dictionary("Remove") @Model.Title" @Html.If(!Model.IsSaved, "hidden") title="@Umbraco.Dictionary("Remove")">
+        <svg-icon name="heart"></svg-icon>
+        <span class="visually-hidden">@Umbraco.Dictionary("Saved")</span>
+    </button>
+</div>

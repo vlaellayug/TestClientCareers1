@@ -1,0 +1,47 @@
+/* Table of Contents
+==================================================
+
+    #Headings
+    #RTE Content
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#Headings
+========================================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    letter-spacing: letter-spacing(heading);
+    p+&,
+    ul+&,
+    ol+& {
+        padding-top: 1rem;
+    }
+}
+
+/* ==========================================================================
+# RTE Content
+========================================================================== */
+.cms-content {
+    word-wrap: break-word;
+
+    //very long links, wrap onto new line
+    a:not(.btn) {
+        word-wrap: break-word;
+    }
+
+    blockquote {
+        @extend .blockquote;
+        margin-top: 1.5rem;
+    }
+}
+
+.ratio {
+    margin: 2rem 0;
+}

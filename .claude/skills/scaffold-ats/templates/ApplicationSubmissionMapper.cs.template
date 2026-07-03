@@ -1,0 +1,21 @@
+using Ph.EasyApply.Abstractions.Models;
+
+namespace Ph.Ats.{Ats}.EasyApply
+{
+    /// <summary>
+    /// Maps a generic <see cref="ApplicationSubmitRequest"/> to the {ServiceName} payload shape.
+    /// Mirror <c>GreenhouseApplicationSubmissionMapper</c>.
+    /// </summary>
+    public sealed class {Ats}ApplicationSubmissionMapper
+    {
+        /// <summary>
+        /// Transforms the generic request into the {ServiceName}-specific submission payload.
+        /// </summary>
+        public object Map(ApplicationSubmitRequest request)
+        {
+            ArgumentNullException.ThrowIfNull(request);
+            // TODO: build the {ServiceName} payload (DTO or anonymous object) from request.Fields / request.Files.
+            throw new NotImplementedException("Implement {ServiceName} submission mapping.");
+        }
+    }
+}

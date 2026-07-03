@@ -1,0 +1,23 @@
+// Lives in: apps/umbraco/Ph.JobsBoard/Apply/{Ats}ApplicationPage.cs
+//
+// Empty marker class — inherits ApplicationPageBase, attributed with the doc-type alias.
+// Mirror: Ph.JobsBoard.Apply.GreenhouseApplicationPage / WorkdayApplicationPage / MockApplicationPage.
+
+using Ph.BasePackage.Configuration;
+using Umbraco.Cms.Core.Models.PublishedContent;
+
+namespace Ph.JobsBoard.Apply
+{
+    /// <summary>
+    /// Represents the page that holds the {ServiceName} job application form.
+    /// </summary>
+    [PublishedModel(ApplyPageHelper.{Ats}ApplyAlias)]
+    public class {Ats}ApplicationPage : ApplicationPageBase
+    {
+        public {Ats}ApplicationPage(IPublishedContent content, IPublishedValueFallback publishedValueFallback) : base(content, publishedValueFallback)
+        {
+        }
+
+        public override string FormProvider => ApplicationFormProvider.{ApplicationFormProviderEnum}.ToString();
+    }
+}

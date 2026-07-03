@@ -1,0 +1,139 @@
+﻿<div ng-controller="Ph.Recognitions.Controller as vm" class="ph-vacancies">
+
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+
+        <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+        <div class="umb-pane">
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon icon-award"></span> Recognitions</h1>
+
+                    <p>The list below shows <strong>{{vm.totalItems}}</strong> recognition entries created from an API endpoint.</p>                    
+
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-content>
+
+                    <form class="form-vertical flex" style="align-items:center;">
+                        <div class="flex">
+                            <input type="search" ng-model="vm.searchQuery" placeholder="Search..." style="min-width:300px;width:100%;margin-bottom: 0px;" />
+                            <button type="submit" ng-click="vm.search()" class="btn btn-primary">Search</button>
+                            <button ng-show="vm.searchQuery" type="button" ng-click="vm.clearSearch()" class="btn">Clear</button>
+                        </div>
+                        <div style="position:relative;">
+                            <a class="btn btn-link dropdown-toggle flex" ng-click="vm.toggleFilter('approve')">
+                                <span>Approved:</span>&nbsp;
+                                <span class="bold truncate dib">
+                                    {{ vm.getFilterLabel(vm.approveFilter) }}
+                                </span>
+                                <span class="caret"></span>
+                            </a>
+                            <umb-dropdown ng-if="vm.showApproveFilter" on-close="vm.showApproveFilter = false;" style="padding-bottom:8px;">
+                                <umb-dropdown-item ng-repeat="option in vm.approveFilter" style="padding: 8px 20px 0px 16px;">
+                                    <umb-checkbox model="option.selected"
+                                                  on-change="vm.setApproveFilter()"
+                                                  text="{{ option.name }}">
+                                    </umb-checkbox>
+                                </umb-dropdown-item>
+
+                            </umb-dropdown>
+                        </div>
+                        <div style="position:relative;">
+                            <a class="btn btn-link dropdown-toggle flex" ng-click="vm.toggleFilter('visible')">
+                                <span>Visible:</span>&nbsp;
+                                <span class="bold truncate dib">
+                                    {{ vm.getFilterLabel(vm.visibleFilter) }}
+                                </span>
+                                <span class="caret"></span>
+                            </a>
+                            <umb-dropdown ng-if="vm.showVisibleFilter" on-close="vm.showVisibleFilter = false;" style="padding-bottom:8px;">
+                                <umb-dropdown-item ng-repeat="option in vm.visibleFilter" style="padding: 8px 20px 0px 16px;">
+                                    <umb-checkbox model="option.selected"
+                                                  on-change="vm.setVisibleFilter()"
+                                                  text="{{ option.name }}">
+                                    </umb-checkbox>
+                                </umb-dropdown-item>
+
+                            </umb-dropdown>
+                        </div>
+                        <div style="position:relative;">
+                            <a class="btn btn-link dropdown-toggle flex" ng-click="vm.toggleFilter('emailSent')">
+                                <span>Email Sent:</span>&nbsp;
+                                <span class="bold truncate dib">
+                                    {{ vm.getFilterLabel(vm.emailSentFilter) }}
+                                </span>
+                                <span class="caret"></span>
+                            </a>
+                            <umb-dropdown ng-if="vm.showEmailSentFilter" on-close="vm.showEmailSentFilter = false;" style="padding-bottom:8px;">
+                                <umb-dropdown-item ng-repeat="option in vm.emailSentFilter" style="padding: 8px 20px 0px 16px;">
+                                    <umb-checkbox model="option.selected"
+                                                  on-change="vm.setEmailSentFilter()"
+                                                  text="{{ option.name }}">
+                                    </umb-checkbox>
+                                </umb-dropdown-item>
+
+                            </umb-dropdown>
+                        </div>
+                    </form>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Created At</th>
+                                <th>Name</th>
+                                <th>Position</th>
+                                <th>Recipients Name</th>
+                                <th>Recipients Email</th>
+                                <th>Pillar</th>
+                                <th>Message</th>
+                                <th>Approved</th>
+                                <th>Visible</th>
+                                <th>Email Sent</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in vm.items">
+                                <td>{{item.id }}</td>
+                                <td>{{item.createdDateFormatted }}</td>
+                                <td>{{item.name}}</td>
+                                <td>{{item.position}}</td>
+                                <td>{{item.recipientsName}}</td>
+                                <td>{{item.recipientsEmail}}</td>
+                                <td>{{item.pillar}}</td>
+                                <td>{{item.message | limitTo: 100 }}{{item.message.length > 100 ? '...' : ''}}</td>
+                                <td>{{item.approve ? "Yes" : ""}}</td>
+                                <td>{{item.visible ? "Yes" : ""}}</td>
+                                <td>{{item.emailSent ? "Yes" : ""}}</td>
+                                <td>
+                                    <a ng-click="vm.edit(item.id)" title="Edit"><i class="icon icon-edit"></i></a>
+                                    <a ng-click="vm.delete(item.id)" title="Delete"><i class="icon icon-trash"></i></a>
+                                </td>
+                            </tr>
+                            <tr ng-if="vm.totalPages > 1">
+                                <th colspan="9">
+                                    <div class="pagination pagination-centered" aria-label="Pagination">
+                                        <umb-pagination page-number="vm.currentPage"
+                                                        total-pages="vm.totalPages"
+                                                        on-next="vm.nextPage"
+                                                        on-prev="vm.prevPage"
+                                                        on-go-to-page="vm.setPage">
+                                        </umb-pagination>
+                                    </div>
+                                </th>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </umb-box-content>
+            </umb-box>
+
+        </div>
+
+    </umb-editor-view>
+</div>

@@ -1,0 +1,255 @@
+<div class="welcome-dashboard" ng-controller="Ph.JobAlerts.Controller as vm">
+
+    <umb-box>
+        <umb-box-header title="Job Alerts"></umb-box-header>
+        <umb-box-content>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Active Accounts</th>
+                        <th>Inactive Accounts</th>
+                        <th>Total Emails Sent</th>
+                        <th>Total Failed to Send</th>
+                        <th>Last Send Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{vm.stats.ActiveCount}}</td>
+                        <td>{{vm.stats.InactiveCount}}</td>
+                        <td>{{vm.stats.EmailsSent}}</td>
+                        <td>{{vm.stats.EmailsFailed}}</td>
+                        <td>{{vm.stats.LastSendDate | date:'medium'}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </umb-box-content>
+    </umb-box>
+
+    <umb-box ng-show="vm.config">
+        <umb-box-header title="Configuration"></umb-box-header>
+        <umb-box-content>
+            <div ng-show="!vm.config.FeatureEnabled" class="alert alert-info" style="margin-bottom:15px">
+                <strong>Feature disabled.</strong> The JobAlerts feature is turned off site-wide
+                (<code>PhCreative:Features:JobAlerts</code> is <code>false</code>). The recurring scheduler
+                exits immediately each tick, the sign-up API returns 404, and the back-office content tree
+                hides the related nodes. Existing subscription data is preserved; flip the flag to re-enable.
+            </div>
+
+            <div ng-show="vm.config.RecipientAllowlistActive" class="alert alert-warning" style="margin-bottom:15px">
+                <strong>Staging mode active.</strong> A recipient allowlist is configured with
+                {{vm.config.RecipientAllowlistPatternCount}}
+                <span ng-show="vm.config.RecipientAllowlistPatternCount === 1">pattern</span>
+                <span ng-show="vm.config.RecipientAllowlistPatternCount !== 1">patterns</span> —
+                only matching addresses will receive emails. Skipped subscribers are marked <em>Dead</em>
+                in the queue. Unset <code>PhCreative:JobAlerts:RecipientAllowlist</code> for normal sending.
+            </div>
+
+            <div ng-show="vm.config.FeatureEnabled && !vm.config.ResolvedBaseUrl" class="alert alert-error" style="margin-bottom:15px">
+                <strong>No base URL could be resolved.</strong> The recurring cycle will abort each tick.
+                Set one of: <code>PhCreative:JobAlerts:SiteBaseUrl</code>,
+                <code>Umbraco:CMS:WebRouting:UmbracoApplicationUrl</code>, or assign a domain to the
+                home page in Settings → Domains and Languages.
+            </div>
+
+            <div ng-show="vm.config.FeatureEnabled && !vm.config.SchedulerEnabled" class="alert alert-info" style="margin-bottom:15px">
+                <strong>Recurring scheduler is disabled.</strong> Alerts will only send when triggered manually
+                via the button below or the external HTTP endpoint.
+                (<code>PhCreative:JobAlerts:SchedulerEnabled</code> is <code>false</code>.)
+            </div>
+
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <th style="width:30%">Feature Enabled</th>
+                        <td>
+                            {{vm.config.FeatureEnabled}}
+                            <small class="muted">— <code>PhCreative:Features:JobAlerts</code></small>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Environment</th>
+                        <td>
+                            <code>{{vm.config.EnvironmentName}}</code>
+                            <small class="muted" ng-show="vm.config.EnvironmentName !== 'Production'">
+                                — safety assertion is active outside Production
+                            </small>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Resolved Base URL</th>
+                        <td>
+                            <code ng-show="vm.config.ResolvedBaseUrl">{{vm.config.ResolvedBaseUrl}}</code>
+                            <em ng-show="!vm.config.ResolvedBaseUrl">(none)</em>
+                            <small class="muted" ng-show="vm.config.ResolvedBaseUrl">
+                                — from {{vm.config.ResolvedBaseUrlSource}}
+                            </small>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Scheduler Enabled</th>
+                        <td>{{vm.config.SchedulerEnabled}}</td>
+                    </tr>
+                    <tr>
+                        <th>Polling Interval</th>
+                        <td>{{vm.config.PollingInterval}}</td>
+                    </tr>
+                    <tr>
+                        <th>Days Back</th>
+                        <td>{{vm.config.DaysBack}}</td>
+                    </tr>
+                    <tr>
+                        <th>Retry Settings</th>
+                        <td>
+                            Max {{vm.config.MaxAttempts}} attempts, base backoff {{vm.config.BaseBackoff}}.
+                            Subscriptions deactivated after {{vm.config.MaxFailuresBeforeDisabling}} consecutive failures.
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Parallelism</th>
+                        <td>Up to {{vm.config.MaxDegreeOfParallelism}} concurrent sends, batches of {{vm.config.BatchSize}}.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </umb-box-content>
+    </umb-box>
+
+    <umb-box ng-show="vm.queueHealth">
+        <umb-box-header title="Queue Health (Today)"></umb-box-header>
+        <umb-box-content>
+            <p class="muted"><small>Counts for UTC bucket {{vm.queueHealth.BucketDate | date:'mediumDate'}}. Sent rows are purged after 7 days; Dead rows are retained for triage.</small></p>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th title="Waiting to be sent (or scheduled to retry)">Pending</th>
+                        <th title="Currently claimed by a worker. Should be low and transient.">In Flight</th>
+                        <th title="Sent successfully today">Sent</th>
+                        <th title="Hit a non-terminal failure">Failed</th>
+                        <th title="Exhausted retries or permanently failed — inspect LastError to triage">Dead</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{vm.queueHealth.Pending}}</td>
+                        <td ng-class="{ 'text-warning': vm.queueHealth.InFlight > 0 }">{{vm.queueHealth.InFlight}}</td>
+                        <td>{{vm.queueHealth.Sent}}</td>
+                        <td>{{vm.queueHealth.Failed}}</td>
+                        <td ng-class="{ 'text-error': vm.queueHealth.Dead > 0 }">{{vm.queueHealth.Dead}}</td>
+                        <td>{{vm.queueHealth.Total}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </umb-box-content>
+    </umb-box>
+
+    <umb-box>
+        <umb-box-header title="Unsubscribe Email"></umb-box-header>
+        <umb-box-content>
+            <form autocomplete="off">
+                <p>You can unsubscribe an email address from <i>all</i> alert subscriptions they are signed-up to. Just enter the email address below:</p>
+
+                <input type="email" id="jobalert-email" ng-model="vm.email" placeholder="Enter the email address to unsubscribe" class="umb-property-editor umb-textstring textstring" required>
+
+                <button type="submit" class="btn btn-primary" ng-click="vm.submitEmail()" style="margin-bottom:10px; margin-left:10px">Unsubscribe</button>
+
+                <p class="muted"><small>Note: this will remove all subscriptions for this email. The person will not be informed.</small></p>
+            </form>
+        </umb-box-content>
+    </umb-box>
+
+    <umb-box ng-show="vm.displayRunButton">
+        <umb-box-header title="Trigger Alerts (Admins Only)"></umb-box-header>
+        <umb-box-content>
+            <p>Use the button below to trigger a job alert send. This will run in the background and may take some time. The dashboard will refresh while it waits for the run to finish.</p>
+            <p>
+
+                <label for="daysBack">Days Back:</label> <input id="daysBack" type="number" min="1" step="1" ng-model="vm.daysBack" style="width:80px"  required /> <small>This is the number of days back the system looks for new jobs</small>
+
+                <br /><br />
+
+                <umb-button action="vm.sendAlerts()" type="button" button-style="action" state="vm.sendButtonState" label="Send Job Alerts" disabled="vm.sendButtonState === 'busy'">
+                </umb-button>
+            </p>
+
+            <div ng-show="vm.sendStatus" class="alert" ng-class="{ 'alert-info': vm.sendButtonState === 'busy' || vm.sendButtonState === 'init', 'alert-success': vm.sendButtonState === 'success', 'alert-error': vm.sendButtonState === 'error' }" style="margin-top:15px">
+                <strong ng-show="vm.isPollingRuns">Working...</strong>
+                <span>{{vm.sendStatus}}</span>
+            </div>
+        </umb-box-content>
+    </umb-box>
+
+    <umb-box ng-show="vm.showDevelopmentTools()">
+        <umb-box-header title="Development Tools (Admins Only)"></umb-box-header>
+        <umb-box-content>
+            <div class="alert alert-warning" style="margin-bottom:15px">
+                These tools are only available in the Development environment. Seeded subscribers use
+                <code>@happydance.love</code> addresses so they pass the default local recipient allowlist.
+            </div>
+
+            <p>
+                <label for="seedCount">Random subscribers:</label>
+                <input id="seedCount" type="number" min="1" max="500" step="1" ng-model="vm.seedCount" style="width:80px" required />
+                <umb-button action="vm.seedRandomSubscriptions()" type="button" button-style="action" state="vm.seedButtonState" label="Add Subscribers" disabled="vm.seedButtonState === 'busy'">
+                </umb-button>
+            </p>
+
+            <p>
+                <umb-button action="vm.runCleanup()" type="button" button-style="warning" state="vm.cleanupButtonState" label="Run Cleanup" disabled="vm.cleanupButtonState === 'busy'">
+                </umb-button>
+                <small class="muted">Runs inactive/expired subscription cleanup, stale InFlight recovery, and Sent/Dead queue purges.</small>
+            </p>
+
+            <p>
+                <umb-button action="vm.runIntegrationSmokeTest()" type="button" button-style="info" state="vm.smokeButtonState" label="Run Smoke Test" disabled="vm.smokeButtonState === 'busy' || !vm.canRunIntegrationSmokeTest()">
+                </umb-button>
+                <small class="muted">Seeds subscribers, starts a send, attempts a concurrent send, then adds and removes subscribers while the first run is active.</small>
+                <small class="muted" ng-show="vm.config && !vm.config.SmtpIsLocalhost">Requires SMTP host to be localhost. Current host: {{vm.config.SmtpHost || 'not set'}}.</small>
+            </p>
+
+            <p>
+                <umb-button action="vm.resetTables()" type="button" button-style="danger" state="vm.resetButtonState" label="Reset All Tables" disabled="vm.resetButtonState === 'busy'">
+                </umb-button>
+                <small class="muted">Deletes all Job Alert subscriptions, pending sends, and run history after two confirmations.</small>
+            </p>
+
+            <div ng-show="vm.devToolStatus" class="alert alert-info" style="margin-top:15px">
+                {{vm.devToolStatus}}
+            </div>
+        </umb-box-content>
+    </umb-box>
+
+    <umb-box ng-show="vm.runs">
+        <umb-box-header title="Job Alert Runs (Last 28 days)"></umb-box-header>
+        <umb-box-content>
+            <p ng-show="vm.isPollingRuns" class="muted"><small>Refreshing while the background run is active.</small></p>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th title="When the generation of alerts started">Started</th>
+                        <th title="When the sending emails run started">Started Send</th>
+                        <th title="When the entire operation finished">Completed</th>
+                        <th title="How many emails were sent">Emails Sent</th>
+                        <th title="How many emails failed to send">Emails Failed</th>
+                        <th title="How many innactive accounts were removed">Accounts Removed</th>
+                        <th title="Whether the run completed successfully">Success</th>
+                        <th title="Per-run counters and any error message">Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="r in vm.runs">
+                        <td title="{{r.StartDate}}">{{r.StartDate | date:'medium'}}</td>
+                        <td title="{{r.SendDate}}">{{r.SendDate | date:'medium'}}</td>
+                        <td title="{{r.FinishDate}}">{{r.FinishDate | date:'medium'}}</td>
+                        <td>{{r.EmailsSent}}</td>
+                        <td>{{r.FailedCount}}</td>
+                        <td>{{r.Deleted}}</td>
+                        <td>{{r.Completed}}</td>
+                        <td><small>{{r.Message}}</small></td>
+                    </tr>
+                </tbody>
+            </table>
+        </umb-box-content>
+    </umb-box>
+
+</div>

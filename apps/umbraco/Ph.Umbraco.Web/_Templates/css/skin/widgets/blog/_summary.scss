@@ -1,0 +1,33 @@
+/* Table of Contents
+==================================================
+
+    #post-meta
+
+   ==================================================
+*/
+
+.card-blog-summary {
+  .card-title {
+      padding-top: 0;
+  }
+}
+
+/* ==========================================================================
+#post-meta
+========================================================================== */
+.post-meta {
+  li {
+    position: relative;
+    margin-bottom: .5em;
+    padding-left: 1.5em;
+  }
+  .icon-sprite {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 1.25em; 
+    height: 1.25em;
+    transform: translateY(-50%);
+    fill: rgba(0,0,0,0.6);
+  }
+}

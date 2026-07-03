@@ -1,0 +1,33 @@
+﻿#ph-cg .label.label-suggestion {
+    background-color: #3544b1;
+    color: white;
+}
+
+#ph-cg .label.label-warning {
+    background-color: #f0ac00;
+    color: white;
+}
+
+#ph-cg .label.label-error {
+    background-color: #d42054;
+    color: white;
+}
+
+#ph-cg .label.label-success {
+    background-color: #1fb572;
+    color: white;
+}
+
+#ph-cg x-highlight {
+    background-color: yellow;
+    color: black;
+    padding: 2px 2px;
+}
+
+#ph-cg .umb-box-content a {
+    text-decoration: underline;
+}
+
+#ph-cg ul.list-separator li:not(:last-child):after {
+    content: ", ";
+}

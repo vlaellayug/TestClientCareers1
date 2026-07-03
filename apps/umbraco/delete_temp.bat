@@ -1,0 +1,1 @@
+@RD /S /Q ".\Ph.Umbraco.Web\umbraco\Data\TEMP"

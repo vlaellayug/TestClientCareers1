@@ -1,0 +1,68 @@
+﻿<div ng-controller="Ph.Job.Controller as vm" class="ph-vacancies">
+
+    <umb-editor-view footer="true" header="false" style="top:-70px">
+
+        <umb-editor-container>
+
+            <umb-box>
+                <umb-box-content>
+                    <umb-box-header title="Job JSON"></umb-box-header>
+                    <h3>{{vm.job.Title}} <code>{{vm.id}}</code></h3>
+
+                    <div class="ph-vacancies-json-header">
+                        <div class="ph-vacancies-json-toolbar">
+                            <button type="button" class="btn btn-link btn-small" ng-click="vm.expandAll()">
+                                <umb-icon icon="icon-navigation-right"></umb-icon> Expand All
+                            </button>
+                            <button type="button" class="btn btn-link btn-small" ng-click="vm.collapseAll()">
+                                <umb-icon icon="icon-navigation-down"></umb-icon> Collapse All
+                            </button>
+                            <button type="button" class="btn btn-link btn-small" ng-click="vm.copyToClipboard()">
+                                <umb-icon icon="icon-documents"></umb-icon> Copy JSON
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ph-vacancies-json">
+                        <ph-json-tree data="vm.job" initial-depth="2" control="vm.treeControl"></ph-json-tree>
+                    </div>
+
+                    <h4>Cache Info</h4>
+                    <ul>
+                        <li ng-repeat="c in vm.cacheInfo.CachedItems">
+                            <p>
+                                <strong>{{ c.ContentType }} :- </strong>
+
+                                <span ng-if=(c.FileExists)>
+                                    Path: <code>{{c.Path}}</code> Created: <code>{{c.CreateTime}}</code> <em>({{c.DaysAgo}})</em>
+                                </span>
+                                <span ng-if=(!c.FileExists)>
+                                    <em>Not cached</em>
+                                </span>
+                            </p>
+                        </li>
+                    </ul>
+
+                    <umb-button ng-show="vm.cacheInfo.HasCachedItems" action="vm.clearCache()" type="button" button-style="warning" state="init" label="Clear Cache" disabled="vm.isLoading"></umb-button>
+
+                </umb-box-content>
+            </umb-box>
+
+            <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+        </umb-editor-container>
+        <umb-editor-footer>
+
+            <umb-editor-footer-content-right>
+                <umb-button type="button"
+                            button-style="link"
+                            label-key="general_close"
+                            shortcut="esc"
+                            action="model.close()">
+                </umb-button>
+            </umb-editor-footer-content-right>
+
+        </umb-editor-footer>
+
+    </umb-editor-view>
+</div>

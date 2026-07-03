@@ -1,0 +1,30 @@
+﻿#ph-activity-dashboard h4 {
+    margin:0;
+}
+
+#ph-activity-dashboard .row-header {
+    padding:12px 20px 0 20px;
+}
+
+#ph-activity-dashboard .avatar {
+    margin-right: 6px;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+}
+
+#ph-activity-dashboard .circle {
+    background-color: #f5c1bc;
+    margin-right: 6px;
+    vertical-align: top;
+    border-radius: 50%;
+    display: inline-block
+}
+
+#ph-activity-dashboard .table td a {
+    text-decoration:underline;
+}
+
+#ph-activity-dashboard .table td:first-child a {
+    text-decoration: none;
+}

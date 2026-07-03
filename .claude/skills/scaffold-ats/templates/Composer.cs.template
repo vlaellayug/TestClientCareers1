@@ -1,0 +1,57 @@
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Ph.Ats.{Ats};
+using Ph.Ats.{Ats}.HttpRest;
+using Ph.Ats.{Ats}.Models;
+using Ph.Ats.{Ats}.Services;
+using Ph.BasePackage.Extensions;
+using Ph.BasePackage.Services;
+using Ph.Import.Core;
+using Ph.Import.Core.Composing;
+using Ph.Import.Core.Services;
+using Ph.Jobs.Contracts;
+using Ph.Rest;
+
+namespace Ph.Import.Ats.{Ats}
+{
+    /// <summary>
+    /// Registers {ServiceName} ATS services with DI. Common services are registered in
+    /// <see cref="ComposerCommon"/> and <see cref="AzureComposerCommon"/>.
+    /// </summary>
+    [AtsProvider("{Ats}")]
+    [IndexProvider(IndexProviderType.{IndexProvider})]
+    public sealed class {Ats}Composer : IAtsProviderComposer
+    {
+        public void Compose(IUmbracoBuilder builder)
+        {
+            builder.Services.Configure<ImportConfig>(x => x.DataSourceName = "{Ats}");
+
+            builder.Services.Configure<{Ats}Config>(builder.Config.GetPhSection({Ats}Config.ConfigSectionName));
+
+            builder.Services.AddScoped<I{Ats}JobBoardService, {Ats}JobBoardService>();
+
+            builder.Services.AddScoped<IExternalDataService<{Ats}Job>, {Ats}VacancyService>();
+            builder.Services.AddTransient<IContentMapperService<AzureJob, {Ats}Job>, {Ats}ContentMapperService>();
+            builder.Services.AddTransient<IContentManagementService<AzureJob, {Ats}Job>, {Ats}ManagementService>();
+            builder.Services.AddTransient<IImportService<AzureJob>, {Ats}ImportService<{Ats}Job>>();
+            builder.Services.AddTransient<ILookupGenerationService<AzureJob>, {Ats}LookupGenerationService>();
+
+            builder.Services.AddUnique<IJobJsonService, {Ats}JobBoardService>(ServiceLifetime.Transient);
+            builder.Services.AddUnique<IAtsConfigService, {Ats}JobBoardService>(ServiceLifetime.Transient);
+            builder.Services.AddUnique<IRawAtsResponseService, {Ats}JobBoardService>(ServiceLifetime.Transient);
+
+            // {TOKEN_SERVICE} Include only when auth != None
+            builder.Services.AddScoped<{Ats}TokenService>();
+
+            builder.Services.AddHttpClient<{Ats}RestClient>()
+                .SetHandlerLifetime(TimeSpan.FromMinutes(5))
+                .AddPolicyHandler((f, _) =>
+                {
+                    var env = f.GetRequiredService<IWebHostEnvironment>();
+                    return env.IsProduction() ? HttpPolicies.DefaultRetryPolicy() : HttpPolicies.DevelopmentRetryPolicy();
+                })
+                .ConfigurePrimaryHttpMessageHandler(_ => HttpPolicies.AddClientHandlerWithCompression());
+        }
+    }
+}

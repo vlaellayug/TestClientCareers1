@@ -1,0 +1,109 @@
+﻿@using System.Collections
+@using System.Diagnostics
+@using System.Net.Mail
+@using System.Text
+@using System.Text.Json
+@using System.Web
+@using Microsoft.Extensions.Options
+@using Microsoft.Extensions.Primitives
+@using Ph.Azure.Search.Models
+@using Ph.BasePackage.Core
+@using Ph.BasePackage.Email
+@using Ph.BasePackage.Extensions
+@using Ph.BasePackage.Helpers
+@using Ph.Dashboards.Models;
+@using Ph.Import.Core
+@using Ph.Import.Core.Models
+@using Ph.Jobs.Contracts
+@using Ph.JobsBoard.Services.Abstractions
+@using Ph.Modules
+@using Umbraco.Cms.Core.Web
+
+@inherits UmbracoViewPage<Ph.Modules.Test.TestModel>
+@inject IUmbracoContextFactory umbracoContextFactory
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment webHostEnvironment
+@inject Ph.BasePackage.Services.IMailService phMailService
+@inject IJobSearchService<AzureJobResult> jobSearchService
+@inject IEmailBuilder emailBuilder
+@inject Ph.Modules.Services.ISiteService siteService
+@inject Ph.Azure.Search.Services.IAzureSearchService azureSearchService
+@inject IOptions<ImportConfig> importConfig
+@inject Ph.JobAlerts.Services.IAlertCreationService alertCreationService
+@inject Ph.JobAlerts.Services.IEmailBuilderService emailBuilderService
+@inject Ph.Ats.Ashby.Services.IAshbyJobBoardService ashbyJobBoardService
+@inject Ph.Ats.Ashby.Services.IAshbyFormService ashbyFormService
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Tests</title>
+    <link rel="stylesheet" href="@Bundles.Css.StyleCss">
+</head>
+<body>
+    <main class="container">
+        @{
+            Stopwatch sw = new Stopwatch();
+            sw.Start();
+
+            await FetchForm();
+
+            sw.Stop();
+            <pre>Time Taken: <code>@sw.Elapsed</code></pre>
+        }
+    </main>
+</body>
+</html>
+
+    @{
+    #pragma warning disable CS8321
+#pragma warning disable OPENAI001 // Type is for evaluation purposes only and is subject to change or removal in future updates. Suppress this diagnostic to proceed.
+
+    async Task FetchForm()
+    {
+        var response = await ashbyFormService.GetJobForm("35668943-1902-4169-a3cc-060587cda813");
+
+        @response.ToDebugHtml()
+
+        @response.Model.ToDebugHtml()
+    }
+
+    async Task FetchAshbyJobPostings()
+    {
+        var response = await ashbyJobBoardService.GetAllJobs();
+
+        @response.ToDebugHtml()
+
+        @response.Model.ToDebugCollectionHtml()
+    }
+
+    async Task TestMailService()
+    {
+        emailBuilder.AddHeading("This is a message");
+        emailBuilder.AddField("Name", "Daniel Booth");
+        emailBuilder.AddField("Site", "Hello World");
+        emailBuilder.AddBreak();
+
+        @Html.Raw(emailBuilder.ToString())
+
+        MailAddress emailFrom = new MailAddress("no-reply@happydance.love", "Happydance Test");
+
+        EmailMessage message = new EmailMessage("dan.booth@happydance.love", "Hello From Umbraco 13", "<p>This is a message from Umbraco HappyDance</p> Regards, Dan at HappyDance");
+
+        await phMailService.SendEmailAsync(emailFrom, message);
+
+        await phMailService.SendEmailFromDefaultAddressAsync(message);
+    }
+
+    async Task EmailBuilderTests()
+    {
+        emailBuilder.AddField("Hello", "Hello World");
+
+        <pre>@emailBuilder.ToString()</pre>
+
+        emailBuilder.ToString();
+    }
+
+#pragma warning restore OPENAI001 // Type is for evaluation purposes only and is subject to change or removal in future updates. Suppress this diagnostic to proceed.
+#pragma warning restore CS8321
+}

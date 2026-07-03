@@ -1,0 +1,18 @@
+using Ph.Ats.{Ats}.Models;
+using Ph.BasePackage.Models;
+
+namespace Ph.Ats.{Ats}.Services
+{
+    /// <summary>
+    /// Public surface of the {ServiceName} API client used by the import pipeline and
+    /// (optionally) the Easy Apply provider adapter.
+    /// </summary>
+    public interface I{Ats}JobBoardService
+    {
+        /// <summary>Fetches all currently published jobs from {ServiceName}.</summary>
+        Task<DataResponse<IEnumerable<{Ats}Job>>> GetAllJobs(CancellationToken cancellationToken = default);
+
+        /// <summary>Fetches a single job by its {ServiceName} identifier.</summary>
+        Task<DataResponse<{Ats}Job>> GetJob(string id, CancellationToken cancellationToken = default);
+    }
+}

@@ -1,0 +1,50 @@
+using System.Net.Http.Headers;
+using System.Text;
+using Microsoft.Extensions.Options;
+using Ph.Rest;
+using Umbraco.Cms.Core.Cache;
+
+namespace Ph.Ats.{Ats}.HttpRest
+{
+    /// <summary>
+    /// Adds the {ServiceName} API key to outgoing requests using HTTP Basic auth.
+    /// Mirrors the pattern in <c>Ph.Ats.Greenhouse.HttpRest.ApiKeyTokenService</c> — adjust
+    /// the auth scheme if {ServiceName} uses bearer tokens, custom headers, etc.
+    /// </summary>
+    public sealed class {Ats}TokenService : ITokenService
+    {
+        private const string CacheKeyName = "{Ats}.ApiKey";
+        private static readonly TimeSpan CacheTimeSpan = TimeSpan.FromMinutes(30);
+
+        private readonly IOptions<{Ats}Config> config;
+        private readonly AppCaches appCaches;
+
+        public {Ats}TokenService(IOptions<{Ats}Config> config, AppCaches appCaches)
+        {
+            this.config = config;
+            this.appCaches = appCaches;
+        }
+
+        public void AddTokenToHeader(HttpRequestHeaders headers, IAccessToken token)
+        {
+            if (!string.IsNullOrEmpty(config.Value.ApiKey))
+            {
+                headers.Authorization = new AuthenticationHeaderValue("Basic", token.Token);
+            }
+        }
+
+        public Task<IAccessToken> GetAuthToken(HttpClient client, CancellationToken cancellationToken = default)
+        {
+            var token = appCaches.RuntimeCache.GetCacheItem<ApiKeyToken>(CacheKeyName);
+
+            if (token == null)
+            {
+                var key = Convert.ToBase64String(Encoding.UTF8.GetBytes(config.Value.ApiKey + ":"));
+                token = new ApiKeyToken(key);
+                appCaches.RuntimeCache.InsertCacheItem(CacheKeyName, () => token, CacheTimeSpan);
+            }
+
+            return Task.FromResult((IAccessToken)token);
+        }
+    }
+}

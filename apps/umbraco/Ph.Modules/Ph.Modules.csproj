@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);1591;1573</NoWarn>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Http" />
+		<PackageReference Include="Smidge.Nuglify" />
+		<PackageReference Include="Umbraco.Cms" />
+		<PackageReference Include="Umbraco.Community.Contentment" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.ContentApi.Contracts\Ph.ContentApi.Contracts.csproj" />
+		<ProjectReference Include="..\Ph.EasyApply.Abstractions\Ph.EasyApply.Abstractions.csproj" />
+		<ProjectReference Include="..\Ph.Azure.Import\Ph.Azure.Import.csproj" />
+		<ProjectReference Include="..\Ph.BasePackage\Ph.BasePackage.csproj" />
+		<ProjectReference Include="..\Ph.Cognition\Ph.Cognition.csproj" />
+		<ProjectReference Include="..\Ph.Examine.Searcher\Ph.Examine.Searcher.csproj" />
+		<ProjectReference Include="..\Ph.Gts.Api\Ph.Gts.Api.csproj" />
+		<ProjectReference Include="..\Ph.ImageCrops\Ph.ImageCrops.csproj" />
+		<ProjectReference Include="..\Ph.Import.Core\Ph.Import.Core.csproj" />
+		<ProjectReference Include="..\Ph.Video\Ph.Video.csproj" />
+	</ItemGroup>
+</Project>

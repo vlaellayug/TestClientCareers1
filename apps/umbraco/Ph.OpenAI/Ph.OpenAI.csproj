@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.BasePackage\Ph.BasePackage.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="OpenAI" />
+		<PackageReference Include="Umbraco.Cms" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+{
+  "javascript": [
+    "~/App_Plugins/Ph.Dashboard.Activity/ph.Activity.Controller.js",
+    "~/App_Plugins/Ph.Dashboard.Activity/ph.Activity.Resources.js"
+  ],
+  "css": [
+    "~/App_Plugins/Ph.Dashboard.Activity/ph.Activity.css"
+  ]
+}

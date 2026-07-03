@@ -1,0 +1,4 @@
+    "{Section}": {
+      "ApiBaseUri": "https://api.example.com/",
+      "ApiKey": ""
+    }

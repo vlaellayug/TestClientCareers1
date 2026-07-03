@@ -1,0 +1,123 @@
+<div class="user-cleanup-details" ng-controller="Ph.UserCleanupDetails.Controller as detailsVm" ng-init="detailsVm.init(model)">
+    <umb-editor-view>
+        <umb-editor-header name="model.title" hide-alias="true" hide-icon="true" hide-description="true"></umb-editor-header>
+
+        <umb-editor-container>
+            <!-- User Info Card -->
+            <div class="user-info-card">
+                <div class="user-info-avatar">
+                    <i class="icon icon-user"></i>
+                </div>
+                <div class="user-info-details">
+                    <h3 class="user-info-name">{{model.details.userName}}</h3>
+                    <div class="user-info-email">{{model.details.email}}</div>
+                    <div class="user-info-meta">
+                        <span class="user-info-id">ID: {{model.details.userId}}</span>
+                        <span ng-if="model.details.canDelete" class="status-badge status-badge--success">
+                            <i class="icon icon-check"></i> Can be deleted
+                        </span>
+                        <span ng-if="!model.details.canDelete" class="status-badge status-badge--warning">
+                            <i class="icon icon-block"></i> Cannot be deleted
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <umb-box>
+                <umb-box-header title="Database References">
+                    <span class="references-note">Critical = blocks deletion | Cleanup = auto-removed | Click count to view data</span>
+                </umb-box-header>
+                <umb-box-content>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Table</th>
+                                <th>Column</th>
+                                <th>Description</th>
+                                <th>Count</th>
+                                <th>Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="ref in model.details.references" ng-class="{'umb-table--highlight': ref.isCritical && ref.count > 0}">
+                                <td><code>{{ref.tableName}}</code></td>
+                                <td><code>{{ref.columnName}}</code></td>
+                                <td>{{ref.description}}</td>
+                                <td>
+                                    <button ng-if="ref.count > 0" type="button" class="count-button count-button--clickable" ng-click="detailsVm.viewReferenceData(ref)" title="Click to view {{ref.count}} records">
+                                        {{ref.count}}
+                                        <i class="icon icon-eye"></i>
+                                    </button>
+                                    <span ng-if="ref.count === 0" class="count-button count-button--zero">
+                                        0
+                                    </span>
+                                </td>
+                                <td>
+                                    <span ng-if="ref.isCritical" class="umb-badge umb-badge--danger">Critical</span>
+                                    <span ng-if="!ref.isCritical" class="umb-badge umb-badge--default">Cleanup</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </umb-box-content>
+            </umb-box>
+
+            <!-- Reassign References Section (only shown when user has critical references) -->
+            <umb-box ng-if="!model.details.canDelete" class="reassign-section">
+                <umb-box-header title="Reassign References"></umb-box-header>
+                <umb-box-content>
+                    <div class="reassign-info">
+                        <p>
+                            <i class="icon icon-alert color-warning"></i>
+                            This user has <strong>{{model.details.criticalReferenceCount}}</strong> critical reference(s) that prevent deletion.
+                            You can reassign these references to another active user to enable deletion.
+                        </p>
+                    </div>
+
+                    <div class="reassign-form">
+                        <div class="reassign-field">
+                            <label>Reassign all references to:</label>
+                            <select ng-model="detailsVm.selectedTargetUser"
+                                    ng-options="user as (user.name + ' (' + user.email + ')') for user in detailsVm.activeUsers"
+                                    ng-disabled="detailsVm.loadingUsers || detailsVm.reassigning"
+                                    class="reassign-select">
+                                <option value="">-- Select a user --</option>
+                            </select>
+                            <button type="button" class="btn btn-link btn-refresh" ng-click="detailsVm.loadActiveUsers()" ng-disabled="detailsVm.loadingUsers" title="Refresh user list">
+                                <i class="icon" ng-class="{'icon-sync': !detailsVm.loadingUsers, 'icon-loading': detailsVm.loadingUsers}"></i>
+                            </button>
+                        </div>
+
+                        <div ng-if="detailsVm.selectedTargetUser" class="reassign-warning">
+                            <i class="icon icon-alert-alt"></i>
+                            <strong>Note:</strong> This will transfer all content ownership, version history, and audit log entries
+                            from <em>{{model.details.userName}}</em> to <em>{{detailsVm.selectedTargetUser.name}}</em>.
+                        </div>
+
+                        <div class="reassign-actions">
+                            <button type="button"
+                                    class="btn btn-warning"
+                                    ng-click="detailsVm.confirmReassign()"
+                                    ng-disabled="!detailsVm.selectedTargetUser || detailsVm.reassigning">
+                                <i class="icon" ng-class="{'icon-undo': !detailsVm.reassigning, 'icon-loading': detailsVm.reassigning}"></i>
+                                {{detailsVm.reassigning ? 'Reassigning...' : 'Reassign References'}}
+                            </button>
+                        </div>
+                    </div>
+                </umb-box-content>
+            </umb-box>
+
+        </umb-editor-container>
+
+        <umb-editor-footer>
+            <umb-editor-footer-content-right>
+                <umb-button type="button"
+                            button-style="link"
+                            label-key="general_close"
+                            shortcut="esc"
+                            action="model.close()">
+                </umb-button>
+            </umb-editor-footer-content-right>
+        </umb-editor-footer>
+    </umb-editor-view>
+</div>

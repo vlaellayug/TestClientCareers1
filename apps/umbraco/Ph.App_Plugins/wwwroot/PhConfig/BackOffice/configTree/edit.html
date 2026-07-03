@@ -1,0 +1,58 @@
+﻿<div ng-controller="Ph.Config.Edit.Controller as vm">
+
+    <form name="recognitionForm" val-form-manager>
+        <umb-editor-view>
+            <umb-editor-header name="'Update Setting'" name-locked="true" hide-alias="true" hide-description="true" hide-icon="true">
+            </umb-editor-header>
+
+            <umb-editor-container class="form-horizontal">
+                <umb-box>
+                    <umb-box-header title="Edit {{vm.environment}} Setting"></umb-box-header>
+
+                    <umb-box-content>
+
+                        <umb-property ng-if="!vm.isLoading" property="property" ng-repeat="property in vm.properties">
+                            <umb-property-editor model="property"></umb-property-editor>
+                        </umb-property>
+
+                        <umb-control-group ng-if="!vm.isLoading && vm.setting && vm.setting.ValueType === 'File'" label="Replacement File" description="Optional — choose a new file to replace the stored encrypted content. Leave empty to keep the existing file (useful when only toggling Deletable).">
+                            <input type="file" onchange="angular.element(this).scope().vm.setFile(this.files)" />
+                            <p class="muted" ng-if="vm.replacementFile">{{vm.replacementFile.name}} ({{vm.replacementFile.size | number}} bytes)</p>
+                        </umb-control-group>
+
+                        <umb-load-indicator ng-if="vm.isLoading"></umb-load-indicator>
+
+                    </umb-box-content>
+                </umb-box>
+
+                <umb-box ng-if="!vm.setting || vm.setting.ValueType !== 'File'">
+                    <umb-box-header title="Encryption Key"></umb-box-header>
+
+                    <umb-box-content>
+
+                        <p class="muted">To reveal the currently edited value you need to add the encryption key below:</p>
+
+                        <input type="password" ng-model="vm.key" placeholder="Enter the key..." style="width:420px" maxlength="128" autocomplete="off" />
+
+                        <umb-button action="vm.addKey()" type="button" button-style="primary" label="Reveal" disabled="!vm.key || vm.key.length < 8"></umb-button>
+
+                    </umb-box-content>
+                </umb-box>
+
+            </umb-editor-container>
+
+            <umb-editor-footer>
+
+                <umb-editor-footer-content-right>
+                    <umb-button action="vm.close()" type="button" button-style="link" shortcut="esc" label="Cancel"></umb-button>
+
+                    <umb-button action="vm.save(model)" type="button" button-style="success" label="Save" state="vm.saveButtonState"></umb-button>
+
+                </umb-editor-footer-content-right>
+
+            </umb-editor-footer>
+
+        </umb-editor-view>
+    </form>
+    
+</div>

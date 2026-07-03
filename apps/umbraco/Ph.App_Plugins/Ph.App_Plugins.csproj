@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+	<PropertyGroup>
+		<StaticWebAssetBasePath>App_Plugins</StaticWebAssetBasePath>
+	</PropertyGroup>
+	<ItemGroup>
+		<SupportedPlatform Include="browser" />
+	</ItemGroup>
+	<ItemGroup>
+		<Content Remove="appsettings-schema*.json" />
+		<None Include="appsettings-schema*.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+		<Content Remove="packages.lock.json" />
+		<None Include="packages.lock.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Umbraco.Cms" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+	</ItemGroup>
+	<ItemGroup>
+		<EmbeddedResource Include="wwwroot\**\package.manifest" />
+	</ItemGroup>
+</Project>

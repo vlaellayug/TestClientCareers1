@@ -1,0 +1,18 @@
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using Ph.Rest;
+
+namespace Ph.Ats.{Ats}.HttpRest
+{
+    /// <summary>
+    /// REST client for the {ServiceName} API.
+    /// Mirror the pattern used by <c>Ph.Ats.Greenhouse.HttpRest.JobBoardRestClient</c> for additional methods.
+    /// </summary>
+    public sealed class {Ats}RestClient : RestClientBase
+    {
+        public {Ats}RestClient(HttpClient httpClient, ILogger<{Ats}RestClient> logger, IOptions<{Ats}Config> config{TOKEN_SERVICE_PARAM})
+            : base(httpClient, logger, config{TOKEN_SERVICE_ARG})
+        {
+        }
+    }
+}

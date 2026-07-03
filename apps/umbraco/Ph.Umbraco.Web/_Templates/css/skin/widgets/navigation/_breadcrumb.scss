@@ -1,0 +1,10 @@
+
+.breadcrumb-item {
+  a {
+    color: $link-color;
+    &:hover,
+    &:focus {
+      text-decoration: underline;
+    }
+  }
+}

@@ -1,0 +1,186 @@
+﻿<div ng-controller="Ph.ApplicationLogRecent.Controller as vm" class="ph-vacancies">
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+        <div class="umb-pane">
+
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px;">
+                <div>
+                    <h1 style="display: flex; align-items: center; gap: 15px; margin: 0;">
+                        <span class="color-indigo icon icon-chart-curve"></span>
+                        Recent Activity
+                    </h1>
+                    <p class="muted" style="margin-left: 45px; margin-top: 5px;">Live rolling statistics for the selected period.</p>
+                </div>
+
+                <div style="display: flex; flex-direction: column; align-items: flex-end;">
+                    <label class="control-label" style="font-size: 11px; margin-bottom: 5px; font-weight: bold; text-transform: uppercase; color: #999;">Reporting Period</label>
+                    <select ng-model="vm.daysBack"
+                            ng-options="option.value as option.label for option in vm.daysBackOptions"
+                            ng-change="vm.changePeriod()"
+                            class="umb-dropdown"
+                            style="width: 160px; height: 32px; border-radius: 4px;">
+                    </select>
+                    <umb-load-indicator ng-show="vm.isLoading" style="margin-top: 10px;"></umb-load-indicator>
+                </div>
+            </div>
+
+            <div ng-if="vm.dashboard.Counts" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px;">
+
+                <div class="umb-box" style="margin: 0;">
+                    <div class="umb-box-content text-center" style="padding: 25px 20px;">
+                        <small class="muted uppercase" style="letter-spacing: 1px; font-weight: bold;">Total Attempts</small>
+                        <h1 style="font-size: 3.5em; margin: 15px 0; line-height: 1;">{{vm.dashboard.Counts.Total | number}}</h1>
+                        <div class="muted">100% of traffic</div>
+                    </div>
+                </div>
+
+                <div class="umb-box" style="margin: 0; border-top: 4px solid #28a745;">
+                    <div class="umb-box-content text-center" style="padding: 25px 20px;">
+                        <small class="color-green uppercase" style="letter-spacing: 1px; font-weight: bold;">Successful</small>
+                        <h1 style="font-size: 3.5em; margin: 15px 0; line-height: 1;" class="color-green">{{vm.dashboard.Counts.Success | number}}</h1>
+                        <div><strong>{{vm.dashboard.Counts.SuccessPercent}}%</strong> Success Rate</div>
+                    </div>
+                </div>
+
+                <div class="umb-box" style="margin: 0; border-top: 4px solid #dc3545;">
+                    <div class="umb-box-content text-center" style="padding: 25px 20px;">
+                        <small class="color-red uppercase" style="letter-spacing: 1px; font-weight: bold;">Errors</small>
+                        <h1 style="font-size: 3.5em; margin: 15px 0; line-height: 1;" class="color-red">{{vm.dashboard.Counts.Error | number}}</h1>
+                        <div><strong>{{vm.dashboard.Counts.ErrorPercent}}%</strong> Error Rate</div>
+                    </div>
+                </div>
+
+                <div class="umb-box" style="margin: 0; background-color: #fbfbfb;">
+                    <div class="umb-box-content text-center" style="padding: 25px 20px;">
+                        <small class="muted uppercase" style="letter-spacing: 1px; font-weight: bold;">Unique Candidates</small>
+                        <h1 style="font-size: 3em; margin: 15px 0; line-height: 1;">{{vm.dashboard.SessionCounts.TotalSessions | number}}</h1>
+                        <div class="muted">Distinct sessions detected</div>
+                    </div>
+                </div>
+
+                <div class="umb-box" style="margin: 0; background-color: #f8fff9;">
+                    <div class="umb-box-content text-center" style="padding: 25px 20px;">
+                        <small class="color-green uppercase" style="letter-spacing: 1px; font-weight: bold;">Converted</small>
+                        <h1 style="font-size: 3em; margin: 15px 0; line-height: 1;" class="color-green">{{vm.dashboard.SessionCounts.SuccessfulSessions | number}}</h1>
+                        <div>Sessions with &ge; 1 success</div>
+                    </div>
+                </div>
+
+                <div class="umb-box" style="margin: 0; background-color: #fff8f8;">
+                    <div class="umb-box-content text-center" style="padding: 25px 20px;">
+                        <small class="color-red uppercase" style="letter-spacing: 1px; font-weight: bold;">Abandoned</small>
+                        <h1 style="font-size: 3em; margin: 15px 0; line-height: 1;" class="color-red">{{vm.dashboard.SessionCounts.FailedSessions | number}}</h1>
+                        <div>Sessions with <strong>zero</strong> successes</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 3fr 2fr; gap: 20px;">
+
+                <umb-box ng-if="vm.dashboard.TopErrors && vm.dashboard.TopErrors.length > 0">
+                    <umb-box-header title="Top Error Codes"><small class="muted">Last {{vm.daysBack}} days</small></umb-box-header>
+                    <umb-box-content style="padding: 0;">
+                        <table class="table table-hover" style="margin: 0;">
+                            <thead>
+                                <tr style="background: #fdfdfd; border-bottom: 1px solid #eee;">
+                                    <th style="padding-left: 20px;">Error Code</th>
+                                    <th>Upstream</th>
+                                    <th class="text-right">Occurrences</th>
+                                    <th style="padding-left: 40px; width: 200px;">Share of Errors</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="err in vm.dashboard.TopErrors">
+                                    <td style="padding-left: 20px; vertical-align: middle;">
+                                        <div style="display: flex; align-items: center; gap: 10px;">
+                                            <code>{{err.ErrorCode}}</code>
+                                            <button type="button" class="btn btn-link btn-small" style="padding: 0; text-decoration: none;" ng-click="vm.filterLogsByError(err.ErrorCode, err.UpstreamStatus)">
+                                                <i class="icon icon-search color-indigo"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td style="vertical-align: middle;">
+                                        <umb-badge ng-if="err.UpstreamStatus === 0" size="s" color="info">Local</umb-badge>
+                                        <umb-badge ng-if="err.UpstreamStatus !== 0" size="s" color="warning">{{err.UpstreamStatus}}</umb-badge>
+                                    </td>
+                                    <td class="text-right" style="vertical-align: middle;"><strong>{{err.Count | number}}</strong></td>
+                                    <td style="padding-left: 40px; vertical-align: middle;">
+                                        <div style="display: flex; align-items: center; gap: 15px;">
+                                            <div class="progress" style="margin: 0; width: 100px; height: 8px; background: #eee; border-radius: 4px; overflow: hidden;">
+                                                <div class="bar bar-danger" ng-style="{width: err.PercentOfErrors + '%'}"></div>
+                                            </div>
+                                            <span class="muted" style="font-size: 11px;">{{err.PercentOfErrors}}%</span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </umb-box-content>
+                </umb-box>
+
+                <umb-box ng-if="vm.dashboard.Languages && vm.dashboard.Languages.length > 0">
+                    <umb-box-header title="Language Performance"><small class="muted">Last {{vm.daysBack}} days</small></umb-box-header>
+                    <umb-box-content style="padding: 0;">
+                        <table class="table table-hover" style="margin: 0;">
+                            <thead>
+                                <tr style="background: #fdfdfd; border-bottom: 1px solid #eee;">
+                                    <th style="padding-left: 20px;">Language</th>
+                                    <th class="text-right">Attempts</th>
+                                    <th class="text-right" style="padding-right: 20px;">Success Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="lang in vm.dashboard.Languages">
+                                    <td style="padding-left: 20px; vertical-align: middle;">
+                                        <span class="umb-badge umb-badge--xs" style="text-transform: uppercase; font-weight: bold;">{{lang.LangCode}}</span>
+                                    </td>
+                                    <td class="text-right" style="vertical-align: middle;">{{lang.Total | number}}</td>
+                                    <td class="text-right" style="padding-right: 20px; vertical-align: middle;">
+                                        <strong ng-class="{'color-green': lang.SuccessRate >= 80, 'color-red': lang.SuccessRate < 60}">
+                                            {{lang.SuccessRate}}%
+                                        </strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </umb-box-content>
+                </umb-box>
+
+            </div>
+
+            <div style="margin-top: 40px;">
+                <umb-box>
+                    <umb-box-header title="Understanding the Dashboard Metrics" icon="icon-info"></umb-box-header>
+                    <umb-box-content>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 10px;">
+
+                            <div>
+                                <h4 class="uppercase muted" style="font-size: 12px; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                                    System Health (Technical)
+                                </h4>
+                                <p><strong>Total Attempts:</strong> Every "Submit" click. This includes retries if a user hits an error and tries again.</p>
+                                <p><strong>Success Rate:</strong> Percentage of raw attempts that resulted in ATS returning a success code.</p>
+                                <p><strong>Top Error Codes:</strong> Breakdown of specific technical failures. Use the <i class="icon icon-search"></i> icon to view specific instances.</p>
+                            </div>
+
+                            <div>
+                                <h4 class="uppercase muted" style="font-size: 12px; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+                                    Candidate Success (Human)
+                                </h4>
+                                <p><strong>Unique Candidates (Sessions):</strong> Individual users identified via a short-lived correlation cookie. Multiple attempts by one person are grouped here.</p>
+                                <p><strong>Converted:</strong> A session where the candidate eventually succeeded, even if they hit errors during previous attempts.</p>
+                                <p><strong>Abandoned:</strong> A "True Failure" where a candidate hit errors and never reached a successful submission.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="alert alert-info" style="margin-top: 20px; margin-bottom: 0;">
+                            <i class="icon icon-info"></i>
+                            <strong>Why the difference?</strong> A 60% Success Rate might look alarming, but if the Conversion Rate is 98%, it means candidates are successfully overcoming validation errors to finish their applications.
+                        </div>
+                    </umb-box-content>
+                </umb-box>
+            </div>
+
+        </div>
+    </umb-editor-view>
+</div>

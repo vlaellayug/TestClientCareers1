@@ -1,0 +1,657 @@
+{
+  "info": {
+    "name": "Alumni Bridge POC",
+    "description": "End-to-end test flow for the Alumni headless authentication + Restrict Public Access bridge.\n\n## Quick start\n\n1. Set the collection variables: `baseUrl`, `apiKey`, `alumniPassword`, `protectedContentPath`, `publicContentPath`. Set `apiKey` to a valid HD Content API key (Settings → API Settings).\n2. In the Umbraco back-office, pick one content node and add Restrict Public Access → group → \"Alumni Members\". That node's path goes in `protectedContentPath` (no leading or trailing slash, e.g. `home/team-page`).\n3. Run **1. Setup** in order, then **2. Bearer auth** in order. The login request auto-saves the access token into the `accessToken` variable, so steps 2.2–2.4 just work.\n\n## Folders\n\n- **0. Prerequisites** — manual setup notes (fixture seeding via the production flow).\n- **2. Bearer auth (production flow)** — login → bearer token → access protected content. This is what the headless front-end will do.\n- **4. Access request + activation** — server-to-server submit, back-office approve/reject, activation link validate + consume.\n- **5. Password reset + change** — forgot-password email flow (validate + consume) and authenticated change-password, both ending in full token revocation.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost:44377",
+      "description": "Scheme + host + port for the Ph.Umbraco.Web dev server (no trailing slash)."
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "description": "HD Content API key (Settings → API Settings). Required by the [ApiAccess] filter for unauthenticated content requests. Set the value via Postman's *Current Value* column locally — keep this committed Initial Value blank so the secret never lands in git."
+    },
+    {
+      "key": "alumniEmail",
+      "value": "alice@ex.com",
+      "description": "Email of the primary alumni test subject (seeded by 1.1)."
+    },
+    {
+      "key": "alumniPassword",
+      "value": "Test123!",
+      "description": "Plaintext password for alice. Used by 1.2 (seed) and 2.1 (login)."
+    },
+    {
+      "key": "secondAlumniEmail",
+      "value": "bob@ex.com",
+      "description": "Email of the secondary alumni test subject."
+    },
+    {
+      "key": "secondAlumniPassword",
+      "value": "Test123!",
+      "description": "Plaintext password for bob."
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "description": "Auto-populated by 2.1 or 2.1b Login. Used by every bearer-flow request below."
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "description": "Auto-populated by 2.1b Login. Used by the future /oauth2/revoke step in Phase 2."
+    },
+    {
+      "key": "idToken",
+      "value": "",
+      "description": "Auto-populated by 2.1b Login (when scope includes openid). A real JWT; paste into jwt.io to inspect sub/name/email."
+    },
+    {
+      "key": "accessRequestEmail",
+      "value": "",
+      "description": "Auto-populated by 4.1 Public submit — captures the email used to submit the access request so 4.5/4.6 can pre-check and consume the same alumni's activation link without copy-pasting. Distinct from {{alumniEmail}}, which points at the pre-seeded fixture (alice)."
+    },
+    {
+      "key": "activationToken",
+      "value": "",
+      "description": "Paste the one-time activation token from the approval email (Papercut → activation email → query string after &token=) into the Current Value column. Used by 4.5 (validate) and 4.6 (consume). Cleared by 4.6 on success."
+    },
+    {
+      "key": "passwordResetToken",
+      "value": "",
+      "description": "Paste the one-time reset token from the password-reset email (Papercut → reset email → query string after &token=) into the Current Value column. Used by 5.2 (validate) and 5.3 (consume). Invalidated automatically once the password changes."
+    },
+    {
+      "key": "newAlumniPassword",
+      "value": "NewTest123!",
+      "description": "The password set by 5.3 (reset) / 5.4 (change). After running either, update {{alumniPassword}} to this value (or swap the two) before re-running 2.1 Login."
+    },
+    {
+      "key": "publicContentPath",
+      "value": "en",
+      "description": "Path (no leading/trailing slash) of a public content node — used as a sanity check that the API works at all. e.g. 'home'."
+    },
+    {
+      "key": "protectedContentPath",
+      "value": "en/teams",
+      "description": "Path of a content node with Restrict Public Access set to the 'Alumni Members' group. e.g. 'home/team-page'."
+    },
+    {
+      "key": "acceptLanguage",
+      "value": "en-US",
+      "description": "Sent as the Accept-Language header on content requests. Switch to 'pt' or 'es' (configured in Umbraco's Languages settings) to verify the alumni profile / tags / directory + the activation email all render in that culture. The first token on the header wins per the standard."
+    },
+    {
+      "key": "nodeId",
+      "value": "1364",
+      "description": "(Cookie-flow only.) Content node id used by the dev /protect /can-access /unprotect endpoints."
+    },
+    {
+      "key": "loginNodeId",
+      "value": "1271",
+      "description": "(Cookie-flow only.) Login redirect node id."
+    },
+    {
+      "key": "errorNodeId",
+      "value": "1271",
+      "description": "(Cookie-flow only.) No-access redirect node id."
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Prerequisites (manual setup)",
+      "description": "The spike fixture-seeder endpoints (`/alumni-spike/*`) have been removed. Before running anything below, create alumni rows manually via the production flow: submit `POST /alumni/access-requests`, approve in the back-office Access Requests tree, then activate the alumni from the activation email link. Set `alumniEmail` / `alumniPassword` and `secondAlumniEmail` / `secondAlumniPassword` in the collection variables to whatever you provisioned.",
+      "item": []
+    },
+    {
+      "name": "2. Bearer auth (production flow)",
+      "description": "What the headless front-end actually does. Login returns a bearer token; that token is sent in the Authorization header on every protected content request.",
+      "item": [
+        {
+          "name": "2.1 Login via /oauth2/token → saves access + refresh + id token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Hits the unified /oauth2/token endpoint. Captures access_token,",
+                  "// refresh_token, and id_token into collection variables so the",
+                  "// downstream bearer requests + /oauth2/revoke step just work.",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    if (json && json.access_token) {",
+                  "        pm.collectionVariables.set('accessToken', json.access_token);",
+                  "        console.log('Saved access_token (' + json.access_token.length + ' chars).');",
+                  "    }",
+                  "    if (json && json.refresh_token) {",
+                  "        pm.collectionVariables.set('refreshToken', json.refresh_token);",
+                  "        console.log('Saved refresh_token (' + json.refresh_token.length + ' chars).');",
+                  "    }",
+                  "    if (json && json.id_token) {",
+                  "        pm.collectionVariables.set('idToken', json.id_token);",
+                  "        console.log('Saved id_token (' + json.id_token.length + ' chars).');",
+                  "    }",
+                  "} else {",
+                  "    console.warn('Login failed: HTTP ' + pm.response.code + ' — ' + pm.response.text());",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "grant_type", "value": "password" },
+                { "key": "client_id", "value": "umbraco-alumni" },
+                { "key": "username", "value": "{{alumniEmail}}" },
+                { "key": "password", "value": "{{alumniPassword}}" },
+                { "key": "scope", "value": "openid offline_access" }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/oauth2/token",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "oauth2", "token"]
+            },
+            "description": "Unified /oauth2/token endpoint (resource-owner password grant). The umbraco-alumni client routes through AlumniMemberSignInManager.CheckPasswordSignInAsync, which validates against hdAlumni via IAlumniLoginService. Returns access_token + refresh_token (scope=offline_access) + id_token (scope=openid). The id_token is a real JWT decodable at jwt.io and carries sub, name, email. Roles stay on the access_token; the frontend reads them from /oauth2/userinfo (see 2.4a). The Tests script captures all three tokens into collection variables for downstream use."
+          }
+        },
+        {
+          "name": "2.1a Refresh via /oauth2/token (refresh_token grant) → rotates tokens",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Exchanges the captured refresh_token for a fresh access_token",
+                  "// (and a new refresh_token when refresh-token rotation is on).",
+                  "// Overwrites the same collection variables 2.1 set, so all the",
+                  "// downstream bearer requests pick up the new access token.",
+                  "if (pm.response.code === 200) {",
+                  "    const json = pm.response.json();",
+                  "    if (json && json.access_token) {",
+                  "        pm.collectionVariables.set('accessToken', json.access_token);",
+                  "        console.log('Refreshed access_token (' + json.access_token.length + ' chars).');",
+                  "    }",
+                  "    if (json && json.refresh_token) {",
+                  "        pm.collectionVariables.set('refreshToken', json.refresh_token);",
+                  "        console.log('Rotated refresh_token (' + json.refresh_token.length + ' chars).');",
+                  "    }",
+                  "    if (json && json.id_token) {",
+                  "        pm.collectionVariables.set('idToken', json.id_token);",
+                  "    }",
+                  "} else {",
+                  "    console.warn('Refresh failed: HTTP ' + pm.response.code + ' — ' + pm.response.text());",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "grant_type", "value": "refresh_token" },
+                { "key": "client_id", "value": "umbraco-alumni" },
+                { "key": "refresh_token", "value": "{{refreshToken}}" }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/oauth2/token",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "oauth2", "token"]
+            },
+            "description": "RFC 6749 §6 refresh_token grant. Exchanges the captured refresh_token (scope=offline_access from 2.1) for a new access_token + (rotated) refresh_token + id_token. Use this when the bearer in 2.4/2.5 starts returning 401 due to access-token expiry — re-run 2.1a and the downstream requests will pick up the refreshed accessToken variable automatically. The frontend's better-auth integration calls this transparently when the access token nears expiry."
+          }
+        },
+        {
+          "name": "2.2 Public content (sanity check)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Api-Key", "value": "{{apiKey}}" },
+              { "key": "Accept-Language", "value": "{{acceptLanguage}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/content/item/{{publicContentPath}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "content", "item", "{{publicContentPath}}"]
+            },
+            "description": "Hit a public (no-restrict) content node with the API key only. Expect 200 and the JSON content. If this fails, the rest of the bearer flow can't be trusted — fix the path or API key first."
+          }
+        },
+        {
+          "name": "2.3 Protected content WITHOUT bearer → expect 401",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Api-Key", "value": "{{apiKey}}" },
+              { "key": "Accept-Language", "value": "{{acceptLanguage}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/content/item/{{protectedContentPath}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "content", "item", "{{protectedContentPath}}"]
+            },
+            "description": "Hit the Restrict-Public-Access-protected node with no Authorization header. The [ApiAccess] filter falls back to API-key check, then the access service finds no current member and returns 401 NotLoggedIn."
+          }
+        },
+        {
+          "name": "2.4 Protected content WITH bearer → expect 200 (PROOF)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Api-Key", "value": "{{apiKey}}" },
+              { "key": "Accept-Language", "value": "{{acceptLanguage}}" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/content/item/{{protectedContentPath}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "content", "item", "{{protectedContentPath}}"]
+            },
+            "description": "Same node, this time with the bearer token from 2.1. The OpenIddict scheme validates the token, the bridge sees the alumni claim, GetAllRoles returns ['Alumni Members'], the rule matches, and access is granted. This is the end-to-end bearer-bridge proof."
+          }
+        },
+        {
+          "name": "2.4a GET /oauth2/userinfo (OIDC standard claims)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/oauth2/userinfo",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "oauth2", "userinfo"]
+            },
+            "description": "OIDC userinfo endpoint (OpenID Connect Core 1.0 §5.3). Returns { sub, name, email, role } for the authenticated bearer token. Additive surface exposed for OIDC discovery conformance and any client that prefers the spec-standard endpoint over decoding the id_token client-side. The frontend's better-auth integration reads claims from id_token directly, so this is mainly a sanity / discovery check."
+          }
+        },
+        {
+          "name": "2.5 GET /alumni/profile (bearer)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{acceptLanguage}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/alumni/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "alumni", "profile"]
+            },
+            "description": "Returns the authenticated alumni's profile, including the assigned `tags` array (resolved alumniTag DTOs) and `historicalTeams` array (resolved historicalTeam summaries with key, name, url, mastImageUrl). Gated by [AlumniAccess] — requires a bearer token with the IsAlumni claim. A real Umbraco-member token here would be 403."
+          }
+        },
+        {
+          "name": "2.5a GET /alumni/tags (bearer)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{acceptLanguage}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/alumni/tags",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "alumni", "tags"]
+            },
+            "description": "Returns the full alumni-tag taxonomy ordered alphabetically by name. Used by the front-end profile editor to populate the tag picker, then PATCH /alumni/profile with the chosen tagKeys to save. Gated by [AlumniAccess] so the taxonomy isn't a public enumeration target."
+          }
+        },
+        {
+          "name": "2.5b GET /alumni/directory (bearer, filterable)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Accept-Language", "value": "{{acceptLanguage}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/alumni/directory?pageIndex=0&pageSize=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "alumni", "directory"],
+              "query": [
+                { "key": "search", "value": "", "disabled": true, "description": "free-text on name + last position" },
+                { "key": "tag", "value": "", "disabled": true, "description": "Guid; repeat for any-of filter" },
+                { "key": "team", "value": "", "disabled": true, "description": "Guid; single historical team" },
+                { "key": "pageIndex", "value": "0" },
+                { "key": "pageSize", "value": "20" }
+              ]
+            },
+            "description": "Paged member directory. Always restricted to active alumni. Powers the per-team directory on team detail pages — the team page would call this with ?team={teamKey}. Generic enough to support future tag/search filtering: enable any combination of the disabled query params. Response: { items: [AlumniMemberSummaryDto], total, pageIndex, pageSize }. Each item exposes alumniKey, firstName, lastName, lastPosition only — email and richer profile fields are intentionally hidden."
+          }
+        },
+        {
+          "name": "2.6 PATCH /alumni/profile (bearer)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Smith\",\n  \"lastPosition\": \"Senior Engineer\",\n  \"location\": \"London, UK\",\n  \"biography\": \"Worked here from 2019 to 2024.\",\n  \"linkUrl\": \"https://example.com/alice\",\n  \"tagKeys\": [\n    \"730b4d03-4eea-43a9-81bc-5312b93c8808\",\n    \"42d75d28-bd22-43b1-9f28-0d473086bfb8\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/alumni/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "alumni", "profile"]
+            },
+            "description": "Partial update — only fields present in the body overwrite the stored value. Email is read-only (sending it has no effect). `tagKeys` (when present) replaces the alumni's full tag set; empty array clears it; null leaves it alone. The two example Guids are seeded tags (Engineer + Leadership). Returns the updated profile including the resolved Tags array."
+          }
+        },
+        {
+          "name": "2.7 GET /alumni/profile WITHOUT bearer → expect 401",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/alumni/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "alumni", "profile"]
+            },
+            "description": "Sanity check that [AlumniAccess] blocks unauthenticated calls. Expect 401 Unauthorized."
+          }
+        },
+        {
+          "name": "2.8 POST /oauth2/revoke (access token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "token", "value": "{{accessToken}}" },
+                { "key": "token_type_hint", "value": "access_token" },
+                { "key": "client_id", "value": "umbraco-alumni" }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/oauth2/revoke",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "oauth2", "revoke"]
+            },
+            "description": "RFC 7009 token revocation. OpenIddict's server middleware validates client_id (umbraco-alumni is a public client, no secret required) before our controller revokes the token via the token manager. Always returns 200 (even for unknown tokens) per the spec, to avoid leaking which tokens exist. Re-running 2.5 after this should fail with 401. Run 2.9 next to also revoke the refresh token so the session can't be resurrected."
+          }
+        },
+        {
+          "name": "2.9 POST /oauth2/revoke (refresh token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "token", "value": "{{refreshToken}}" },
+                { "key": "token_type_hint", "value": "refresh_token" },
+                { "key": "client_id", "value": "umbraco-alumni" }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/oauth2/revoke",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "oauth2", "revoke"]
+            },
+            "description": "Revokes the refresh token captured by 2.1 so it can't be exchanged for a new access token. Pair with 2.8 to fully tear down the session — the frontend's better-auth signOut() hits /oauth2/revoke once per token."
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Access request + activation",
+      "description": "Server-to-server submission endpoint + back-office admin approve/reject. The submission endpoint is gated by the standard Content API key (no anonymous access) — the headless front-end calls it server-side with `Api-Key: {{apiKey}}`. The admin endpoints require an Umbraco back-office cookie — log into /umbraco first in the same Postman environment, or use the back-office UI in Phase 6 to drive these.",
+      "item": [
+        {
+          "name": "4.1 Submit (server-to-server, API-key)",
+          "_note_": "Sends Accept-Language so the server captures the submitter's preferred culture into HdAlumni.PreferredCulture. The activation email later renders in that language.",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Capture the submitted email into a collection variable so 4.5/4.6",
+                  "// can target the same alumni without manual copy-paste.",
+                  "try {",
+                  "  const body = JSON.parse(pm.request.body.raw);",
+                  "  if (body && body.email) {",
+                  "    pm.collectionVariables.set('accessRequestEmail', body.email);",
+                  "    console.log('Captured accessRequestEmail =', body.email);",
+                  "  }",
+                  "} catch (e) {",
+                  "  console.warn('Could not parse 4.1 request body to capture email:', e);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Api-Key", "value": "{{apiKey}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept-Language", "value": "{{acceptLanguage}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"new-applicant@ex.com\",\n  \"firstName\": \"New\",\n  \"lastName\": \"Applicant\",\n  \"lastPosition\": \"Senior Engineer\",\n  \"reason\": \"Worked at Happydance from 2019 to 2024.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/alumni/access-requests",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "alumni", "access-requests"]
+            },
+            "description": "Server-to-server submission. Requires the standard Content API key in the `Api-Key` header — there is no anonymous access; the Next.js front-end proxies user submissions through its own backend. Always returns 202 Accepted regardless of whether the email already exists (anti-enumeration). Creates a HdAlumni row with Status=PendingApproval, captures Accept-Language into PreferredCulture (so the activation email lands in the right language), and dispatches the admin notification email via IMailService (Papercut at localhost:25 in dev). A test script captures the submitted email into {{accessRequestEmail}} so 4.5/4.6 can target this alumni without copy-pasting."
+          }
+        },
+        {
+          "name": "4.2 List pending (run from Umbraco back-office)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/backoffice/Ph/AlumniAccessRequestAdmin/Pending?pageIndex=0&pageSize=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "backoffice", "Ph", "AlumniAccessRequestAdmin", "Pending"],
+              "query": [
+                { "key": "pageIndex", "value": "0" },
+                { "key": "pageSize", "value": "50" }
+              ]
+            },
+            "description": "Run this from the Umbraco back-office, not Postman. Open /umbraco -> Alumni section -> Access Requests; the AngularJS dashboard calls this endpoint with the editor's back-office cookie attached. Listed here as URL reference only — calling it from Postman will 401 unless you manually copy the UMB_UCONTEXT cookie."
+          }
+        },
+        {
+          "name": "4.3 Approve (run from Umbraco back-office)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/backoffice/Ph/AlumniAccessRequestAdmin/Approve?key=<paste-alumni-key-from-4.2>",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "backoffice", "Ph", "AlumniAccessRequestAdmin", "Approve"],
+              "query": [
+                { "key": "key", "value": "<paste-alumni-key-from-4.2>" }
+              ]
+            },
+            "description": "Run this from the Umbraco back-office, not Postman. Open /umbraco -> Alumni section -> Access Requests and click Approve on a pending card. The handler flips the row to PendingActivation, stamps ApprovedAt + ApprovedByUserId from the current back-office user, and dispatches the activation email via IMailService (Papercut at localhost:25 in dev — the email contains the token to use in 4.5/4.6). Listed here as URL reference only."
+          }
+        },
+        {
+          "name": "4.4 Reject (run from Umbraco back-office)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/backoffice/Ph/AlumniAccessRequestAdmin/Reject?key=<paste-alumni-key-from-4.2>",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "backoffice", "Ph", "AlumniAccessRequestAdmin", "Reject"],
+              "query": [
+                { "key": "key", "value": "<paste-alumni-key-from-4.2>" }
+              ]
+            },
+            "description": "Run this from the Umbraco back-office, not Postman. Open /umbraco -> Alumni section -> Access Requests and click Reject on a pending card. The handler deletes the row entirely (GDPR data minimisation — no rejected-applicant retention). Only works on PendingApproval rows. Listed here as URL reference only."
+          }
+        },
+        {
+          "name": "4.5 POST /alumni/auth/activate/validate (pre-check the link)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{accessRequestEmail}}\",\n  \"token\": \"{{activationToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/alumni/auth/activate/validate",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "alumni", "auth", "activate", "validate"]
+            },
+            "description": "Read-only pre-check. The front-end activation page calls this on load to decide whether to render the password form or one of the result-state copies (expired / already_activated / account_disabled / invalid). POST with a JSON body (not GET) so the token never lands in URLs, history, or proxy logs. Always returns 200; the body is { valid: true, expiresAt } on success or { valid: false, reason } otherwise. Does not mutate state — safe to call repeatedly."
+          }
+        },
+        {
+          "name": "4.6 POST /alumni/auth/activate (consume the link, set password)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{accessRequestEmail}}\",\n  \"token\": \"{{activationToken}}\",\n  \"newPassword\": \"{{alumniPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/alumni/auth/activate",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "alumni", "auth", "activate"]
+            },
+            "description": "Consumes a one-time HMAC-signed activation token. Sets the password hash, flips Status to Active, clears the access-request reason. Call 4.5 first if you want to pre-check the link without consuming it. After this succeeds the alumni can log in via 2.1."
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Password reset + change",
+      "description": "Forgot-password (anonymous, email-driven) and authenticated change-password flows.\n\n**Reset flow:** run 5.1, grab the token from the reset email (Papercut → query string after &token=) into {{passwordResetToken}}, then 5.2 (optional pre-check) and 5.3 (consume). The reset email only sends for Active or LockedOut alumni past the 60s cooldown — 5.1 returns 202 either way (anti-enumeration), so check Papercut, not the response, to know whether a mail went out.\n\n**Change flow:** login via 2.1 first, then run 5.4 with the current + new password.\n\nBoth 5.3 and 5.4 revoke every outstanding access/refresh token for the alumni — re-run 2.1 with the new password afterwards (5.5 proves the old bearer died).",
+      "item": [
+        {
+          "name": "5.1 POST /alumni/auth/forgot-password (anonymous, always 202)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{alumniEmail}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/alumni/auth/forgot-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "alumni", "auth", "forgot-password"]
+            },
+            "description": "Triggers the password-reset email. Returns 202 Accepted unconditionally — unknown email, non-resettable status (PendingApproval / PendingActivation / Disabled), and the per-row 60s cooldown all return the identical body, so the response can't be used to enumerate alumni addresses. When a mail does go out (Active or LockedOut alumni, cooldown elapsed), it lands in Papercut with a link to the alumniPasswordResetPage carrying ?email=…&token=…. Copy the token value into {{passwordResetToken}}. The token expires after PasswordResetTokenLifetime (default 1h)."
+          }
+        },
+        {
+          "name": "5.2 POST /alumni/auth/reset-password/validate (pre-check the link)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{alumniEmail}}\",\n  \"token\": \"{{passwordResetToken}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/alumni/auth/reset-password/validate",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "alumni", "auth", "reset-password", "validate"]
+            },
+            "description": "Read-only pre-check, mirror of 4.5 for reset links. The front-end reset page calls this on load to decide whether to render the new-password form or the expired / invalid / account_not_resettable copy. Always returns 200 with { valid: true, expiresAt } or { valid: false, reason }. Does not mutate state — safe to call repeatedly. Note: the token signature folds in the alumni's current password hash, so a token validated here stops validating the moment any password change lands."
+          }
+        },
+        {
+          "name": "5.3 POST /alumni/auth/reset-password (consume the link, set new password)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{alumniEmail}}\",\n  \"token\": \"{{passwordResetToken}}\",\n  \"newPassword\": \"{{newAlumniPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/alumni/auth/reset-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "alumni", "auth", "reset-password"]
+            },
+            "description": "Consumes the reset token: stores the new password hash, resets FailedAttempts, flips LockedOut back to Active (reset doubles as the self-service unlock path), and revokes every outstanding OpenIddict access + refresh token for this alumni. Replaying the same token afterwards fails with INVALID_TOKEN because the signature was bound to the old password hash. After success: update {{alumniPassword}} to {{newAlumniPassword}} and re-run 2.1 to log in; 5.5 demonstrates the old bearer is dead."
+          }
+        },
+        {
+          "name": "5.4 POST /alumni/auth/change-password (bearer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"{{alumniPassword}}\",\n  \"newPassword\": \"{{newAlumniPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/alumni/auth/change-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "alumni", "auth", "change-password"]
+            },
+            "description": "Authenticated change-password, gated by [AlumniAccess]. Requires the current password even though the caller holds a valid bearer (defence in depth against session hijack). Wrong current password → 400 INVALID_CURRENT_PASSWORD. On success every outstanding token for the alumni is revoked, including the bearer used to make this very call — expect subsequent requests with {{accessToken}} to 401 until you re-login via 2.1 with the new password."
+          }
+        },
+        {
+          "name": "5.5 GET /alumni/profile with old bearer → expect 401 (revocation proof)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/umbraco/hd/api/v1/alumni/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["umbraco", "hd", "api", "v1", "alumni", "profile"]
+            },
+            "description": "Run immediately after 5.3 or 5.4. The {{accessToken}} captured by 2.1 was revoked as part of the password change, so this returns 401 even though the token hasn't reached its natural expiry. This is the end-to-end proof that a password change kills live sessions. Re-run 2.1 with the new password to mint a fresh token."
+          }
+        }
+      ]
+    }
+  ]
+}

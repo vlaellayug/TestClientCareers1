@@ -1,0 +1,80 @@
+<div class="ph-chq-picker" ng-controller="Ph.CultureHqStoryPickerController">
+
+    <!-- Selected story (single mode) -->
+    <div class="ph-chq-selected" ng-if="single && model.value">
+        <h5>Selected story</h5>
+        <ul class="ph-chq-selected__list">
+            <li class="ph-chq-selected__item">
+                <img ng-if="model.value.snapshot.media.listThumbnailUrl || model.value.snapshot.media.thumbnailUrl"
+                     ng-src="{{ model.value.snapshot.media.listThumbnailUrl || model.value.snapshot.media.thumbnailUrl }}"
+                     class="ph-chq-thumb" alt="" />
+                <span class="ph-chq-text">
+                    <span class="ph-chq-title">{{ model.value.snapshot.title }}</span>
+                    <span class="ph-chq-prompt" ng-if="model.value.snapshot.prompt" title="{{ model.value.snapshot.prompt }}">{{ model.value.snapshot.prompt }}</span>
+                </span>
+                <button type="button" class="btn-reset ph-chq-remove" ng-click="remove()" title="Remove">
+                    <i class="icon-trash"></i>
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Selected stories (multi mode: persisted, ordered, reorderable) -->
+    <div class="ph-chq-selected" ng-if="!single && model.value.length > 0">
+        <h5>Selected stories ({{ model.value.length }})</h5>
+        <ul ui-sortable="sortableOptions" ng-model="model.value" class="ph-chq-selected__list">
+            <li class="ph-chq-selected__item" ng-repeat="item in model.value">
+                <i class="icon icon-navigation handle" title="Move"></i>
+                <img ng-if="item.snapshot.media.listThumbnailUrl || item.snapshot.media.thumbnailUrl"
+                     ng-src="{{ item.snapshot.media.listThumbnailUrl || item.snapshot.media.thumbnailUrl }}"
+                     class="ph-chq-thumb" alt="" />
+                <span class="ph-chq-text">
+                    <span class="ph-chq-title">{{ item.snapshot.title }}</span>
+                    <span class="ph-chq-prompt" ng-if="item.snapshot.prompt" title="{{ item.snapshot.prompt }}">{{ item.snapshot.prompt }}</span>
+                </span>
+                <button type="button" class="btn-reset ph-chq-remove" ng-click="remove($index)" title="Remove">
+                    <i class="icon-trash"></i>
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Search -->
+    <div class="ph-chq-search">
+        <input type="text" class="umb-textstring textstring" ng-model="search.query"
+               ng-keyup="$event.keyCode === 13 && runSearch()"
+               placeholder="Search approved stories…" />
+        <button type="button" class="btn btn-primary" ng-click="runSearch()" ng-disabled="loading">Search</button>
+    </div>
+
+    <!-- Error / rate-limit message from the proxy -->
+    <div class="alert alert-error" ng-if="errorMessage">{{ errorMessage }}</div>
+
+    <!-- Empty state -->
+    <div class="ph-chq-empty" ng-if="!loading && !errorMessage && results.length === 0">
+        No approved stories found.
+    </div>
+
+    <!-- Results (multi-select) -->
+    <ul class="ph-chq-results" ng-if="results.length > 0">
+        <li class="ph-chq-results__item" ng-repeat="story in results"
+            ng-class="{ 'ph-chq-results__item--selected': isSelected(story.id) }"
+            ng-click="toggle(story)">
+            <i class="icon" ng-class="isSelected(story.id) ? 'icon-check' : 'icon-add'"></i>
+            <img ng-if="story.media.listThumbnailUrl || story.media.thumbnailUrl"
+                 ng-src="{{ story.media.listThumbnailUrl || story.media.thumbnailUrl }}"
+                 class="ph-chq-thumb" alt="" />
+            <span class="ph-chq-text">
+                <span class="ph-chq-title">{{ story.title }}</span>
+                <span class="ph-chq-prompt" ng-if="story.prompt" title="{{ story.prompt }}">{{ story.prompt }}</span>
+            </span>
+            <span class="ph-chq-results__status">{{ story.status }}</span>
+        </li>
+    </ul>
+
+    <div class="ph-chq-loadmore" ng-if="hasMore">
+        <button type="button" class="btn btn-link" ng-click="loadMore()" ng-disabled="loading">Load more</button>
+    </div>
+
+    <div class="ph-chq-loading" ng-if="loading">Loading…</div>
+</div>

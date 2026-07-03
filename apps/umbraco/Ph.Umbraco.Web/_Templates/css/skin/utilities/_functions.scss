@@ -1,0 +1,44 @@
+/* Table of Contents
+==================================================
+
+    #Converts PX to REM
+    #letter spacing mixin
+
+   ==================================================
+*/
+
+@use 'sass:math';
+
+//converts px to rem
+@function rem($size) {
+  $remSize: math.div($size, 16px);
+  @return #{$remSize}rem;
+}
+
+//letter spacing
+@function letter-spacing($name) {
+    $value: map_get($letter-spacing, $name);
+    @return calc(($value / 1000) * 1em);
+   }
+//half a number
+@function half($num) {
+    @return $num / 2;
+}
+
+//negative number
+@function negative($num) {
+    @return 0 - $num;
+}
+
+//negative half numbers
+@function negativeHalf($num) {
+    @return n(h($num));
+}
+
+
+//examples
+/*
+.test {
+
+}
+*/

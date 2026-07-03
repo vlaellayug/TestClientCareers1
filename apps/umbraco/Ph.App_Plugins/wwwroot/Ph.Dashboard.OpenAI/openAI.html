@@ -1,0 +1,24 @@
+﻿<div class="welcome-dashboard" ng-controller="Ph.OpenAI.Dash.Controller as vm">
+
+    <umb-box>
+        <umb-box-header title="Monthly Token Usage Breakdown"></umb-box-header>
+        <umb-box-content>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>Month</th>
+                        <th>Total Tokens Used</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="s in vm.stats">
+                        <td>{{s.Year}}</td>
+                        <td title="{{s.Month}}">{{s.MonthName}}</td>
+                        <td>{{s.TotalTokens}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </umb-box-content>
+    </umb-box>
+</div>

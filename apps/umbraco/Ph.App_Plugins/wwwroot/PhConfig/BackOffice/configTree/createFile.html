@@ -1,0 +1,43 @@
+<div ng-controller="Ph.Config.CreateFile.Controller as vm">
+
+    <umb-editor-view>
+        <umb-editor-header name="'Upload File Setting'" name-locked="true" hide-alias="true" hide-description="true" hide-icon="true">
+        </umb-editor-header>
+
+        <umb-editor-container class="form-horizontal">
+            <umb-box>
+                <umb-box-header title="New {{vm.environment}} File Setting"></umb-box-header>
+
+                <umb-box-content>
+                    <umb-control-group label="Key" description="The config key used to retrieve this file.">
+                        <input type="text" class="umb-property-editor umb-textstring" ng-model="vm.setting.id" maxlength="255" />
+                    </umb-control-group>
+
+                    <umb-control-group label="File" description="Choose the small secret file to encrypt and store.">
+                        <input type="file" onchange="angular.element(this).scope().vm.setFile(this.files)" />
+                        <p class="muted" ng-if="vm.setting.file">{{vm.setting.file.name}} ({{vm.setting.file.size | number}} bytes)</p>
+                    </umb-control-group>
+
+                    <umb-control-group label="Deletable?" description="Whether this can be deleted.">
+                        <input type="checkbox" ng-model="vm.setting.deletable" />
+                    </umb-control-group>
+
+                    <p ng-show="vm.environment">
+                        <strong>Note:</strong> This file setting will only be valid when the site is running in the <strong>{{vm.environment}}</strong> environment.
+                    </p>
+
+                    <p ng-show="!vm.environment">
+                        <strong>Note:</strong> This file setting will be available across <em>all</em> environments unless overridden by another key with the same name in a specific environment.
+                    </p>
+                </umb-box-content>
+            </umb-box>
+        </umb-editor-container>
+
+        <umb-editor-footer>
+            <umb-editor-footer-content-right>
+                <umb-button action="vm.close()" type="button" button-style="link" shortcut="esc" label="Cancel"></umb-button>
+                <umb-button action="vm.save()" type="button" button-style="success" label="Save" state="vm.saveButtonState"></umb-button>
+            </umb-editor-footer-content-right>
+        </umb-editor-footer>
+    </umb-editor-view>
+</div>

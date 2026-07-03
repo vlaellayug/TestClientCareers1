@@ -1,0 +1,23 @@
+//
+// Pagination (multiple pages)
+// --------------------------------------------------
+.pagination {  
+  margin: 3rem 0 4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  .elipsis {
+    @extend .page-item;
+    span {
+      @extend .page-link;
+    }
+  }
+  .prev, 
+  .next {
+    .page-link {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+    }
+  }
+}

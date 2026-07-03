@@ -1,0 +1,14 @@
+﻿{
+  "javascript": [
+    "~/App_Plugins/PhInit/BackOffice/Scripts/Ph.Init.Resources.js",
+    "~/App_Plugins/Ph.Hub/Ph.Hub.js",
+    "~/App_Plugins/PhInit/BackOffice/Scripts/Ph.Init.Intro.Controller.js",
+    "~/App_Plugins/PhInit/BackOffice/Scripts/Ph.Init.Clone.Controller.js",
+    "~/App_Plugins/PhInit/BackOffice/Scripts/Ph.Init.Variations.Controller.js",
+    "~/App_Plugins/PhInit/BackOffice/Scripts/Ph.Init.UserCleanup.Controller.js",
+    "~/App_Plugins/Ph.Dashboard.UserCleanup/Ph.UserCleanup.Controller.js"
+  ],
+  "css": [
+    "~/App_Plugins/Ph.Dashboard.UserCleanup/userCleanup.css"
+  ]
+}

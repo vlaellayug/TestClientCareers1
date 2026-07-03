@@ -1,0 +1,42 @@
+/* Table of Contents
+==================================================
+
+    #share article
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#share article
+========================================================================== */
+
+.share-article {
+	display: flex;
+	align-items: center;
+	margin-top: 2rem;
+	.share-heading {
+		display: block;
+		margin: 0 .5rem 0 0;
+		font-size: $lead-font-size;
+	}
+	.list-share-icons {
+		margin-bottom: 0;
+		li {
+			margin: 0 5px 0 0;
+		}
+		a {
+			padding: 0.25rem;
+		}
+		.icon-sprite {
+			width: 1.25rem;
+			height: 1.25rem;
+		}
+	}
+	.blog-header & {
+		margin-top: 0;
+		> span {
+			font-size: inherit;
+			font-weight: inherit;
+		}
+	}
+}

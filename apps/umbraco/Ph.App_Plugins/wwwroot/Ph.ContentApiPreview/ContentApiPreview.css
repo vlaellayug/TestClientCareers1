@@ -1,0 +1,203 @@
+/* ContentApi Preview Content App Styles */
+
+.ph-api-preview {
+    padding: 20px;
+    height: 100%;
+}
+
+.ph-api-preview-content {
+    height: 100%;
+}
+
+/* Header section with toggle and toolbar */
+.ph-api-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e9e9e9;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Checkbox toggle styling */
+.ph-api-preview-toggle {
+    display: flex;
+    align-items: center;
+}
+
+.ph-api-preview-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.ph-api-preview-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* Status badge for unpublished content */
+.ph-api-preview-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ph-api-preview-badge {
+    background-color: #f39c12;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.ph-api-preview-status small {
+    color: #666;
+}
+
+/* Toolbar buttons */
+.ph-api-preview-toolbar {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.ph-api-preview-toolbar .btn-link {
+    color: #1b264f;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    transition: background-color 0.2s;
+}
+
+.ph-api-preview-toolbar .btn-link:hover {
+    background-color: #f1f1f1;
+    text-decoration: none;
+}
+
+.ph-api-preview-toolbar .btn-link umb-icon {
+    margin-right: 4px;
+}
+
+/* JSON container */
+.ph-api-preview-json {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    background-color: #f8f9fa;
+    border: 1px solid #e9e9e9;
+    border-radius: 4px;
+    padding: 15px;
+    overflow: auto;
+    max-height: calc(100vh - 350px);
+    min-height: 200px;
+}
+
+/* JSON Tree Root */
+.ph-json-tree-root {
+    white-space: nowrap;
+}
+
+/* Toggle arrow */
+.ph-json-toggle {
+    cursor: pointer;
+    user-select: none;
+    display: inline-block;
+    width: 16px;
+    color: #666;
+    font-size: 10px;
+    text-align: center;
+    margin-right: 2px;
+}
+
+.ph-json-toggle:hover {
+    color: #1b264f;
+}
+
+/* JSON children container */
+.ph-json-children {
+    margin-left: 20px;
+    border-left: 1px dotted #ddd;
+    padding-left: 10px;
+}
+
+/* JSON item row */
+.ph-json-item {
+    padding: 1px 0;
+}
+
+/* Key styling */
+.ph-json-key {
+    color: #881391;
+    font-weight: 500;
+}
+
+/* Index for arrays */
+.ph-json-index {
+    color: #666;
+    font-style: italic;
+}
+
+/* Colon and comma */
+.ph-json-colon {
+    color: #333;
+}
+
+.ph-json-comma {
+    color: #333;
+}
+
+/* Brackets */
+.ph-json-bracket {
+    color: #333;
+    font-weight: bold;
+}
+
+/* String values */
+.ph-json-string {
+    color: #0b7500;
+    word-break: break-all;
+    white-space: pre-wrap;
+}
+
+/* Number values */
+.ph-json-number {
+    color: #1c00cf;
+}
+
+/* Boolean values */
+.ph-json-boolean {
+    color: #1c00cf;
+    font-weight: 600;
+}
+
+/* Null values */
+.ph-json-null {
+    color: #808080;
+    font-style: italic;
+}
+
+/* Collapsed summary */
+.ph-json-summary {
+    color: #999;
+    font-style: italic;
+    margin: 0 5px;
+}
+
+/* Error alert */
+.ph-api-preview .alert-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ph-api-preview .alert-error umb-icon {
+    font-size: 20px;
+}

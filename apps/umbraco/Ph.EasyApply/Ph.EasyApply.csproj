@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<InternalsVisibleTo Include="Ph.EasyApply.Tests" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="DocumentFormat.OpenXml" />
+		<PackageReference Include="PdfPig" />
+		<PackageReference Include="Umbraco.Cms" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.EasyApply.Abstractions\Ph.EasyApply.Abstractions.csproj" />
+		<ProjectReference Include="..\Ph.Import.Core\Ph.Import.Core.csproj" />
+		<ProjectReference Include="..\Ph.OpenAI\Ph.OpenAI.csproj" />
+		<ProjectReference Include="..\Ph.Azure.Search\Ph.Azure.Search.csproj" />
+		<ProjectReference Include="..\Ph.BasePackage\Ph.BasePackage.csproj" />
+	</ItemGroup>
+</Project>

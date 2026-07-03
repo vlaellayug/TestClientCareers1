@@ -1,0 +1,9 @@
+{
+  "javascript": [
+    "~/App_Plugins/Ph.ContentApiPreview/JsonTreeView.js",
+    "~/App_Plugins/Ph.ContentApiPreview/ContentApiPreview.Controller.js"
+  ],
+  "css": [
+    "~/App_Plugins/Ph.ContentApiPreview/ContentApiPreview.css"
+  ]
+}

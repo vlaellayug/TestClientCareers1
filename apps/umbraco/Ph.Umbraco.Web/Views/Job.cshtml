@@ -1,0 +1,144 @@
+﻿@using Ph.Jobs.Contracts
+@using Ph.JobsBoard.Content
+@inherits UmbracoViewPage<JobDetail>
+@inject IOptions<Ph.BasePackage.Configuration.FeaturesConfig> featuresConfig
+@{
+    Layout = "_ContentMaster.cshtml";
+}
+
+@section HeadExtra {
+    <meta id="js-job-identifier" name="JobIdentifier" content="@Model.Identifier" />
+}
+
+
+<section class="hero hero-default">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-9">
+                <h1 class="hero-heading">@Model.Heading</h1>
+                <ul class="list-inline job-meta">
+                    <li class="list-inline-item">
+                        <svg-icon name="map-marker"></svg-icon>
+                        @Html.Raw(string.Join(AzureJobResult.Delimiter,  Model.LocationLinksHtml()))
+                    </li>
+                    <li umb-if="Model.HasTeams" class="list-inline-item">
+                        <svg-icon name="briefcase"></svg-icon>
+                        @Html.Raw(string.Join(AzureJobResult.Delimiter, Model.TeamLinksHtml()))
+                    </li>
+                    <li umb-if="Model.HasContractType" class="list-inline-item">
+                        <svg-icon name="clock"></svg-icon>
+                        @Model.ContractType
+                    </li>
+                    <li class="list-inline-item">
+                        <svg-icon name="calendar"></svg-icon>
+                        <time datetime="@Model.DisplayDate.ToSchemaDate()">@Model.DisplayDate.ToString("MMM dd yyyy")</time>
+                    </li>
+                    <li umb-if="Model.HasReference" class="list-inline-item" title="@Model.Identifier">
+                        <svg-icon name="id"></svg-icon>
+                        @Model.Reference
+                    </li>
+                    <li umb-if="Model.HasWorkPattern" class="list-inline-item">
+                        <svg-icon name="clock"></svg-icon>
+                        @Model.WorkPattern
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<div class="container job-detail" id="js-job-detail" data-id="@Model.Identifier" data-jobtitle="@Model.Heading">
+    <div class="row">
+        <div class="col-lg-8 main-col">
+
+            @* Main Job Description *@
+
+            <article class="cms-content">
+
+                <h2>@Umbraco.Dictionary("Description")</h2>
+
+                @Html.Raw(Model.BodyText?.Markup)
+
+                <video-embed url="@Model.VideoUrl"></video-embed>
+
+
+
+                @Model.ExtraContent
+
+            </article>
+        </div>
+
+        @Model.AzureJob.ToDebugHtml()
+
+
+        <aside class="col-lg-4 sidebar">
+            <div class="job-sidebar">
+
+                @* Determines whether internal or external apply - please keep the js-apply-now class on both links as required for DataLayer *@
+
+                @if (featuresConfig.Value.ApplicationForms && Model.HasApplicationForm)
+                {
+                    <a class="btn btn-primary btn-block js-apply-now" id="js-apply-internal" rel="nofollow" href="@Model.ApplicationFormPage.Url()?id=@Model.Identifier">@Umbraco.GetDictionaryValue("Apply Now")</a>
+                }
+                else
+                {
+                    <a umb-if="Model.HasApplicationUrl" class="btn btn-primary btn-block js-apply-now" id="js-apply-external" href="@Model.ApplicationUrl" target="_blank" rel="noopener">@Umbraco.GetDictionaryValue("Apply Now")</a>
+                }
+
+                @* Job Save Buttons *@
+
+                <div class="js-job" data-id="@Model.Identifier" data-jobtitle="@Model.Heading">
+                    <button type="button" class="btn btn-link btn-add-job @Html.If(Model.IsSaved, "d-none")" aria-label="@Umbraco.Dictionary("Save") @Model.Heading" title="@Umbraco.Dictionary("Save")">
+                        <svg-icon name="heart"></svg-icon> <span class="visually-hidden">@Umbraco.Dictionary("Save")</span>
+                    </button>
+                    <button type="button" class="btn btn-link btn-remove-job @Html.If(!Model.IsSaved, "d-none")" aria-label="@Umbraco.Dictionary("Remove") @Model.Heading" title="@Umbraco.Dictionary("Remove")">
+                        <svg-icon name="heart"></svg-icon> <span class="visually-hidden">@Umbraco.Dictionary("Saved")</span>
+                    </button>
+                </div>
+
+                @*  Job Share *@
+
+                <button class="btn btn-link d-lg-none" id="js-job-share-options" type="button" data-bs-toggle="collapse" data-bs-target="#js-job-share" aria-expanded="false" aria-controls="js-job-share">
+                    <svg-icon name="share"></svg-icon>
+                    <span class="visually-hidden">Open sharing options</span>
+                </button>
+            </div>
+            <div class="job-share collapse" id="js-job-share">
+                <div class="inner">
+                    <span>
+                        <svg-icon name="share"></svg-icon>
+                        @Umbraco.Dictionary("Share")
+                    </span>
+                </div>
+            </div>
+
+            @* Related Jobs *@
+
+            <partial name="JobBoard/RelatedJobs" model="@Model" />
+
+            @* Related Categories *@
+
+            @foreach (var team in Model.TeamPageMap.Values.WhereNotNull())
+            {
+                <partial name="JobBoard/SidebarCategory" model="@team" />
+            }
+
+            @foreach (var subTeam in Model.SubTeamPageMap.Values.WhereNotNull())
+            {
+                <partial name="JobBoard/SidebarCategory" model="@subTeam" />
+            }
+
+            @foreach (var location in Model.LocationPageMap.Values.WhereNotNull().DistinctBy(l => l.Id))
+            {
+                <partial name="JobBoard/SidebarCategory" model="@location" />
+            }
+
+            @foreach (var country in Model.CountryPageMap.Values.WhereNotNull().DistinctBy(l => l.Id))
+            {
+                <partial name="JobBoard/SidebarCategory" model="@country" />
+            }
+
+        </aside>
+    </div>
+</div>

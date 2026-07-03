@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<language alias="en" intName="English (UK)" localName="English (UK)" lcid="" culture="en-GB">
+	<area alias="keyvalue">
+		<key alias="keyPlaceholder">Key</key>
+		<key alias="valuePlaceholder">Value</key>
+	</area>
+</language>

@@ -1,0 +1,11 @@
+﻿@inherits UmbracoViewPage<JobCategoriesBase>
+
+<div class="card card-sidebar">
+    <div umb-if="Model.HasMastImage" class="card-image">
+        <picture model="@Model.MastImage" crop="@Crop.Mast" class="img-fluid" loading="LoadingBehaviour.Lazy"></picture>
+    </div>
+    <div class="card-body">
+        <h2 class="card-title"><a class="stretched-link js-job-@(Model.ContentType.Alias.ToLower())-link js-cta-link" href="@Model.Url()" data-type="sidebar_@Model.ContentType.Alias.ToLower()">@Model.Heading</a></h2>
+        <div umb-if="Model.HasSummary" class="card-text">@Model.Summary</div>
+    </div>
+</div>

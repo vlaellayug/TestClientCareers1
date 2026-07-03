@@ -1,0 +1,152 @@
+﻿<div ng-controller="Ph.SeoApp.Controller as vm" id="ph-seo">
+
+    <div class="seo-container" ng-show="!vm.isLoading && vm.result">
+
+        <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+        <umb-box>
+            <umb-box-header title="Search Preview" description="How this page might appear in Google search results"></umb-box-header>
+            <umb-box-content>
+                <div class="row">
+                    <div class="span10">
+                        <h4><umb-icon icon="icon-display"></umb-icon> Desktop Preview</h4>
+                        <div class="google">
+                            <div class="google-title">{{vm.result.title}}</div>
+                            <div class="google-url">{{vm.result.url}}</div>
+                            <div class="google-desc" ng-bind-html="vm.unsafe(vm.result.description)"></div>
+                        </div>
+
+                        <h4><umb-icon icon="icon-iphone"></umb-icon> Mobile Preview</h4>
+                        <div class="google-m">
+                            <div class="google-url"><img src="/Images/favicon.png" width="16" height="16" alt="" />{{vm.result.url}}</div>
+                            <div class="google-title">{{vm.result.mobileTitle}}</div>
+                            <div class="google-desc" ng-bind-html="vm.unsafe(vm.result.mobileDescription)"></div>
+                        </div>
+                    </div>
+                    <div class="span2">
+                        <h4><umb-icon icon="icon-help-alt"></umb-icon> Info</h4>
+                        <p class="well">
+                            <umb-icon icon="icon-lightbulb-active"></umb-icon> You can edit any of these values in the main <strong>Content</strong> area in the <strong>Meta</strong> tab.
+                        </p>
+                    </div>
+                </div>
+            </umb-box-content>
+        </umb-box>
+
+        <umb-box>
+            <umb-box-header title="Social Share" description="The image that is used when sharing this page to social media platforms"></umb-box-header>
+            <umb-box-content ng-show="vm.result.shareImageUrl">
+                <p ng-show="vm.result.shareFallback"><small>Using the default fallback image that is configured in <strong>Site Settings</strong>. You may override this on the page.</small></p>
+                <p><img ng-src="{{vm.result.shareImageUrl}}" class="ph-shadow" width="320" height="126" alt="social share" /></p>
+                <br />
+                <button type="button" ng-click="vm.openMedia()" class="btn btn-info">Edit Image</button>
+                <small>&nbsp;When editing the image you can set the <strong>Share</strong> crop to be the one you wish to show.</small>
+            </umb-box-content>
+            <umb-box-content ng-show="!vm.result.shareImageUrl">
+                <p><umb-icon icon="icon-alert-alt"></umb-icon> You haven't set a social share image for this page. You can set one in the main <strong>Content</strong> area in the <strong>Meta > SEO Settings</strong> tab.</p>
+            </umb-box-content>
+        </umb-box>
+
+        <umb-box ng-show="vm.result">
+            <div class="umb-box-header">
+                <div class="umb-box-header-title">SEO Adviser <div class="umb-box-header-description">Get help and suggestions from our AI analyser</div></div>
+
+                <umb-button action="vm.runAdviser()" type="button" size="l" button-style="success" state="vm.adviserButtonState" icon="icon-wand" label="Get Advice" disabled="vm.adviserButtonState === 'busy'">
+                </umb-button>
+            </div>
+
+            <umb-box-content ng-show="vm.titleAdviceResponse">
+                <h4>
+                    Page Title (Browser Title)
+                </h4>
+                <p>We looked at your page title of "{{vm.adviserTitle}}" and found this:</p>
+                <p>
+                    <strong>Score:</strong> {{vm.titleAdviceResponse.Score}}
+                </p>
+                <p>
+                    <strong>Feedback:</strong> {{vm.titleAdviceResponse.Feedback}}
+                </p>
+                <p>
+                    <strong>Advice:</strong> {{vm.titleAdviceResponse.Advice}}
+                </p>
+                <p><strong><em>Tip:</em></strong> You can set the browser title explicilty via the <code>Content > Meta > Browser Title</code> property (or else it will be set from the main Heading or Page Name)</p>
+            </umb-box-content>
+
+            <umb-box-content ng-show="vm.descAdviceResponse">
+                <h4>
+                    Page Description (Meta Description)
+                </h4>
+                <p>We looked at your page description of "{{vm.result.description}}" and found this:</p>
+                <p>
+                    <strong>Score:</strong> {{vm.descAdviceResponse.Score}}
+                </p>
+                <p>
+                    <strong>Feedback:</strong> {{vm.descAdviceResponse.Feedback}}
+                </p>
+                <p>
+                    <strong>Advice:</strong> {{vm.descAdviceResponse.Advice}}
+                </p>
+                <p><strong><em>Tip:</em></strong> You can set the meta description explicilty via the <code>Content > Meta > Meta Description</code> property (or else it will be generated from your page content)</p>
+            </umb-box-content>
+        </umb-box>
+        <umb-box>
+            <umb-box-header title="Keywords" description="The top keywords (with score weighting) we found in your content are:"></umb-box-header>
+            <umb-box-content ng-show="vm.keywordsLoading">
+                <p>Working...</p>
+            </umb-box-content>
+            <umb-box-content ng-show="vm.keywords.values && !vm.keywordsLoading">
+                <ul class="inline list-separator">
+                    <li ng-repeat="(k,v) in vm.keywords.values">
+                        <strong>{{ k }}</strong> <span class="muted">({{v | number : 2}})</span>
+                    </li>
+                </ul>
+            </umb-box-content>
+            <umb-box-content ng-show="!vm.keywords.values && !vm.keywordsLoading">
+                <p>We couldn't find any repeated keywords in your main content.</p>
+            </umb-box-content>
+        </umb-box>
+
+        <umb-box>
+            <umb-box-header title="Help" description="Help on tailoring your result"></umb-box-header>
+            <umb-box-content>
+                <p>
+                    The main factors that determine what Google will show in search results is based on the page title, URL and page description.
+                    By default we will automatically intelligently generate these for you based on your content, using factors such as the page heading and main copy to do this.
+                    We will also select a social share image, based on the main page or mast image you select. However, you can explicitly set these yourself for full control.
+                </p>
+                <h5>Tailoring your results</h5>
+                <p>
+                    You can set explicit values for all elements via the <strong>Meta > SEO Settings</strong> area in the main <strong>Content</strong> tab. Here you will be able to enter the Browser Title and a Meta Description and select which image is used for Social Sharing.
+                    You can then preview what that will look like by coming back to this area. Note you will need to <strong>Save and Publish</strong> the page for the changes to take effect.
+                </p>
+                <p>
+                    Note that we can't guarantee what Google will show since their algorithm will select this based on many factors. However, a good page heading, title and description are the key factors at play.
+                    Having keywords in your content that align with the audience is also crucial to your pages being discovered via search.
+                </p>
+            </umb-box-content>
+        </umb-box>
+
+    </div>
+
+    <umb-box ng-show="vm.noIndex">
+        <umb-box-header title="Search Preview" description="Page will not be indexed"></umb-box-header>
+        <umb-box-content>
+            <h4 class="alert alert-danger" role="alert">
+                <umb-icon icon="icon-alert-alt"></umb-icon> This page has been prevented from being indexed by search engines.
+            </h4>
+            <p>
+                If you want this page to be indexed then please go to the <strong>Meta > SEO Settings</strong> area in the main <strong>Content</strong> tab and untick the <strong>Do Not Index</strong> checkbox there.
+            </p>
+        </umb-box-content>
+    </umb-box>
+
+    <umb-box ng-show="vm.noSeo">
+        <umb-box-header title="Search Preview" description="No preview available"></umb-box-header>
+        <umb-box-content>
+            <h4 class="alert alert-warning" role="alert">
+                <umb-icon icon="icon-alert-alt"></umb-icon> As this is a special page without a template it will not be indexed therefore no preview is available.
+            </h4>
+        </umb-box-content>
+    </umb-box>
+
+</div>

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);1591;1573</NoWarn>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.Http" />
+		<PackageReference Include="Umbraco.Cms" />
+		<PackageReference Include="Umbraco.Community.Contentment" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.Azure.Search\Ph.Azure.Search.csproj" />
+		<ProjectReference Include="..\Ph.BasePackage\Ph.BasePackage.csproj" />
+		<ProjectReference Include="..\Ph.EasyApply.Abstractions\Ph.EasyApply.Abstractions.csproj" />
+		<ProjectReference Include="..\Ph.Examine.Searcher\Ph.Examine.Searcher.csproj" />
+		<ProjectReference Include="..\Ph.Import.Core\Ph.Import.Core.csproj" />
+		<ProjectReference Include="..\Ph.Modules\Ph.Modules.csproj" />
+	</ItemGroup>
+</Project>

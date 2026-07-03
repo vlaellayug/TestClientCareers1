@@ -1,0 +1,126 @@
+/* Table of Contents
+==================================================
+    
+    #Card Job
+   
+   ==================================================
+*/
+
+/* ==========================================================================
+#card job
+========================================================================== */
+.card-job {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    border-bottom: $card-border-width solid $card-border-color;
+    box-shadow: none;
+
+    &:last-child {
+        margin-bottom: 0;
+        border-bottom: 0;
+    }
+
+    .card-title {
+        padding-right: 4rem;
+    }
+
+    .card-body {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}
+
+.card-job-actions {
+    position: absolute;
+    top: .75rem;
+    right: -10px;
+    z-index: 2;
+
+    button,
+    a {
+        display: block;
+        padding: .75rem;
+        color: $primary;
+        background: none;
+        border: none;
+
+        .icon-sprite {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+    }
+}
+
+.btn-add-job,
+.btn-remove-job,
+.btn-delete-job {
+    .icon-sprite {
+        stroke: $primary;
+        stroke-width: 40;
+        transition: fill .2s ease-in-out, stroke .2s ease-in-out;
+    }
+    &:hover, &:active, &:focus {
+        .icon-sprite {
+            fill: $secondary;
+            stroke: $secondary;
+        }
+    }
+}
+
+.btn-add-job {
+    .icon-sprite {
+        fill: transparent;
+    }    
+}
+
+.btn-remove-job,
+.btn-delete-job {
+    .icon-sprite {
+        fill: $secondary;
+        stroke: $secondary;
+    }    
+}
+
+.job-meta {
+    margin: 1rem 0 0;
+    font-size: $font-size-sm;
+
+    li {
+        position: relative;
+        margin-bottom: .5rem;
+        padding-left: 20px;
+
+        a {
+            color: inherit;
+        }
+
+        .icon-sprite {
+            position: absolute;
+            top: 2px;
+            left: 0;
+            fill: $gray-500;
+        }
+
+        .list-inline-item {
+            margin-bottom: 0;
+            padding-left: 0;
+            &:not(:first-child) {
+                &:before {
+                    content: "/";
+                    margin-right: .5rem;
+                }
+            }
+        }
+    }
+
+    .job-time {
+        display: block;
+        padding-left: 0;
+
+        @include media-breakpoint-up(lg) {
+            float: right;
+        }
+    }
+}
+

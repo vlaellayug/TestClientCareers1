@@ -1,0 +1,48 @@
+/* Table of Contents
+
+==================================================
+
+    #CTA Banner Block
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#CTA Banner Block
+========================================================================== */
+
+.cta-banner {
+    position: relative;
+    margin: $global-spacing-sm 0;   
+    padding: 10rem 0 2rem; 
+    color: $white;
+    background-color: $black;   
+    @include media-breakpoint-up(md) {
+        padding: 8rem 0;
+    }
+    @include media-breakpoint-up(lg) {
+        margin: $global-spacing 0;
+    }  
+    &:last-child {
+        margin-bottom: -$global-spacing-sm;
+        @include media-breakpoint-up(md) {
+            margin-bottom: -$global-spacing;
+        }
+    }
+    .container {
+        position: relative;
+        @include media-breakpoint-down(md) {
+            padding-top: 30px;
+            padding-bottom: 30px;
+        }
+    }
+    &-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        object-fit: cover;
+        opacity: .35;
+        width: 100%;
+    }
+}

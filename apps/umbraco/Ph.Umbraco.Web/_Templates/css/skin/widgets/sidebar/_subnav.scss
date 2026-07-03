@@ -1,0 +1,44 @@
+/* Table of Contents
+==================================================
+
+    #sub nav
+
+   ==================================================
+*/
+/* ==========================================================================
+#sub nav
+========================================================================== */
+.sub-nav {
+	margin-bottom: $grid-gutter-width;
+	
+	.nav {
+		
+		li {
+
+			&.active {				
+				text-decoration: underline;
+                a {color: $link-hover-color;}
+			}
+
+			ul li {
+				padding-left: 10px;
+			}
+		}
+
+        > .nav-item:last-child {
+            .nav-link {
+                padding-bottom: 0;
+            }
+        }
+		
+	}
+	.nav-link {
+		padding-left: 0;
+		padding-right: 0;
+		color: $body-color;
+		&:hover,
+		&:focus {
+			text-decoration: underline;
+		}
+	}
+}

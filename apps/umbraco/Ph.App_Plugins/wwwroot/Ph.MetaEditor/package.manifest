@@ -1,0 +1,39 @@
+{
+  "propertyEditors": [
+    {
+      "name": "Open AI Metadata Editor",
+      "alias": "Ph.MetaEditor",
+      "icon": "icon-wand",
+      "group": "Ph.Creative",
+      "editor": {
+        "valueType": "TEXT",
+        "view": "~/App_Plugins/Ph.MetaEditor/Ph.MetaEditor.html"
+      },
+      "prevalues": {
+        "fields": [
+          {
+            "label": "Maximum allowed characters",
+            "description": "If empty - no character limit",
+            "key": "maxChars",
+            "view": "number"
+          },
+          {
+            "label": "Number of rows",
+            "description": "If empty - 4 rows would be set as the default value",
+            "key": "rows",
+            "view": "number"
+          }
+        ]
+      },
+      "defaultConfig": {
+        "rows": "4"
+      }
+    }
+  ],
+  "css": [
+    "~/App_Plugins/Ph.MetaEditor/Ph.MetaEditor.css"
+  ],
+  "javascript": [
+    "~/App_Plugins/Ph.MetaEditor/Ph.MetaEditor.Controller.js"
+  ]
+}

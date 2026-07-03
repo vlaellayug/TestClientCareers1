@@ -1,0 +1,28 @@
+﻿@using Ph.JobsBoard.Content
+@inherits UmbracoViewPage<JobBoard>
+@{
+    Layout = "_ContentMaster.cshtml";
+}
+
+
+<div class="container">
+    <div class="header-content">
+        <h1 class="page-header">@Model.Heading</h1>
+    </div>
+    <div class="jobs-grid-wrapper">
+
+        <aside class="sidebar sidebar-filter">
+            <div class="search-form">
+                <button type="button" class="search-form-toggle d-lg-none" data-bs-toggle="collapse" data-bs-target="#job-filter" aria-expanded="false">
+                    @Umbraco.Dictionary("Filter Jobs")
+                    <svg-icon name="arrow-down"></svg-icon>
+                </button>
+                <partial name="JobBoard/SearchForm" model="@Model" />
+            </div>
+        </aside>
+
+        <section class="main-col" id="results">
+            <partial name="JobBoard/SearchResults" model="@Model" />
+        </section>
+    </div>
+</div>

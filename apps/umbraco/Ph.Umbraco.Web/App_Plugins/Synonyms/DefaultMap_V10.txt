@@ -1,0 +1,317 @@
+account executive,account manager,account officer,CRM,CSM,AM,account exec
+accounts,accountant,accoutant,acountant,acct,accounting,acounting,bookeeper,bookkeeper,book-keeper,bkpr,clerk,contador
+active directory,AD,ADFS,Entra ID,Microsoft Entra ID
+actuary,actuarial,risk assessment,risk management,risk mitigation,risk assessor
+ad,ads,advert,advertising,advertize,advertizer,advertisement
+admin,administration,administrative,administrate
+administrator,admin assistant,administrative assistant
+advisor,adviser
+aeroplane,airplane,aeronaut,aeronautical,aerospace,aviation,aircraft,airline,airliner
+agent,agt,agt.,operative
+agile,scrum,kanban
+agriculture,agricultural
+ai,artificial intelligence,machine learning,ml,neural network,ai models,ai systems
+am,account manager
+amb,area business manager
+analogue,analog
+analyse,analyze,analyst,analist,analyser,analyzer,logistician
+android developer,android programmer,android engineer
+angularjs,angular.js,angular developer
+animator,animater,animation,motion design,motion designer
+apac,asia pacific,asia-pacific
+app developer,application developer,app engineer,application engineer,mobile developer,mobile programmer,ios developer,android developer
+app,apps,applications,software,logiciel
+army,armed forces,military,millitary,militry,militray,soldier,veteran,army vet,militaire,ejército
+assembly,microkernel,microprocessor,microcontroller,B#,LUA,embedded developer,embedded engineer,embedded programmer,embedded software
+assoc,assoc.,associate,asociate
+assoc,associate
+asst,assistant
+asst,asst.,assistant,asistant,assistance
+audit,auditing
+auditor,auditer
+autocad,cad,computer aided design,autodesk
+automotive,automobile,car,vehicle,vehicular
+AWS,amazon web services
+BA,business analyst
+backend developer,backend programmer,backend engineer,backend software,backend development,solutions development,be developer
+backend,back-end,back end
+bank clerk,bank cashier,bank teller
+bank,banking,banker
+bar person,bar work,bar worker,bar lead,barkeeper,mixologist,tapster,tapper,barman,barkeep
+barista,coffee shop,cofee maker
+barrister,lawyer,lawer,laywer,legal representative,attorney
+BDM,business development manager,business development,business manager
+beautician,beauty therapist,stylist,salon,cosmetic therapist,skin care,cosmetologist,trichologist
+betting,gambling,casino
+biotechnician,biotech,biologist,biomedical,biomedicine,biochemist,biological
+blockchain,crypto,cryptocurrency,digital ledger,crypto analyst
+bookmaker,book-maker,bookie
+brand officer,brand manager,brand strategist,brand supervisor
+bricklayer,builder,building worker
+broadcast,broadcasting,broadcaster
+bucketize,organise
+builder,construction worker,labourer,laborer,labor,obrero,constructor
+business,busines,negocio
+c#,csharp,c-sharp,microsoft developer,c# engineer,c# developer
+c-suite,c-level,board member
+cabin crew,airsteward,air steward,air host,airline crew,air crew
+calibre,caliber
+care worker,care assistant,caregiver,health worker
+carer,caring,careing
+cashier,teller,bank clerk,money handler,bookkeeper
+catalogue,catalog
+centre,center
+CEO,chairman,leader,chief executive,president
+CFO,finance officer,treasurer,chief finance officer,financial officer
+chair,chairman,chairperson,chair person
+chef,cook,chef de partie,sous chef,baker,kitchen staff,kitchen work
+chemist,chemistry,chemical
+childcare,child care,infant,nursery,kindergarten,early years,preschool,pre-school
+civil engineer,construction engineer,structural engineer,building engineer,CDM
+cleaner,domestic,maid,floor care,house care,limpiador,nettoyeur
+client service,customer service,customer success,client success,chief success,success manager
+clo,chief legal,
+cloud,cloud computing,cloud compute
+cloudsearch,elasticsearch,lucene,solr
+cms,content management,content manager
+CNA,certified nursing aide
+college,collage
+color,colour,colorful,colourful
+communication,communications,comms
+conference,exhibition,convention
+construction worker,builder,building worker,construction operative
+construction,construct,construcción
+consultant,consultent,consulter,advisor,adviser
+coo,chief operation
+coordinator,co-ordinator,cordinator,coordinate
+copywriter,writer,wordsmith
+counsellor,counselling,life coach
+cpo,chief people
+cra,clinical research
+creative designer,graphic designer,digital designer
+crew,staff,personnel
+CSO,chief security officer
+cti,cyber security,cyber threat intelligence,giac,oscp,owasp,threat detection,intrusion detection,fraud prevention,pen testing,penetration testing,threat prevention,network security,cloud security
+CTO,chief technology officer
+customer,custmer,client
+cx,customer experience
+c\+\+,cplusplus,c language,c programmer,developer,c\+\+ programmer,c engineer
+database,sql,mysql,oracle,sqlserver,postgres,tsql,ORM,DBA
+decor,interior design
+defence,defense
+delivery driver,delivery expert,courier,carrier,biker,entrega,mensajero
+demo,demonstrate,demonstrator
+dept,department,departmental,departamento
+designer,design
+developer,dev,software developer,software engineer,programmer,programming,programer,software architect,application developer,app developer,desarrollador,programador
+devops,dev ops,automation,build engineer,CI,continous integration,CD,continous delivery,CICD
+dir,director,diretor,directer
+distribute,distribution,distributed
+diversity officer,inclusion officer,equality officer
+diversity,diversity & inclusion,dei,de&i,d&i,inclusion & diversity,inclusion & equality,equal opportunities
+docker,Kubernetes,container,containerization
+doctor,GP,physician,general practioner
+doorman,doorperson
+dotnet,.net,.NET,net core,.net core,microsoft .NET,ASP,ASP.NET,windev,microsoft stack,windows developer,windows programmer,microsoft developer,microsoft engineer
+drawing,sketching,painting
+e-commerce,ecommerce,online retail,online shop,b2b
+e-learning,online learning,online education,virtual learning
+ED,executive director
+editor,editorial
+electrician,electrical,electrical engineer,IET,BS 7671,M&E,electronic,electronics,electricity,electricista
+engineer,engineers,enginner,engneer,enginneer,engineering,engr,eng.,ingeniera,ingenieur,ingeniero
+environment,enviroment,environmental
+estate agent,real estate,realtor
+event manager,events manager,event management,events management,event booker,event booking
+excel,spreadsheet
+exec,executive,excutive,exceutive
+exp,experience,experienced,experiance
+f/t,ft,ft.,full time,full-time,permanent
+farm worker,farm laborer,argicultural worker
+farm,farming,farmer
+film maker,cinematography,cinematographer,film director,movie maker
+finance,financial
+financial officer,finance officer,CFO
+firewall,WAF,web application firewall
+football,soccer
+forecast,forecasting,forecastor
+forecastor,forcastor
+front-end,frontend,front end,fe developer,web developer,html developer,webdev,web application developer
+fte,full-time equivalent,full time
+full stack,fullstack,full-stack
+game developer,game programmer
+gdpr,data protection
+global,world,worldwide,world-wide
+go language,go programmer,go developer,go engineer
+go to market,go-to-market
+google analytics,GA,ad manager,tag manager,gtm
+graphics programmer,3d programmer,3d engine,opengl,directx
+gynaecologist,gynecologist
+hairdresser,hairstylist,stylist,barber
+help,support
+helpdesk,support desk,help desk,customer support
+HGV,lorry,truck,haulier
+hha,home help aide
+horticulture,horticultural
+hr manager,hrm,human resource manager,people manager,people management,people operations,people ops,happiness manager,chief happiness
+hr,human resources
+HRBP,HR business partner
+html,html5,css,sass
+hygiene,hygene,hygine,hiygeine,higeine,hygeine
+IAM,Identity and Access Management
+ICT,communications technology,communications tech,it network
+illustrating,illustration,illustrator,illustrater
+independent,independant
+industry,industrial
+infra,infrastructure
+inspector,inspection,inspects
+insurer,insurance
+intelligence,inteligence,intelligance
+intern,internship,apprentice
+investment manager,investment management,portfolio manager,fund manager,equity manager,funds management
+ios developer,swift developer,objective c,objective-c,swiftui,xcode
+IoT,internet of things,home automation
+IT technician,IT support,infotech,info-tech,IT engineer
+IT,information technology
+janitor,janiter,janitorial,caretaker,maintenance person,maintenance worker
+java developer,java engineer,java programmer,java software
+java,J2EE,JSP,servlet,applet,JSF
+javascript developer,web developer,frontend developer,frontend engineer,webdev,web application developer,javascript software
+javascript,java-script,JS,typescript
+joiner,joinery,woodwork,carpenter
+journalist,columnist,reporter,newspaper writer,news editor,news desk,news room
+jr.,jr,junior
+lab,laboratory,lab technician,laboratory technician,lab tech,laboratory engineer
+labor,labour,laborer,labourer
+leader,chief,lead,principal
+legislator,legislate,legislation,legislative
+leisure,tourism,tourist,travel,travel agent
+lgv,hgv,driver,lorry,transport
+library,librarian,bibliophile
+linux,unix
+lpn,licensed practical nurse
+lua language,lua programmer,lua developer,lua engineer,embedded
+machine,machinery,mechanical
+machinist,machine operator
+mainframe,mainframe engineer,mainframe programmer,mainframe developer
+manager,mgr,management,manger,mangement,gerente
+manicurist,manicure,nail technician,beautician
+manufacture,manufacturing
+marketing executive,marketing manager,marketing officer,CMO
+marketing,digital marketing,inbound marketing,outbound marketing
+marketing,marceting,markting,markiting,markating,marketng,mrketing
+math,maths,mathematics
+md,managing director
+MD,managing director
+mechanic,mechanical engineer,mecánico
+medicine,medical,healthcare,health care
+merchandise,merchandising,retail merchant
+microsoft azure,azure cloud
+microsoft office,office 365,microsoft suite
+multimedia,multi-media
+navy,naval,marine
+nightshift,night shift,night work,work nights,shift work
+node,nodejs,node.js,v8 engine
+NY,new york
+oncologist,oncology,cancer,chemotherapy
+OOP,object orientated,object-orientated
+opengl,directx
+operations,ops
+optimise,optimize,optimisation,optimization
+OS,operating system
+p/t,pt,pt.,part time,part-time,temp,temporary
+pa,personal assistant,secretary,secretarial,secratary,secretery,executive assistant
+packer,packing
+paediatric,pediatric,paediatrician,pediatrician
+per diem,per day,daily rate
+personnel,personel,people
+petrol,petroleum,gas,gasoline
+pharmacist,pharmacy,chemist,pharma,pharmaceutical
+phlebotomist,phlebotomy,blood,bloods
+photographer,photography,photograph
+photoshop,adobe illustrator
+php,laravel,codeigniter,fuelphp,php developer,php engineer,php backend
+plan,planning,planner
+pm,project manager,PMO,project management,delivery manager,project leader
+PR,public relations,PRO,relations manager
+principal,principle
+process,processor
+procurer,procurement,procure,buyer,buying,purchasing,purchaser
+producer,production,product,product leader,product maker,product delivery
+programme,program
+publisher,publishing
+python ai,python ml,python machine learning,python neural network
+python developer,python engineer,python programmer,python software
+quality,qa,quality assurance,quality testing,quality tester
+r language,r programmer,r developer,r engineer,scheme,r software
+R&D,research,researcher
+react,reactJS,react.js,react native,nextjs,next.js
+reception,receptionist,concierge,front of house,greeter
+region,regions,regional
+rep,rep.,representative,represenative,representaive
+research,researcher,research assistant,research associate
+restaurant,restarant,restaraunt
+retail,retailer
+revenue,turnover
+rmp,risk management
+rn,registered nurse
+robot,robotic,robotics,mechatronic
+ruby,rails,ruby-on-rails,ROR,gems,sinatra
+sale,sales,sls,inbound sales,outbond sales
+sales rep,sales associate,salesperson,sales representative,sales executive
+sanitation,cleaning,cleansing,sanitization,sanitisation
+science,scientist,scientific
+script,scripting,CLI
+security guard,guard,security personnel
+security,protection,defence
+semiconductor,metal-oxide,transistor,MOSFET
+seo,gtm,paid search,PPC,pay per click,search engine optimisation
+service,servicing
+shift work,shift-work,shift duty
+slp,speech language pathologist
+social care,social work,social worker,care worker,caregiver,carer
+social media,SM,social media manager,social network,digital media,digital marketing
+solicitor,solisitor,soliciter
+sourcer,talent attraction,recruiter,recruitment,recruiting,outsourcer,outsourcing
+specialist,specialising,specialism,expert,expertise
+sr,sr.,snr,senior
+steel,iron,metal,welder,machinist,blacksmith,metalwork,metalworker
+strategy,strategist,strategic,stratgy,strategise,strategize
+supr,supervise,supervisor,supervisation,oversee
+system admin,system administrator,ICT
+tax,taxation,taxes
+taxi,cab,hackney,uber
+TDD,unit tesing,test driven,integration test,integrations,testing,tester
+teacher,tutor,trainer,train,training,teaching,tutoring,teaching assistant,ESL,professor,mentor,mentoring
+tech,technical,tecincal,technicall,technology,technological
+telecommunication,telecom
+telemarketer,telesales,telephone sales
+telemetry,monitoring
+telephone operator,phone operator,call center,call centre,data center,chat agent,CSR,telephone service
+telephone,phone
+tester,testing,QA,quality assurance,quality engineer,test engineer
+textile,textiles,clothing
+theatre,theater
+translator,translate,translation,multilingual
+transport,transporting,transportation,logistics,shipping
+ui,user interface,ux,user experience,UI/UX,usability,UX/UI
+unix administrator,unix admin,linux administrator,linux admin
+US,USA,united states,united states of america,america,american
+vacation,holiday,time off,annual leave
+vacine,vaccine
+VB,VB.Net,Visual Basic,microsoft VB
+vc,vice chancellor
+vet,veterinarian,veterinary,animal husbandry
+volunteer,voluntary
+vp,vice president
+vue,vuejs
+waiter,waitress,waiting,wait staff,server,camarero,mesero
+warehouse,storehouse,depot,stock,stocktaking,distribution center,distribution centre
+washer,laundry,laundrette,dishwasher
+WFH,work from home,home work,home worker,remote worker,work remotely,hybrid working,hybrid worker,hybrid role,remote role
+windows server,windows os,windows admin,windows administrator,microsoft windows
+wrkr,worker
+www,web,internet,world wide web
+youth worker,youth care,youth leader
+youth,juvenile,child,children,kids,infant
+zoology,zoologist

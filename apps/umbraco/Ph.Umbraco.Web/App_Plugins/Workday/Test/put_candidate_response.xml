@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+	<env:Body>
+		<wd:Put_Candidate_Response xmlns:wd="urn:com.workday/bsvc" wd:version="v45.0">
+			<wd:Candidate_Reference>
+				<wd:ID wd:type="WID">c4c2018d6c1590100eddf4e9cf1e0000</wd:ID>
+				<wd:ID wd:type="Candidate_ID">CAND-2017</wd:ID>
+			</wd:Candidate_Reference>
+			<wd:Candidate_Job_Application_Data>
+				<wd:Job_Application_Reference>
+					<wd:ID wd:type="WID">c4c2018d6c1590100eddf7512b9f0001</wd:ID>
+					<wd:ID wd:type="Job_Application_ID">JOB_APPLICATION-17-695</wd:ID>
+				</wd:Job_Application_Reference>
+				<wd:Job_Requisition_Reference>
+					<wd:ID wd:type="WID">e1bcaf26d7664c1b973d6ab528c5c32f</wd:ID>
+					<wd:ID wd:type="Job_Requisition_ID">R-00015</wd:ID>
+				</wd:Job_Requisition_Reference>
+			</wd:Candidate_Job_Application_Data>
+		</wd:Put_Candidate_Response>
+	</env:Body>
+</env:Envelope>

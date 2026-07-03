@@ -1,0 +1,28 @@
+/* Remember some base styles can be set in _vars.scss to override default Bootstrap styling, under: == Buttons */
+
+/* Table of Contents
+==================================================
+
+	#btn
+
+   ==================================================
+*/
+
+
+/* ==========================================================================
+#btn
+========================================================================== */
+.btn {
+	letter-spacing: letter-spacing(btn);
+	.icon-sprite {
+		margin-right: .2rem;
+		fill: currentColor;
+		width: 1.3rem;
+		height: 1.3rem;
+	}
+}
+
+.btn-block {
+	display: block;
+	width: 100%;
+}

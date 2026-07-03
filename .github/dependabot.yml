@@ -1,0 +1,19 @@
+version: 2
+registries:
+  github-happydance:
+    type: nuget-feed
+    url: https://nuget.pkg.github.com/vlaellayug/index.json
+    username: vlaellayug
+    password: ${{secrets.GH_PACKAGES_PAT}}
+updates:
+  - package-ecosystem: "nuget"
+    directory: "/apps/umbraco" # Base-Backend.sln and all .csproj files live here
+    registries:
+      - github-happydance
+    schedule:
+      interval: "weekly"
+    allow:
+      # Scoped deliberately: Base's other real dependencies (Umbraco, Azure
+      # SDKs, etc.) stay off Dependabot's radar until there's a policy for
+      # them; this only ever bumps the internal shared package.
+      - dependency-name: "HappyDance.ContentBlocks"

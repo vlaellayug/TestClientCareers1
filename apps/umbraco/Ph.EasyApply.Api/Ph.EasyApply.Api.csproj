@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);1591;1573</NoWarn>
+	</PropertyGroup>
+	
+	<ItemGroup>
+		<PackageReference Include="Umbraco.Cms" />
+	</ItemGroup>
+	
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.EasyApply\Ph.EasyApply.csproj" />
+		<ProjectReference Include="..\Ph.BasePackage\Ph.BasePackage.csproj" />
+		<ProjectReference Include="..\Ph.OpenAI\Ph.OpenAI.csproj" />
+	</ItemGroup>
+
+</Project>

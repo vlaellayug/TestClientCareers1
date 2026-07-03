@@ -1,0 +1,120 @@
+﻿<div ng-controller="Ph.Init.Clone.Controller as vm" class="ph-init">
+
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+
+        <div class="umb-pane">
+            <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon icon-umb-translation"></span> Site Variation Cloning</h1>
+                    <p>Used to "clone" a new language site from an existing language.</p>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-show="vm.alerts.length > 0">
+                <umb-box-header title="Log Output"></umb-box-header>
+                <umb-box-content style="height:1000px; overflow-y: scroll">
+                    <div class="alert alert-{{a.alertType | lowercase}}" ng-repeat="a in vm.alerts">{{a.message}}</div>
+                </umb-box-content>
+                <umb-box-content>
+                    <umb-button action="vm.clearLog()"
+                                type="button"
+                                button-style="action"
+                                state="init"
+                                label="Clear Alert Log"
+                                disabled="!vm.alerts">
+                    </umb-button>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-header title="Clone Site"></umb-box-header>
+                <umb-box-content>
+                    <p>
+                        This will "clone" a site from an existing language by copying over all the content from the "from" language to the "to" language.<br />
+                        If a page already existings in the target language then it will be left and not overwritten.<br />
+                        You may also elect to auto-translate simple text properties (page name, heading, strapline etc.) using an AI translation service. This will slow things down.
+                    </p>
+                    <p>
+                        <strong>Note: </strong> The "View Report" option won't change anything, it will just report on what would have been changed.
+                    </p>
+
+                    <table class="table">
+                        <tr>
+                            <td>
+                                <label for="cloneFrom">Clone From:</label>
+                                <br />
+                                <select id="cloneFrom" ng-model="vm.langFrom" ng-options="item.CultureName for item in vm.languages" class="input-large">
+                                </select>
+
+                                <br />
+
+                                <label for="cloneTo">Clone To:</label>
+                                <br />
+                                <select id="cloneTo" ng-model="vm.langTo" ng-options="item.CultureName for item in vm.languages" class="input-large">
+                                </select>
+                            </td>
+                            <td>
+                                <label>Options:</label>
+                                <br />
+                                <umb-toggle checked="vm.copyPages"
+                                            on-click="vm.toggleCopyPages()"
+                                            show-labels="true"
+                                            label-position="right"
+                                            label-on="Copy pages (content)"
+                                            label-off="Don't copy pages">
+                                </umb-toggle>
+                                <br />
+                                <umb-toggle checked="vm.translate"
+                                            on-click="vm.toggleTranslate()"
+                                            show-labels="true"
+                                            label-position="right"
+                                            label-on="Auto translate"
+                                            label-off="Don't translate">
+                                </umb-toggle>
+                                <br />
+                                <umb-toggle checked="vm.createDomain"
+                                            on-click="vm.toggleCreateDomain()"
+                                            show-labels="true"
+                                            label-position="right"
+                                            label-on="Create domain"
+                                            label-off="Don't create domain">
+                                </umb-toggle>
+                            </td>
+                            <td>
+                                <umb-button action="vm.cloneSite(false)"
+                                            type="button"
+                                            button-style="action"
+                                            state="vm.cloneSiteState"
+                                            label="Clone Site"
+                                            disabled="vm.cloneSiteState === 'busy' || !vm.buttonEnabled()">
+                                </umb-button>
+
+                                <br /><br />
+
+                                <umb-button action="vm.cloneSite(true)"
+                                            type="button"
+                                            button-style="warning"
+                                            state="vm.cloneSiteState"
+                                            label="View Report"
+                                            disabled="vm.cloneSiteState === 'busy' || !vm.buttonEnabled()">
+                                </umb-button>
+                            </td>
+                        </tr>
+                    </table>
+
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-show="vm.response">
+                <umb-box-header title="Response"></umb-box-header>
+                <umb-box-content>
+                    <pre style="white-space:pre-wrap; font-family:Consolas, serif">{{vm.response}}</pre>
+                </umb-box-content>
+            </umb-box>
+
+        </div>
+
+    </umb-editor-view>
+</div>

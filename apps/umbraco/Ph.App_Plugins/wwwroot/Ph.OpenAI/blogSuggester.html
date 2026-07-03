@@ -1,0 +1,36 @@
+﻿<div ng-controller="Ph.BlogSuggester.Controller as vm" id="ph-blog-suggester">
+    <div>
+        <umb-box>
+            <umb-box-header title="Blog Suggester" description="Generate ideas for new blog posts"></umb-box-header>
+            <umb-box-content>
+
+                <p>What would you like your blog post to be about?</p>
+
+                <div class="control-group">
+                    <div class="text-input">
+                        <input name="topic" type="text" ng-model="vm.topic" class="umb-property-editor umb-textstring textstring" placeholder="Enter a few short words for your topic" maxlength="50" style="margin-top:10px" no-dirty-check />
+
+                        <umb-button action="vm.generateIdeas()" type="button" button-style="action" state="vm.generateButtonState" label="Generate" icon="icon-axis-rotation-2" disabled="vm.generateButtonState === 'busy'"></umb-button>
+
+                    </div>
+                </div>
+
+                <div ng-show="vm.ideas.length > 0">
+
+                    <h3>Here are a few ideas for you...</h3>
+
+                    <table class="table table-striped" style="max-width:800px">
+                        <tr ng-repeat="idea in vm.ideas">
+                            <td style="font-size:larger">{{idea}}</td>
+                            <td style="text-align:right"><umb-button action="vm.createBlogPost(idea)" type="button" button-style="success" label="Create" state="vm.createButtonState" disabled="vm.createButtonState === 'busy'"></umb-button></td>
+                        </tr>
+                    </table>
+
+                    <p><em>Click the "Create" button to create a new post in this section using this idea...</em></p>
+
+                </div>
+
+            </umb-box-content>
+        </umb-box>
+    </div>
+</div>

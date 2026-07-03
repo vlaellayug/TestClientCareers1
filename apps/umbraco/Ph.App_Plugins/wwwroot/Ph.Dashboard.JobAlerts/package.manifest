@@ -1,0 +1,6 @@
+{
+  "javascript": [
+    "~/App_Plugins/Ph.Dashboard.JobAlerts/ph.JobAlerts.Resources.js",
+    "~/App_Plugins/Ph.Dashboard.JobAlerts/ph.JobAlerts.Controller.js"
+  ]
+}

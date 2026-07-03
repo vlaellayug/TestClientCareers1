@@ -1,0 +1,118 @@
+/**
+	Remove any styles you don't use to keep style.css small
+**/
+
+//swiper
+@import "../_Templates/css/plugins/swiper/a11y";
+@import "../_Templates/css/plugins/swiper/autoplay";
+@import "../_Templates/css/plugins/swiper/controller";
+// @import "../_Templates/css/plugins/swiper/effect-cards";
+// @import "../_Templates/css/plugins/swiper/effect-coverflow";
+// @import "../_Templates/css/plugins/swiper/effect-creative";
+// @import "../_Templates/css/plugins/swiper/effect-cube";
+// @import "../_Templates/css/plugins/swiper/effect-fade";
+// @import "../_Templates/css/plugins/swiper/effect-flip";
+// @import "../_Templates/css/plugins/swiper/free-mode";
+// @import "../_Templates/css/plugins/swiper/grid";
+// @import "../_Templates/css/plugins/swiper/hash-navigation";
+// @import "../_Templates/css/plugins/swiper/history";
+// @import "../_Templates/css/plugins/swiper/keyboard";
+// @import "../_Templates/css/plugins/swiper/lazy";
+// @import "../_Templates/css/plugins/swiper/manipulation";
+// @import "../_Templates/css/plugins/swiper/mousewheel";
+@import "../_Templates/css/plugins/swiper/navigation";
+@import "../_Templates/css/plugins/swiper/pagination";
+// @import "../_Templates/css/plugins/swiper/parallax";
+@import "../_Templates/css/plugins/swiper/scrollbar";
+@import "../_Templates/css/plugins/swiper/swiper";
+// @import "../_Templates/css/plugins/swiper/thumbs";
+// @import "../_Templates/css/plugins/swiper/virtual";
+// @import "../_Templates/css/plugins/swiper/zoom";
+
+@import "../_Templates/css/skin/utilities/functions";
+
+@import "../_Templates/css/bootstrap/bootstrap";
+
+@import "../_Templates/css/plugins/glightbox";
+@import "../_Templates/css/plugins/tom-select/tom-select.bootstrap5";
+
+@import "../_Templates/css/mixins/word-wrap";
+
+//SassInsertLeaveAsIsy
+@import "../_Templates/css/skin/utilities/animations";
+@import "../_Templates/css/skin/utilities/misc";
+@import "../_Templates/css/skin/utilities/svg_icon_sprite.scss";
+
+@import "../_Templates/css/skin/elements/type";
+@import "../_Templates/css/skin/elements/buttons";
+@import "../_Templates/css/skin/elements/forms";
+@import "../_Templates/css/skin/elements/images";
+@import "../_Templates/css/skin/elements/lists";
+@import "../_Templates/css/skin/elements/carousel";
+
+@import "../_Templates/css/skin/modules/header";
+@import "../_Templates/css/skin/modules/hero";
+@import "../_Templates/css/skin/modules/footer";
+@import "../_Templates/css/skin/modules/cookiebar";
+@import "../_Templates/css/skin/modules/job-search";
+@import "../_Templates/css/skin/modules/global";
+@import "../_Templates/css/skin/modules/language-bar";
+
+@import "../_Templates/css/skin/content/awards";
+@import "../_Templates/css/skin/content/banner";
+@import "../_Templates/css/skin/content/blogs";
+@import "../_Templates/css/skin/content/carousel";
+@import "../_Templates/css/skin/content/cta-banner";
+@import "../_Templates/css/skin/content/faq";
+@import "../_Templates/css/skin/content/features";
+@import "../_Templates/css/skin/content/icons";
+@import "../_Templates/css/skin/content/intro";
+@import "../_Templates/css/skin/content/jobs";
+@import "../_Templates/css/skin/content/locations";
+@import "../_Templates/css/skin/content/map";
+@import "../_Templates/css/skin/content/people";
+@import "../_Templates/css/skin/content/rich-text-image";
+@import "../_Templates/css/skin/content/teams";
+@import "../_Templates/css/skin/content/testimonials";
+@import "../_Templates/css/skin/content/timeline";
+
+
+@import "../_Templates/css/skin/templates/blog";
+@import "../_Templates/css/skin/templates/contact";
+@import "../_Templates/css/skin/templates/event-listing";
+@import "../_Templates/css/skin/templates/job-detail";
+@import "../_Templates/css/skin/templates/job-listing";
+@import "../_Templates/css/skin/templates/search";
+@import "../_Templates/css/skin/templates/apply-form";
+
+@import "../_Templates/css/skin/widgets/blog/author";
+@import "../_Templates/css/skin/widgets/blog/rss";
+@import "../_Templates/css/skin/widgets/blog/share_article";
+@import "../_Templates/css/skin/widgets/blog/summary";
+@import "../_Templates/css/skin/widgets/blog/tags";
+
+@import "../_Templates/css/skin/widgets/grid/global";
+@import "../_Templates/css/skin/widgets/grid/icon";
+@import "../_Templates/css/skin/widgets/grid/event";
+@import "../_Templates/css/skin/widgets/grid/feature";
+@import "../_Templates/css/skin/widgets/grid/grid";
+@import "../_Templates/css/skin/widgets/grid/job";
+@import "../_Templates/css/skin/widgets/grid/location";
+@import "../_Templates/css/skin/widgets/grid/person";
+@import "../_Templates/css/skin/widgets/grid/team";
+@import "../_Templates/css/skin/widgets/grid/testimonial";
+@import "../_Templates/css/skin/widgets/grid/timeline";
+
+@import "../_Templates/css/skin/widgets/navigation/breadcrumb";
+@import "../_Templates/css/skin/widgets/navigation/pagination";
+@import "../_Templates/css/skin/widgets/navigation/sitemap";
+
+@import "../_Templates/css/skin/widgets/sidebar/global";
+@import "../_Templates/css/skin/widgets/sidebar/subnav";
+
+@import "../_Templates/css/skin/widgets/faq";
+@import "../_Templates/css/skin/widgets/filter";
+@import "../_Templates/css/skin/widgets/personalised";
+@import "../_Templates/css/skin/widgets/slide";
+@import "../_Templates/css/skin/widgets/social_icons";
+@import "../_Templates/css/skin/widgets/video";

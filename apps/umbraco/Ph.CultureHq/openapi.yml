@@ -1,0 +1,442 @@
+openapi: 3.1.0
+info:
+  title: CultureHQ Trusted Partner Approved Stories API
+  version: 1.0.0
+  description: Server-to-server API for trusted partners to fetch approved or published CultureHQ stories for allowlisted organizations.
+servers:
+  - url: https://staging-v2.culturehq.com
+    description: Staging
+  - url: https://app.culturehq.com
+    description: Production
+security:
+  - TrustedPartnerBearer: []
+paths:
+  /api/partner/approved-stories:
+    get:
+      operationId: listTrustedPartnerApprovedStories
+      summary: List approved stories for an allowlisted organization
+      description: Returns APPROVED and PUBLISHED stories for the requested organization name, scoped to the authenticated trusted partner token.
+      parameters:
+        - name: organization
+          in: query
+          required: true
+          description: Customer-facing Organization.name. This must match exactly after CultureHQ normalizes case and repeated whitespace within the partner allowlist.
+          schema:
+            type: string
+            minLength: 1
+          example: Happy Dance
+        - name: query
+          in: query
+          required: false
+          description: Natural-language search query used to rank relevant stories.
+          schema:
+            type: string
+          example: stories about team culture
+        - name: limit
+          in: query
+          required: false
+          description: Page size. Defaults to 20 and is capped at 50.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+          example: 5
+        - name: cursor
+          in: query
+          required: false
+          description: Cursor returned by pagination.nextCursor from a previous response.
+          schema:
+            type: string
+        - name: includeTranscriptWords
+          in: query
+          required: false
+          description: Include word-level transcript timing data when set to true.
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: Approved stories response.
+          headers:
+            Cache-Control:
+              description: Token-authenticated feed responses are not cacheable.
+              schema:
+                type: string
+                const: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovedStoriesResponse'
+              examples:
+                latestStories:
+                  summary: Latest approved stories
+                  value:
+                    stories:
+                      - id: story_123
+                        title: How our team celebrates wins
+                        status: APPROVED
+                        createdAt: '2026-04-30T15:24:00.000Z'
+                        updatedAt: '2026-04-30T15:30:00.000Z'
+                        author: Jordan Lee
+                        campaign:
+                          id: campaign_123
+                          name: Team Culture
+                          purpose: Collect employee stories about team rituals.
+                        prompt: Tell us about a moment your team felt connected.
+                        body: Our Friday demo tradition helps everyone feel included.
+                        transcript: Our Friday demo tradition helps everyone feel included.
+                        tags:
+                          - Team Culture
+                          - Celebration
+                        bodyTags:
+                          - type: topics
+                            entityId: topic_123
+                            name: Celebration
+                        media:
+                          type: video
+                          thumbnailUrl: https://media.example.com/thumb.jpg
+                          listThumbnailUrl: https://media.example.com/list-thumb.jpg
+                          videoUrl: https://media.example.com/video.mp4
+                          imageUrl: null
+                          images: []
+                          durationSeconds: 42
+                          width: 1920
+                          height: 1080
+                    pagination:
+                      limit: 5
+                      nextCursor: null
+                      hasMore: false
+                    search:
+                      query: null
+                      mode: none
+        '400':
+          description: Invalid query string or organization selector.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidQuery:
+                  value:
+                    error: invalid_query
+                invalidOrganization:
+                  value:
+                    error: invalid_organization
+                    message: Organization is not authorized for this partner.
+        '401':
+          description: Missing, invalid, inactive, or partner-inactive token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                missingToken:
+                  value:
+                    error: missing_token
+                invalidToken:
+                  value:
+                    error: invalid_token
+                inactiveToken:
+                  value:
+                    error: inactive_token
+                inactivePartner:
+                  value:
+                    error: inactive_partner
+        '429':
+          description: Rate limit exceeded.
+          headers:
+            X-RateLimit-Reset:
+              description: Epoch timestamp when the token can retry.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                rateLimited:
+                  value:
+                    error: rate_limited
+                    message: Partner approved stories API rate limit exceeded.
+        '500':
+          description: Unexpected server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                serverError:
+                  value:
+                    error: partner_approved_stories_failed
+components:
+  securitySchemes:
+    TrustedPartnerBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque
+      description: Trusted partner API token issued by CultureHQ.
+  schemas:
+    ApprovedStoriesResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - stories
+        - pagination
+        - search
+      properties:
+        stories:
+          type: array
+          items:
+            $ref: '#/components/schemas/Story'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+        search:
+          $ref: '#/components/schemas/SearchMetadata'
+    Story:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - title
+        - status
+        - createdAt
+        - updatedAt
+        - author
+        - campaign
+        - prompt
+        - body
+        - transcript
+        - tags
+        - bodyTags
+        - media
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        status:
+          type: string
+          enum:
+            - APPROVED
+            - PUBLISHED
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        author:
+          type:
+            - string
+            - 'null'
+          description: Public author display name, when available.
+        campaign:
+          anyOf:
+            - $ref: '#/components/schemas/Campaign'
+            - type: 'null'
+        prompt:
+          type:
+            - string
+            - 'null'
+        body:
+          type:
+            - string
+            - 'null'
+        transcript:
+          type:
+            - string
+            - 'null'
+        transcriptWords:
+          description: Optional word-level transcript timing data, returned only when includeTranscriptWords=true.
+        tags:
+          type: array
+          items:
+            type: string
+        bodyTags:
+          type: array
+          items:
+            $ref: '#/components/schemas/BodyTag'
+        media:
+          $ref: '#/components/schemas/Media'
+        match:
+          $ref: '#/components/schemas/Match'
+    Campaign:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - purpose
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        purpose:
+          type:
+            - string
+            - 'null'
+    BodyTag:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - entityId
+        - name
+      properties:
+        type:
+          type: string
+        entityId:
+          type:
+            - string
+            - 'null'
+        name:
+          type:
+            - string
+            - 'null'
+    Media:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - thumbnailUrl
+        - listThumbnailUrl
+        - videoUrl
+        - imageUrl
+        - images
+        - durationSeconds
+        - width
+        - height
+      properties:
+        type:
+          type: string
+          enum:
+            - video
+            - image
+            - gallery
+            - text
+        thumbnailUrl:
+          type:
+            - string
+            - 'null'
+          format: uri
+        listThumbnailUrl:
+          type:
+            - string
+            - 'null'
+          format: uri
+        videoUrl:
+          type:
+            - string
+            - 'null'
+          format: uri
+        imageUrl:
+          type:
+            - string
+            - 'null'
+          format: uri
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/MediaImage'
+        durationSeconds:
+          type:
+            - number
+            - 'null'
+        width:
+          type:
+            - integer
+            - 'null'
+        height:
+          type:
+            - integer
+            - 'null'
+    MediaImage:
+      type: object
+      additionalProperties: false
+      required:
+        - url
+        - caption
+      properties:
+        url:
+          type: string
+          format: uri
+        caption:
+          type:
+            - string
+            - 'null'
+    Match:
+      type: object
+      additionalProperties: false
+      required:
+        - score
+        - reason
+        - snippet
+      properties:
+        score:
+          type: number
+          minimum: 0
+          maximum: 100
+        reason:
+          type:
+            - string
+            - 'null'
+        snippet:
+          type:
+            - string
+            - 'null'
+    Pagination:
+      type: object
+      additionalProperties: false
+      required:
+        - limit
+        - nextCursor
+        - hasMore
+      properties:
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 50
+        nextCursor:
+          type:
+            - string
+            - 'null'
+        hasMore:
+          type: boolean
+    SearchMetadata:
+      type: object
+      additionalProperties: false
+      required:
+        - query
+        - mode
+      properties:
+        query:
+          type:
+            - string
+            - 'null'
+        mode:
+          type: string
+          enum:
+            - none
+            - ai_rerank
+            - keyword_fallback
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          enum:
+            - invalid_query
+            - invalid_organization
+            - missing_token
+            - invalid_token
+            - inactive_token
+            - inactive_partner
+            - rate_limited
+            - partner_approved_stories_failed
+        message:
+          type: string

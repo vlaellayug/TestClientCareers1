@@ -1,0 +1,41 @@
+/* Table of Contents
+==================================================
+    
+    #Global Widget Styles
+   
+   ==================================================
+*/
+
+/* ==========================================================================
+#Global Widget Styles
+========================================================================== */
+.grid {
+    [class*='col-'] {
+        margin-bottom: $grid-gutter-width;
+        height: auto;
+    }
+}
+
+.card {
+    height: 100%;
+}
+
+.card-title {
+    @extend .h3;
+
+    a {
+        text-decoration: none;
+    }
+}
+
+.card-image {
+    .img-fluid {
+        width: 100%;
+    }
+}
+
+.card-link {
+    display: block;
+    margin-top: $spacer;
+    font-weight: $font-weight-bold;
+}

@@ -1,0 +1,349 @@
+<div id="ph-imagecrops-dashboard" ng-controller="Ph.ImageCrops.Controller as vm">
+
+    <!-- ============ HERO: queue at a glance ============ -->
+    <div class="ic-hero">
+        <div class="ic-hero-head">
+            <div>
+                <div class="ic-eyebrow">Image crops</div>
+                <h1 class="ic-hero-title">Queue status</h1>
+            </div>
+            <small class="ic-last-updated" ng-show="vm.lastUpdated">
+                Updated {{vm.lastUpdated | date:'medium'}}
+            </small>
+        </div>
+
+        <umb-load-indicator ng-show="vm.loading"></umb-load-indicator>
+
+        <div ng-hide="vm.loading" class="ic-stats">
+            <div class="ic-stat ic-stat-pending"
+                 ng-class="{ 'ic-stat-zero': !vm.stats.Pending }">
+                <div class="ic-stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15 14"></polyline>
+                    </svg>
+                </div>
+                <div class="ic-stat-body">
+                    <div class="ic-stat-value">{{vm.stats.Pending || 0}}</div>
+                    <div class="ic-stat-label">Pending</div>
+                </div>
+            </div>
+
+            <div class="ic-stat ic-stat-processing"
+                 ng-class="{ 'ic-stat-zero': !vm.stats.Processing, 'ic-stat-active': vm.stats.Processing }">
+                <div class="ic-stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12a9 9 0 1 1-3-6.7"></path>
+                        <polyline points="21 4 21 10 15 10"></polyline>
+                    </svg>
+                </div>
+                <div class="ic-stat-body">
+                    <div class="ic-stat-value">{{vm.stats.Processing || 0}}</div>
+                    <div class="ic-stat-label">Processing</div>
+                </div>
+            </div>
+
+            <div class="ic-stat ic-stat-failed"
+                 ng-class="{ 'ic-stat-zero': !vm.stats.Failed }">
+                <div class="ic-stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                </div>
+                <div class="ic-stat-body">
+                    <div class="ic-stat-value">{{vm.stats.Failed || 0}}</div>
+                    <div class="ic-stat-label">Failed</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ic-hero-actions">
+            <umb-button type="button"
+                        button-style="info"
+                        action="vm.refresh()"
+                        label="Refresh"
+                        icon="icon-refresh"
+                        size="xs">
+            </umb-button>
+        </div>
+    </div>
+
+    <!-- ============ REGENERATE: scoped or full ============ -->
+    <umb-box>
+        <umb-box-header title="Regenerate"
+                        description="Queue images for crop generation. Choose a scoped regeneration to only rebuild specific crop groups."></umb-box-header>
+        <umb-box-content>
+
+            <umb-load-indicator ng-show="vm.aliasesLoading"></umb-load-indicator>
+
+            <div class="ic-regen" ng-hide="vm.aliasesLoading">
+
+                <!-- Selector: crop alias chips -->
+                <div class="ic-selector">
+                    <div class="ic-selector-head">
+                        <div>
+                            <div class="ic-selector-title">Crop groups</div>
+                            <div class="ic-selector-sub">
+                                {{vm.selectedCount()}} of {{vm.aliasGroups.length}} selected
+                                &middot;
+                                {{vm.selectedDimensionCount()}} of {{vm.totalDimensionCount()}} dimensions
+                            </div>
+                        </div>
+                        <div class="ic-selector-bulk">
+                            <button type="button" class="ic-link" ng-click="vm.selectAllAliases()">Select all</button>
+                            <span class="ic-link-sep">&middot;</span>
+                            <button type="button" class="ic-link" ng-click="vm.selectNoAliases()">Clear</button>
+                        </div>
+                    </div>
+
+                    <div class="ic-groups" ng-show="vm.aliasGroups.length > 0">
+                        <div class="ic-group-head"
+                             ng-repeat="group in vm.aliasGroups"
+                             ng-class="{ 'ic-group-selected': group.selected, 'ic-group-partial': group.partial, 'ic-group-active': vm.isExpanded(group) }">
+                            <button type="button"
+                                    class="ic-chip ic-chip-parent"
+                                    ng-class="{ 'ic-chip-selected': group.selected, 'ic-chip-partial': group.partial }"
+                                    ng-click="vm.toggleAlias(group)"
+                                    aria-label="Toggle all dimensions in {{group.alias}}">
+                                <span class="ic-chip-check" aria-hidden="true">
+                                    <svg ng-if="!group.partial" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                    <svg ng-if="group.partial" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                </span>
+                                <span class="ic-chip-label">{{group.alias}}</span>
+                                <span class="ic-chip-count">
+                                    <span ng-if="group.partial">{{vm.groupSelectedCount(group)}}/</span>{{group.count}}
+                                </span>
+                            </button>
+                            <button type="button"
+                                    class="ic-disclose"
+                                    ng-click="vm.toggleExpanded(group, $event)"
+                                    ng-class="{ 'ic-disclose-open': vm.isExpanded(group) }"
+                                    aria-label="{{vm.isExpanded(group) ? 'Hide' : 'Show'}} individual sizes for {{group.alias}}"
+                                    aria-expanded="{{vm.isExpanded(group)}}"
+                                    title="Show individual sizes">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ic-detail" ng-if="vm.expandedGroup">
+                        <div class="ic-detail-head">
+                            <div class="ic-detail-title">
+                                <span class="ic-detail-name">{{vm.expandedGroup.alias}}</span>
+                                <span class="ic-detail-sub">
+                                    {{vm.groupSelectedCount(vm.expandedGroup)}} of {{vm.expandedGroup.count}} size{{vm.expandedGroup.count === 1 ? '' : 's'}} selected
+                                </span>
+                            </div>
+                            <div class="ic-detail-actions">
+                                <button type="button" class="ic-link" ng-click="vm.selectAllInGroup(vm.expandedGroup)">All</button>
+                                <span class="ic-link-sep">&middot;</span>
+                                <button type="button" class="ic-link" ng-click="vm.selectNoneInGroup(vm.expandedGroup)">None</button>
+                                <button type="button" class="ic-detail-close" ng-click="vm.closeExpanded()" aria-label="Close size picker" title="Close">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="ic-dims">
+                            <button type="button"
+                                    class="ic-chip ic-chip-dim"
+                                    ng-class="{ 'ic-chip-selected': dim.selected }"
+                                    ng-repeat="dim in vm.expandedGroup.dimensions"
+                                    ng-click="vm.toggleDimension(vm.expandedGroup, dim, $event)">
+                                <span class="ic-chip-check" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
+                                </span>
+                                <span class="ic-chip-label">{{dim.width}}&times;{{dim.height}}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ic-chips-empty" ng-hide="vm.aliasGroups.length > 0">
+                        No crop groups configured.
+                    </div>
+                </div>
+
+                <!-- Action bar -->
+                <div class="ic-actions">
+                    <umb-button type="button"
+                                button-style="primary"
+                                action="vm.regenerateSelected()"
+                                label="Regenerate selected"
+                                icon="icon-picture"
+                                state="vm.regeneratingScoped ? 'busy' : 'init'"
+                                disabled="vm.regeneratingScoped || vm.regeneratingAll || vm.selectedCount() === 0">
+                    </umb-button>
+
+                    <span class="ic-actions-sep">or</span>
+
+                    <umb-button type="button"
+                                button-style="warning"
+                                action="vm.regenerateAll()"
+                                label="Regenerate all crops"
+                                icon="icon-refresh"
+                                state="vm.regeneratingAll ? 'busy' : 'init'"
+                                disabled="vm.regeneratingAll || vm.regeneratingScoped">
+                    </umb-button>
+
+                    <div class="ic-hint" ng-show="vm.selectedCount() > 0">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <circle cx="12" cy="8" r="0.5" fill="currentColor"></circle>
+                        </svg>
+                        Scoped regeneration skips the original WebP and only rebuilds the crops you selected.
+                    </div>
+                </div>
+            </div>
+        </umb-box-content>
+    </umb-box>
+
+    <!-- ============ PROCESSING JOBS ============ -->
+    <umb-box ng-show="vm.processingJobs && vm.processingJobs.length > 0">
+        <umb-box-header title="Processing jobs"></umb-box-header>
+        <umb-box-content>
+            <table class="table ic-table">
+                <thead>
+                    <tr>
+                        <th>Media ID</th>
+                        <th>Status</th>
+                        <th>Scope</th>
+                        <th>Duration</th>
+                        <th>Started</th>
+                        <th class="ic-col-action">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="job in vm.processingJobs">
+                        <td>
+                            <a href="/umbraco/#/media/media/edit/{{job.MediaId}}" title="Edit Media">{{job.MediaId}}</a>
+                        </td>
+                        <td>
+                            <span class="ic-badge ic-badge-warning">
+                                <span class="ic-badge-dot"></span>
+                                {{job.Status}}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="ic-scope-pill" ng-if="!job.CropAliases">all crops</span>
+                            <span class="ic-scope-pill ic-scope-pill-scoped" ng-if="job.CropAliases" title="{{job.CropAliases}}">{{job.CropAliases}}</span>
+                        </td>
+                        <td>{{vm.getProcessingDuration(job.ProcessingStartedUtc)}}</td>
+                        <td>{{job.ProcessingStartedUtc | date:'short'}}</td>
+                        <td class="ic-col-action">
+                            <umb-button type="button"
+                                        button-style="warning"
+                                        action="vm.retryJob(job.MediaId)"
+                                        label="Retry"
+                                        icon="icon-redo"
+                                        size="xs"
+                                        state="vm.retryingStates[job.MediaId]"
+                                        disabled="vm.retryingStates[job.MediaId] === 'busy'">
+                            </umb-button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </umb-box-content>
+    </umb-box>
+
+    <!-- ============ FAILED JOBS ============ -->
+    <umb-box ng-show="vm.failedJobs && vm.failedJobs.length > 0">
+        <umb-box-header title="Failed jobs"></umb-box-header>
+        <umb-box-content>
+            <table class="table ic-table">
+                <thead>
+                    <tr>
+                        <th>Media ID</th>
+                        <th>Status</th>
+                        <th>Scope</th>
+                        <th>Error</th>
+                        <th>Retries</th>
+                        <th>Created</th>
+                        <th class="ic-col-action">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="job in vm.failedJobs">
+                        <td>
+                            <a href="/umbraco/#/media/media/edit/{{job.MediaId}}" title="Edit Media">{{job.MediaId}}</a>
+                        </td>
+                        <td>
+                            <span class="ic-badge ic-badge-danger">
+                                <span class="ic-badge-dot"></span>
+                                {{job.Status}}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="ic-scope-pill" ng-if="!job.CropAliases">all crops</span>
+                            <span class="ic-scope-pill ic-scope-pill-scoped" ng-if="job.CropAliases" title="{{job.CropAliases}}">{{job.CropAliases}}</span>
+                        </td>
+                        <td>
+                            <span class="ic-error" title="{{job.ErrorMessage}}">{{job.ErrorMessage | limitTo:50}}{{job.ErrorMessage.length > 50 ? '...' : ''}}</span>
+                        </td>
+                        <td>{{job.RetryCount}}</td>
+                        <td>{{job.CreatedUtc | date:'short'}}</td>
+                        <td class="ic-col-action">
+                            <umb-button type="button"
+                                        button-style="warning"
+                                        action="vm.retryJob(job.MediaId)"
+                                        label="Retry"
+                                        icon="icon-redo"
+                                        size="xs"
+                                        state="vm.retryingStates[job.MediaId]"
+                                        disabled="vm.retryingStates[job.MediaId] === 'busy'">
+                            </umb-button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </umb-box-content>
+    </umb-box>
+
+    <!-- ============ INFO ============ -->
+    <umb-box>
+        <umb-box-content>
+            <div class="ic-info">
+                <div class="ic-info-row">
+                    <span class="ic-info-key">How it works</span>
+                    <span class="ic-info-val">
+                        Images are automatically processed when uploaded or when focal points are changed. Processing and failed jobs can be retried inline.
+                    </span>
+                </div>
+                <div class="ic-info-row">
+                    <span class="ic-info-key">Scoped regeneration</span>
+                    <span class="ic-info-val">
+                        Select whole crop groups, or expand a group to pick specific sizes. The queue will rebuild only the chosen crops for every image. Leave the selection empty and use <em>Regenerate all crops</em> for a full pass (which also refreshes the original WebP).
+                    </span>
+                </div>
+                <div class="ic-info-row">
+                    <span class="ic-info-key">Configuration</span>
+                    <span class="ic-info-val">
+                        To add or update image crop sizes, modify the <code>ImageCrops</code> section in <code>appsettings.json</code>.
+                    </span>
+                </div>
+            </div>
+        </umb-box-content>
+    </umb-box>
+</div>

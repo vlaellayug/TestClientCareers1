@@ -1,0 +1,24 @@
+.ph-keyvalue-editor {
+}
+    .ph-keyvalue-editor .flex-wrap.textbox-wrapper {
+        justify-content: flex-start;
+    }
+
+    .ph-keyvalue-editor .ph-keyvalue-key {
+        width: 140px;
+        flex: 0 1 140px;
+        text-align: right;
+        font-weight: bold;
+    }
+
+    .ph-keyvalue-editor .ph-keyvalue-value {
+        margin-left: 10px;
+        flex: 1 1 50%;
+    }
+
+.ph-keyvalue-key::placeholder,
+.ph-keyvalue-value::placeholder {
+    font-style: italic;
+    font-weight: normal;
+    font-size: 0.8em;
+}

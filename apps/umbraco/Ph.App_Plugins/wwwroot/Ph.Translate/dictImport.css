@@ -1,0 +1,19 @@
+.ph-dict-import .ph-import-badge {
+    display: inline-block;
+    min-width: 110px;
+    text-align: center;
+    color: white;
+    font-weight: 600;
+}
+
+.ph-dict-import .ph-import-badge.badge-success {
+    background-color: #5cb85c;
+}
+
+.ph-dict-import .ph-import-badge.badge-warning {
+    background-color: #f0ad4e;
+}
+
+.ph-dict-import .ph-import-badge.badge-danger {
+    background-color: #d9534f;
+}

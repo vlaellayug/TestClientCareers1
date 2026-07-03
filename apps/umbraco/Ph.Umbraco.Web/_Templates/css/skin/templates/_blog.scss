@@ -1,0 +1,42 @@
+/* Table of Contents
+==================================================
+    
+    #blog detail
+   
+   ==================================================
+*/
+
+/* ==========================================================================
+#blog detail 
+========================================================================== */
+.blog-header {
+    margin-bottom: 2rem;    
+    @include media-breakpoint-up(sm) {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+    time {
+        font-size: $font-size-sm;
+        color: $gray-600;
+    }
+}
+
+.meta-author {
+    display: block;
+    margin-bottom: .25rem;
+    picture {
+        margin-right: .5rem;
+    }
+}
+
+.blog-image {
+    margin-bottom: 2rem;
+    .img-fluid {
+        width: 100%;
+    }
+}
+
+.section-related {
+    margin-top: 2rem;
+}

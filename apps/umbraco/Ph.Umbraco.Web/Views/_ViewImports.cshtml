@@ -1,0 +1,32 @@
+@using Microsoft.Extensions.Options
+@using Umbraco.Extensions
+@using Umbraco.Cms.Web.Common.PublishedModels
+@using Umbraco.Cms.Web.Common.Views
+@using Umbraco.Cms.Core.Models.PublishedContent
+@using Microsoft.AspNetCore.Html
+@using SixLabors.ImageSharp.Processing
+@using Ph.BasePackage.Helpers
+@using Ph.BasePackage.Extensions
+@using Ph.BasePackage.Models
+@using Ph.Azure.Search.Models
+@using Ph.Modules
+@using Ph.Modules.Meta
+@using Ph.Modules.Cookies
+@using Ph.Modules.Home
+@using Ph.Modules.Extensions
+@using Ph.Modules.Blocks
+@using Ph.Modules.Blocks.Elements
+@using Ph.Modules.Blocks.Widgets
+@using Ph.Modules.Blog
+@using Ph.Modules.Sharing
+@using Ph.Modules.Blocks.Blog
+@using Ph.Video.Models
+@using Ph.Modules.Events
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@addTagHelper *, Smidge
+@addTagHelper *, Ph.Modules
+@addTagHelper *, Ph.BasePackage
+
+@inject Smidge.SmidgeHelper SmidgeHelper
+@inject IOptions<Ph.BasePackage.Configuration.FeaturesConfig> FeaturesConfig

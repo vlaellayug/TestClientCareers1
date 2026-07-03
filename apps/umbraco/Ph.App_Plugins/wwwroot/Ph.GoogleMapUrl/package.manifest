@@ -1,0 +1,19 @@
+﻿{
+  "propertyEditors": [
+    {
+      "alias": "Ph.GoogleMapUrl",
+      "name": "Google Map IFrame URL",
+      "icon": "icon-map-location",
+      "group": "Ph.Creative",
+      "editor": {
+        "view": "~/App_Plugins/Ph.GoogleMapUrl/Ph.GoogleMapUrlEditor.html",
+        "valueType": "STRING"
+      },
+      "prevalues": {
+      }
+    }
+  ],
+  "javascript": [
+    "~/App_Plugins/Ph.GoogleMapUrl/Ph.GoogleMapUrlController.js"
+  ]
+}

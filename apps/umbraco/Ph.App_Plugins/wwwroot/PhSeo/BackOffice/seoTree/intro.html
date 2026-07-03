@@ -1,0 +1,89 @@
+﻿<div ng-controller="Ph.BulkUpdate.Controller as vm" class="ph-seo">
+
+    <umb-editor-view>
+
+        <umb-editor-header name="'Bulk SEO Content Updater'"
+                           name-locked="true"
+                           hide-icon="true"
+                           alias-locked="true"
+                           hide-alias="true"
+                           hide-description="true">
+        </umb-editor-header>
+
+        <umb-editor-container>
+
+            <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+            <umb-box>
+                <umb-box-content>
+                    <h3><span class="color-indigo icon icon-console"></span> SEO Bulk Update</h3>
+
+                    <p class="muted">
+                        This dashboard allows you to update the page browser title and meta description in bulk.<br />
+                        Note that the system will automatically generate a browser title based on the page name so in most cases it is fine to leave this blank - only change if you want to override the default.
+                    </p>
+
+                </umb-box-content>
+            </umb-box>
+
+            <label class="control-label" for="filter-doctypes" title="Filter by page type">Filter</label>
+            <select id="filter-doctypes" ng-model="vm.docType" ng-options="item.Value for item in vm.docTypes" ng-change="vm.getContentPages()">
+            </select>
+
+            <umb-box ng-show="!vm.isLoading">
+                <umb-box-content>
+
+                    <table class="table">
+                        <colgroup>
+                            <col style="width:20%" />
+                            <col style="width:40%" />
+                            <col style="width:40%" />
+                        </colgroup>
+                        <tbody ng-repeat="p in vm.pages">
+                            <tr>
+                                <td colspan="1">
+                                    <h4>{{p.Name}} <small class=" muted">{{p.DocType}}</small></h4>
+                                </td>
+                                <td>
+                                    <strong>Published:</strong> {{p.Published | date:'medium' }}
+                                </td>
+                                <td colspan="1" style="text-align:right">
+                                    <button class="btn btn-info" type="button" ng-click="vm.openContent(p.Id)" title="Edit">Edit Page</button>
+                                </td>
+                            </tr>
+                            <tr ng-repeat="c in p.Content">
+                                <td>
+                                    <a href="{{c.Url}}" target="_blank">{{c.Url}}</a>
+                                </td>
+                                <td>
+                                    <small class="muted">Browser Title ({{c.Culture}})</small>
+                                    <textarea class="umb-textarea" style="width:100%" ng-model="c.Title" ng-change="c.TitleUpdated = true" maxlength="60">{{ c.Title }}</textarea>
+                                </td>
+                                <td>
+                                    <small class="muted">Meta Description ({{c.Culture}})</small>
+                                    <textarea class="umb-textarea textstring" style="width:100%" ng-model="c.Description" ng-change="c.DescriptionUpdated = true" maxlength="400">{{ c.Description }}</textarea>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </umb-box-content>
+            </umb-box>
+
+        </umb-editor-container>
+
+        <umb-editor-footer>
+
+            <umb-editor-footer-content-left>
+                <small class="muted">Once you have finished editing click 'Save Changes'. This will save and publish any of the pages that the content has changed.</small>
+            </umb-editor-footer-content-left>
+
+            <umb-editor-footer-content-right>
+                <button class="btn btn-primary" ng-click="vm.submit()" ng-disabled="vm.isLoading">Save &amp; Publish Changes</button>
+            </umb-editor-footer-content-right>
+
+        </umb-editor-footer>
+
+    </umb-editor-view>
+</div>

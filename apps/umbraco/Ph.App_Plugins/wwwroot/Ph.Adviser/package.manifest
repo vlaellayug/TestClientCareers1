@@ -1,0 +1,33 @@
+﻿{
+  "propertyEditors": [
+    {
+      "alias": "Ph.Adviser",
+      "name": "Ph. Content Adviser",
+      "icon": "icon-scan",
+      "group": "Ph.Creative",
+      "editor": {
+        "view": "~/App_Plugins/Ph.Adviser/Ph.Adviser.Editor.html",
+        "hideLabel": true,
+        "valueType": "STRING",
+        "supportsReadOnly": true,
+        "isReadOnly": true
+      },
+      "prevalues": {
+        "fields": [
+          {
+            "label": "Content Target",
+            "description": "One of: BLOCK, WIDGET",
+            "key": "target",
+            "view": "textstring"
+          }
+        ]
+      },
+      "defaultConfig": {
+        "target": "BLOCK"
+      }
+    }
+  ],
+  "javascript": [
+    "~/App_Plugins/Ph.Adviser/Ph.Adviser.Controller.js"
+  ]
+}

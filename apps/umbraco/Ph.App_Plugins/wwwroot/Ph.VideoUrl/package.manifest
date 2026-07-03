@@ -1,0 +1,18 @@
+﻿{
+  "propertyEditors": [
+    {
+      "alias": "Ph.VideoUrl",
+      "name": "Video URL",
+      "icon": "icon-movie-alt",
+      "group": "Ph.Creative",
+      "editor": {
+        "view": "~/App_Plugins/Ph.VideoUrl/Ph.VideoUrlEditor.html",
+        "valueType": "JSON"
+      } 
+    }
+  ],
+  "javascript": [
+    "~/App_Plugins/Ph.VideoUrl/Ph.Video.Resources.js",
+    "~/App_Plugins/Ph.VideoUrl/Ph.VideoUrlController.js"
+  ]
+}

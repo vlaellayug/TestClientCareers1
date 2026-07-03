@@ -1,0 +1,31 @@
+.video-block {
+    position: relative;
+    display: block;
+    img {
+        width: 100%;
+    }
+    &:hover,
+    &:focus {
+        .video-block-text {
+            background-color: $secondary;
+            transform: translate(-50%,-50%) scale(1.1);    
+        }
+    }
+}
+
+.video-block-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 1rem;
+    color: $white;
+    background: $primary;
+    border-radius: 100%;
+    transform: translate(-50%,-50%);
+    transition: all .25s ease;
+    .icon-sprite {
+        width: 2rem;
+        height: 2rem;
+        fill: $white;
+    }
+}

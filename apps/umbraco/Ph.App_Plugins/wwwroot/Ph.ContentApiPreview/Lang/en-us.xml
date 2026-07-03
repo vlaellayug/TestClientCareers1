@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<language alias="en" intName="English (US)" localName="English (US)" culture="en-US">
+    <area alias="phContentApiPreview">
+        <key alias="tabName">API Preview</key>
+        <key alias="showPreview">Show Preview Version</key>
+        <key alias="expandAll">Expand All</key>
+        <key alias="collapseAll">Collapse All</key>
+        <key alias="copy">Copy JSON</key>
+        <key alias="refresh">Refresh</key>
+        <key alias="previewOnly">Preview Only</key>
+        <key alias="notPublished">Content not yet published</key>
+        <key alias="responseTitle">ContentApi Response</key>
+        <key alias="responseDescription">JSON response from the custom ContentApi endpoint</key>
+        <key alias="errorTitle">Error</key>
+        <key alias="errorDescription">Unable to load ContentApi response</key>
+    </area>
+</language>

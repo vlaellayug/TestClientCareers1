@@ -1,0 +1,33 @@
+<div class="ph-elp-prevalue" ng-controller="Ph.EnhancedLinkPicker.FieldsController as vm">
+    <div class="ph-elp-prevalue__field" ng-repeat="field in vm.items">
+        <div class="ph-elp-prevalue__row">
+            <input type="text" class="umb-textstring textstring" ng-model="field.key" placeholder="key (e.g. buttonType)" />
+            <input type="text" class="umb-textstring textstring" ng-model="field.label" placeholder="label (e.g. Button Type)" />
+            <select class="umb-textstring" ng-model="field.type" ng-options="t for t in vm.fieldTypes"></select>
+            <label class="ph-elp-prevalue__req"><input type="checkbox" ng-model="field.required" /> required</label>
+            <input type="text" class="umb-textstring textstring" ng-model="field.default" placeholder="default value" />
+            <button type="button" class="btn-link" ng-click="vm.removeField($index)" title="Remove field">
+                <i class="icon-trash"></i>
+            </button>
+        </div>
+
+        <div class="ph-elp-prevalue__warning" ng-if="vm.keyWarning(field, $index)">
+            {{ vm.keyWarning(field, $index) }}
+        </div>
+
+        <div class="ph-elp-prevalue__options">
+            <div class="ph-elp-prevalue__option" ng-repeat="opt in field.options">
+                <input type="text" class="umb-textstring textstring" ng-model="opt.value" placeholder="value" />
+                <input type="text" class="umb-textstring textstring" ng-model="opt.label" placeholder="label" />
+                <button type="button" class="btn-link" ng-click="vm.removeOption(field, $index)" title="Remove option">
+                    <i class="icon-trash"></i>
+                </button>
+            </div>
+            <a href="" prevent-default class="add-link" ng-click="vm.addOption(field)">Add option</a>
+        </div>
+    </div>
+
+    <a href="" prevent-default class="add-link" ng-click="vm.addField()">
+        <localize key="general_add">Add field</localize>
+    </a>
+</div>

@@ -1,0 +1,69 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+using Ph.Ats.{Ats}.HttpRest;
+using Ph.Ats.{Ats}.Models;
+using Ph.BasePackage.Models;
+using Ph.BasePackage.Services;
+
+namespace Ph.Ats.{Ats}.Services
+{
+    /// <summary>
+    /// {ServiceName} API client. Also implements <see cref="IJobJsonService"/>,
+    /// <see cref="IAtsConfigService"/> and <see cref="IRawAtsResponseService"/> so that the
+    /// shared dashboard / preview tooling can introspect raw responses.
+    /// Mirror the behaviour of <c>Ph.Ats.Greenhouse.Services.GreenhouseJobBoardService</c>.
+    /// </summary>
+    public sealed class {Ats}JobBoardService : I{Ats}JobBoardService, IJobJsonService, IAtsConfigService, IRawAtsResponseService
+    {
+        private readonly {Ats}RestClient restClient;
+        private readonly IOptions<{Ats}Config> config;
+        private readonly ILogger<{Ats}JobBoardService> logger;
+
+        public {Ats}JobBoardService({Ats}RestClient restClient, IOptions<{Ats}Config> config, ILogger<{Ats}JobBoardService> logger)
+        {
+            this.restClient = restClient;
+            this.config = config;
+            this.logger = logger;
+        }
+
+        // --- I{Ats}JobBoardService --------------------------------------------
+
+        public Task<DataResponse<IEnumerable<{Ats}Job>>> GetAllJobs(CancellationToken cancellationToken = default)
+        {
+            // TODO: call the real {ServiceName} jobs endpoint via restClient.
+            throw new NotImplementedException("Implement {ServiceName} job listing.");
+        }
+
+        public Task<DataResponse<{Ats}Job>> GetJob(string id, CancellationToken cancellationToken = default)
+        {
+            // TODO: call the real {ServiceName} job-detail endpoint via restClient.
+            throw new NotImplementedException("Implement {ServiceName} job detail.");
+        }
+
+        // --- IJobJsonService ---------------------------------------------------
+
+        public bool SupportsJobJson => false;
+        public bool SupportsJobSearch => false;
+
+        public Task<string> GetJobJsonAsync(string id, CancellationToken cancellation = default) => Task.FromResult(string.Empty);
+
+        public Task<DataResponse<AtsJob>> SearchJobsAsync(string? id = null, string? reference = null, string? keyword = null, CancellationToken cancellation = default) =>
+            Task.FromResult(new DataResponse<AtsJob> { Success = false, ErrorMessage = "Not supported" });
+
+        // --- IAtsConfigService -------------------------------------------------
+
+        public string EndpointUrl => config.Value.ApiBaseUri.ToString();
+
+        public string Username => string.Empty;
+
+        public string GetConfigJson() => System.Text.Json.JsonSerializer.Serialize(config.Value);
+
+        // --- IRawAtsResponseService -------------------------------------------
+
+        public bool SupportsRawResponse => false;
+
+        public Task<IActionResult> GetRawAtsResponse(CancellationToken cancellationToken = default) =>
+            Task.FromResult<IActionResult>(new NotFoundResult());
+    }
+}

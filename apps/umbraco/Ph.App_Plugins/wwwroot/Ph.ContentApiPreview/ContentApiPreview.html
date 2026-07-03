@@ -1,0 +1,63 @@
+<div ng-controller="Ph.ContentApiPreview.Controller as vm" class="ph-api-preview">
+
+    <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+    <div ng-show="!vm.isLoading && !vm.hasError" class="ph-api-preview-content">
+
+        <umb-box>
+            <umb-box-header title="ContentApi Response" description="JSON response from the custom ContentApi endpoint"></umb-box-header>
+            <umb-box-content>
+
+                <!-- Header with toggle and toolbar -->
+                <div class="ph-api-preview-header">
+                    <!-- Version Toggle (only if published) -->
+                    <div ng-show="vm.isPublished" class="ph-api-preview-toggle">
+                        <label class="ph-api-preview-checkbox">
+                            <input type="checkbox" ng-model="vm.showPreview" ng-change="vm.toggleVersion()" />
+                            <span>Show Preview Version</span>
+                        </label>
+                    </div>
+                    <div ng-show="!vm.isPublished" class="ph-api-preview-status">
+                        <span class="ph-api-preview-badge">Preview Only</span>
+                        <small>Content not yet published</small>
+                    </div>
+
+                    <!-- Toolbar -->
+                    <div class="ph-api-preview-toolbar">
+                        <button type="button" class="btn btn-link btn-small" ng-click="vm.expandAll()">
+                            <umb-icon icon="icon-navigation-right"></umb-icon> Expand All
+                        </button>
+                        <button type="button" class="btn btn-link btn-small" ng-click="vm.collapseAll()">
+                            <umb-icon icon="icon-navigation-down"></umb-icon> Collapse All
+                        </button>
+                        <button type="button" class="btn btn-link btn-small" ng-click="vm.copyToClipboard()">
+                            <umb-icon icon="icon-documents"></umb-icon> Copy JSON
+                        </button>
+                        <button type="button" class="btn btn-link btn-small" ng-click="vm.fetchContent()">
+                            <umb-icon icon="icon-refresh"></umb-icon> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive JSON Tree -->
+                <div class="ph-api-preview-json">
+                    <ph-json-tree data="vm.jsonResponse" initial-depth="2" control="vm.treeControl"></ph-json-tree>
+                </div>
+
+            </umb-box-content>
+        </umb-box>
+
+    </div>
+
+    <!-- Error State -->
+    <umb-box ng-show="vm.hasError">
+        <umb-box-header title="Error" description="Unable to load ContentApi response"></umb-box-header>
+        <umb-box-content>
+            <div class="alert alert-error">
+                <umb-icon icon="icon-alert"></umb-icon>
+                {{vm.errorMessage}}
+            </div>
+        </umb-box-content>
+    </umb-box>
+
+</div>

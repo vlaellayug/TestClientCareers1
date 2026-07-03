@@ -1,0 +1,105 @@
+// swiper variables overrides 
+:root {
+    --swiper-theme-color: var(--bs-primary);
+    --swiper-navigation-size: 2rem;
+    --swiper-navigation-color: var(--bs-dark);
+    --swiper-pagination-color: var(--bs-dark);
+    --swiper-pagination-bullet-inactive-color: var(--bs-gray-500);
+    --swiper-pagination-bullet-opacity: 1;
+    --swiper-pagination-bullet-inactive-opacity: 1;
+    --swiper-pagination-bullet-width: 16px;
+    --swiper-pagination-bullet-height: 16px;
+}
+
+// pagination dots
+.swiper-pagination {
+    margin: 2rem 0;
+    bottom: 0;
+    position: relative;
+    .swiper-pagination-bullet {
+        // width: 10px;
+        // height: 10px;
+        @extend .focus-outline; 
+        &:focus-visible {
+            background-color: var(--swiper-pagination-color);
+        }
+        &:hover {
+            @media (hover: hover) {
+                background-color: var(--swiper-pagination-color);
+            }
+        }
+    }
+}
+
+.swiper-button-prev, .swiper-button-next {
+    @extend .focus-outline; 
+}
+
+// scrollbar
+.swiper-scrollbar-drag {
+    background-color: $primary;
+}
+
+.swiper-wrapper.row {
+    flex-wrap: nowrap;
+}
+
+.js-template-teamListing, .js-template-locationListing {
+    .swiper-mobile .swiper-wrapper {
+        &.row {
+            width: calc(100% + $grid-gutter-width);
+            flex-wrap: wrap;
+        }
+    }
+}
+
+// remove grid padding / margin for mobile
+body:not(.js-template-teamListing):not(.js-template-locationListing) {
+    .swiper-mobile {
+        .row {
+            @include media-breakpoint-down(md) {
+                margin-left: 0;
+                margin-right: 0;
+            }
+            @include media-breakpoint-up(md) {
+                flex-wrap: wrap;
+                width: calc(100% + $grid-gutter-width);
+            }
+        }
+        .grid>[class*=col-], .grid>article {
+            @include media-breakpoint-down(md) {
+                margin-bottom: 0;
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+        .swiper-pagination {
+            @include media-breakpoint-up(md) {
+                display: none;
+            }
+        }
+    }
+}
+
+//shared mobile styling for 'edge-padding' carousels - uncomment if this is needed
+
+/* Note: can only apply this breakpoint sm and down as above sm the base container max-width starts to come into play causing the following 'edge-padding' layout to break*/
+
+/*.swiper {
+    --container-padding-mobile: $grid-gutter-width * 0.5;  
+    @include media-breakpoint-down(sm) {
+        margin-right: calc(-1 * var(--container-padding-mobile));
+    }
+    .swiper-button-wrapper {
+        width: calc(100% - var(--container-padding-mobile));
+    }
+    &.last {
+        @include media-breakpoint-down(sm) {
+            margin-right: auto;
+            margin-left: calc(-1 * var(--container-padding-mobile));
+            .swiper-button-wrapper {
+                margin-left: var(--container-padding-mobile);
+            }
+        }
+    }
+}*/

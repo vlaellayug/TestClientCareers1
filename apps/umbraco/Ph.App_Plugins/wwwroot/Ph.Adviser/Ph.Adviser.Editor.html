@@ -1,0 +1,78 @@
+﻿<div ng-controller="Ph.Adviser.Controller as vm">
+
+    <h4>
+        Content Adviser
+        <umb-button action="vm.runAdviser()" type="button" button-style="success" size="l" icon="icon-wand" state="vm.adviseButtonState" label="Get Advice" disabled="vm.adviseButtonState === 'busy' || vm.buttonDisabled" style="float:right">
+        </umb-button>
+    </h4>
+
+    <p>
+        Get help and suggestions from our AI powered adviser...
+    </p>
+
+    <p class="help-text" ng-show="vm.buttonDisabled && !vm.running && !vm.alertText">
+        <strong>Note:</strong> Add a heading or intro text to enable our AI powered adviser.
+    </p>
+
+    <hr />
+
+    <p ng-show="vm.alertText" class="alert {{vm.alertStyle}}">{{vm.alertText}}</p>
+
+    <div ng-show="vm.running">
+
+        <h4>Your Recommendations</h4>
+
+        <div ng-show="vm.headingResponse">
+            <h5>Your Heading</h5>
+            <p ng-bind-html="vm.headingResponse | safe_html"></p>
+        </div>
+
+        <div ng-show="vm.contentResponse">
+            <h5>Your Content</h5>
+            <p ng-bind-html="vm.contentResponse | safe_html"></p>
+        </div>
+
+        <div ng-show="vm.errorResponse">
+            <h5>Oops! We've encountered a problem</h5>
+            <p class="alert alert-danger">
+                {{vm.errorResponse}}
+            </p>
+        </div>
+
+        <div ng-show="vm.openAIConfig.AdviserSuggestions && vm.suggester && (vm.headingResponse || vm.contentResponse)">
+
+            <hr />
+
+            <h4>
+                Need Some Ideas?
+                <umb-button action="vm.runSuggester()" type="button" button-style="action" size="l" icon="icon-wand" state="vm.suggestButtonState" label="Generate Suggestion" disabled="vm.suggestButtonState === 'busy' || vm.buttonDisabled" style="float:right">
+                </umb-button>
+            </h4>
+
+            <p>
+                I can generate you some content to go with your heading, if you like?
+            </p>
+
+            <div ng-show="vm.suggestionResponse">
+                <h5>Here's an idea for some content to go with the heading '{{vm.suggestionHeading}}'</h5>
+                <p id="ph-suggested-text" style="border: 1px solid #f3f3f5; padding: 10px;">
+                    {{vm.suggestionResponse}}
+                </p>
+                <p>
+                    <umb-button umb-clipboard
+                                umb-clipboard-success="vm.copySuggestionSuccess()"
+                                umb-clipboard-error="vm.copySuggestionError()"
+                                umb-clipboard-target="#ph-suggested-text"
+                                icon="icon-documents"
+                                state="vm.clipboardButtonState"
+                                type="button"
+                                label="Copy suggestion">
+                    </umb-button>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

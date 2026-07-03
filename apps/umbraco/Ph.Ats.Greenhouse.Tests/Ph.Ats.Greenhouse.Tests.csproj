@@ -1,0 +1,14 @@
+<Project Sdk="MSTest.Sdk/4.2.2">
+	<PropertyGroup>
+		<LangVersion>latest</LangVersion>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.EasyApply\Ph.EasyApply.csproj" />
+		<ProjectReference Include="..\Ph.Ats.Greenhouse\Ph.Ats.Greenhouse.csproj" />
+		<ProjectReference Include="..\Ph.Import.Ats\Ph.Import.Ats.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Moq" PrivateAssets="all" />
+		<PackageReference Include="FluentAssertions" PrivateAssets="all" />
+	</ItemGroup>
+</Project>

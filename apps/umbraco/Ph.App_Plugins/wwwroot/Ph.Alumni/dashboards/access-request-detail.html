@@ -1,0 +1,75 @@
+<div class="ph-alumni-overlay">
+    <umb-editor-view>
+        <umb-editor-header
+            name="model.title"
+            name-locked="true"
+            hide-icon="true"
+            hide-alias="true"
+            hide-description="true">
+        </umb-editor-header>
+
+        <umb-editor-container>
+            <umb-box>
+                <umb-box-content>
+                    <dl class="ph-alumni-audit">
+                        <dt>Name</dt>
+                        <dd>
+                            <span ng-if="model.request.firstName || model.request.lastName">
+                                {{model.request.firstName || ''}} {{model.request.lastName || ''}}
+                            </span>
+                            <span ng-if="!model.request.firstName && !model.request.lastName">(no name supplied)</span>
+                        </dd>
+
+                        <dt>Email</dt>
+                        <dd>{{model.request.email}}</dd>
+
+                        <dt ng-if="model.request.lastPosition">Last position</dt>
+                        <dd ng-if="model.request.lastPosition">{{model.request.lastPosition}}</dd>
+
+                        <dt ng-if="model.request.location">Location</dt>
+                        <dd ng-if="model.request.location">{{model.request.location}}</dd>
+
+                        <dt ng-if="model.request.department">Department</dt>
+                        <dd ng-if="model.request.department">{{model.request.department}}</dd>
+
+                        <dt ng-if="model.request.lastEmployedDate">Last employed</dt>
+                        <dd ng-if="model.request.lastEmployedDate">{{model.request.lastEmployedDate}}</dd>
+
+                        <dt>Submitted</dt>
+                        <dd>{{model.request.createdAt | date:'yyyy-MM-dd HH:mm'}}</dd>
+                    </dl>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-if="model.request.reason">
+                <umb-box-header title="Reason for joining"></umb-box-header>
+                <umb-box-content>
+                    <p class="ph-alumni-overlay__reason">{{model.request.reason}}</p>
+                </umb-box-content>
+            </umb-box>
+        </umb-editor-container>
+
+        <umb-editor-footer>
+            <umb-editor-footer-content-right>
+                <umb-button
+                    type="button"
+                    button-style="link"
+                    label="Close"
+                    action="model.close()">
+                </umb-button>
+                <umb-button
+                    type="button"
+                    button-style="danger"
+                    label="Reject and delete"
+                    action="model.submit({action: 'reject'})">
+                </umb-button>
+                <umb-button
+                    type="button"
+                    button-style="success"
+                    label="Approve"
+                    action="model.submit({action: 'approve'})">
+                </umb-button>
+            </umb-editor-footer-content-right>
+        </umb-editor-footer>
+    </umb-editor-view>
+</div>

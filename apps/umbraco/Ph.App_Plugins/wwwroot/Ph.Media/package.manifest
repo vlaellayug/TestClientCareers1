@@ -1,0 +1,6 @@
+{
+  "javascript": [
+    "~/App_Plugins/Ph.Media/Ph.Media.Controller.js",
+    "~/App_Plugins/Ph.Media/Ph.Media.Resources.js"
+  ]
+}

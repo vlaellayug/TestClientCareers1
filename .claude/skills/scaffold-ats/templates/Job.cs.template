@@ -1,0 +1,21 @@
+using Ph.BasePackage.Core;
+
+namespace Ph.Ats.{Ats}.Models
+{
+    /// <summary>
+    /// {ServiceName} job DTO.
+    /// TODO: replace these stub fields with the real {ServiceName} job shape.
+    /// See https://example-{Ats-lower}-docs/ for the API reference.
+    /// </summary>
+    public sealed class {Ats}Job : INewContent
+    {
+        /// <inheritdoc />
+        public string Id { get; set; } = string.Empty;
+
+        /// <summary>The job title.</summary>
+        public string? Title { get; set; }
+
+        /// <summary>The job description (HTML or plain text).</summary>
+        public string? Description { get; set; }
+    }
+}

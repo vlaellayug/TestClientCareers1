@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<language culture="en-US">
+	<area alias="login">
+		<key alias="greeting0">Happy super Sunday from Happydance</key>
+		<key alias="greeting1">Happy manic Monday from Happydance</key>
+		<key alias="greeting2">Happy tubular Tuesday from Happydance</key>
+		<key alias="greeting3">Happy wonderful Wednesday from Happydance</key>
+		<key alias="greeting4">Happy thunderous Thursday from Happydance</key>
+		<key alias="greeting5">Happy funky Friday from Happydance</key>
+		<key alias="greeting6">Happy Caturday from Happydance</key>
+	</area>
+</language>

@@ -1,0 +1,753 @@
+{
+  "schemaVersion": "2.0.0",
+  "formType": "jobApplication",
+  "formId": "job-app-senior-backend-dev",
+  "provider": "workday",
+  "locale": "en-GB",
+  "job": {
+    "jobId": "INT-45892",
+    "jobReference": "REF-BE-2026-04",
+    "jobTitle": "Senior Backend Developer",
+    "locationText": "London / Hybrid",
+    "originalId": "JR-20091"
+  },
+  "introContent": {
+    "heading": "Apply for this role",
+    "contentHtml": "<p>Complete the form below to submit your application.</p>"
+  },
+  "features": {
+    "cvParsingEnabled": true,
+    "crmCandidateCreationEnabled": false,
+    "saveAndContinueEnabled": true,
+    "useLastApplicationEnabled": true,
+    "checkExistingApplicationEnabled": true,
+    "coverLetterEnabled": true
+  },
+  "security": {
+    "antiForgery": {
+      "required": true,
+      "headerName": "RequestVerificationToken",
+      "tokenMode": "provided"
+    }
+  },
+  "operations": {
+    "getForm": {
+      "method": "GET",
+      "url": "/jobsapi/v1/application/forms/{jobId}"
+    },
+    "submit": {
+      "method": "POST",
+      "url": "/jobsapi/v1/application/submissions"
+    },
+    "checkStatus": {
+      "method": "GET",
+      "url": "/jobsapi/v1/application/status",
+      "enabled": true
+    },
+    "lookupCountries": {
+      "method": "POST",
+      "url": "/jobsapi/v1/application/lookups/countries",
+      "enabled": true
+    },
+    "lookupRegions": {
+      "method": "POST",
+      "url": "/jobsapi/v1/application/lookups/regions",
+      "enabled": true
+    },
+    "lookupSchools": {
+      "method": "POST",
+      "url": "/jobsapi/v1/application/lookups/schools",
+      "enabled": true
+    },
+    "validatePhoneNumber": {
+      "method": "POST",
+      "url": "/jobsapi/v1/application/validation/phone-number",
+      "enabled": true
+    },
+    "parseCv": {
+      "method": "POST",
+      "url": "/jobsapi/v1/parse/cv",
+      "enabled": true
+    },
+    "parseCvBase64": {
+      "method": "POST",
+      "url": "/jobsapi/v1/parse/cvbase64",
+      "enabled": true
+    },
+    "createCrmCandidate": {
+      "method": "POST",
+      "url": "/jobsapi/v1/application/crm/candidates",
+      "enabled": false
+    }
+  },
+  "dataSources": {
+    "countries": {
+      "sourceMode": "list",
+      "transport": {
+        "operationRef": "lookupCountries",
+        "queryParams": []
+      },
+      "mapping": {
+        "valueField": "value",
+        "labelField": "label"
+      },
+      "cache": true
+    },
+    "regions": {
+      "sourceMode": "list",
+      "transport": {
+        "operationRef": "lookupRegions",
+        "queryParams": [
+          {
+            "name": "countryCode",
+            "source": "field",
+            "fieldId": "country"
+          }
+        ]
+      },
+      "mapping": {
+        "valueField": "value",
+        "labelField": "label"
+      },
+      "cache": false
+    },
+    "schools": {
+      "sourceMode": "search",
+      "transport": {
+        "operationRef": "lookupSchools",
+        "queryParams": [
+          {
+            "name": "term",
+            "source": "searchTerm"
+          }
+        ]
+      },
+      "mapping": {
+        "valueField": "value",
+        "labelField": "label"
+      },
+      "cache": false,
+      "search": {
+        "minChars": 2
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "applicationMeta",
+      "heading": "Application metadata",
+      "text": "",
+      "enabled": true,
+      "step": {
+        "order": 0,
+        "optional": true,
+        "removeIfEmpty": false
+      },
+      "visibility": null,
+      "groupType": "standard",
+      "elements": [
+        {
+          "id": "jobId",
+          "name": "jobId",
+          "fieldCategory": "system",
+          "controlType": "hidden",
+          "dataType": "string",
+          "required": true,
+          "defaultValue": "INT-45892"
+        },
+        {
+          "id": "jobReference",
+          "name": "jobReference",
+          "fieldCategory": "system",
+          "controlType": "hidden",
+          "dataType": "string",
+          "required": true,
+          "defaultValue": "REF-BE-2026-04"
+        }
+      ]
+    },
+    {
+      "id": "personalDetails",
+      "heading": "Personal details",
+      "text": "Please provide your basic contact information.",
+      "enabled": true,
+      "step": {
+        "order": 10,
+        "optional": false,
+        "removeIfEmpty": false
+      },
+      "visibility": null,
+      "groupType": "standard",
+      "elements": [
+        {
+          "id": "firstName",
+          "name": "firstName",
+          "fieldCategory": "core",
+          "controlType": "text",
+          "dataType": "string",
+          "label": "First name",
+          "required": true,
+          "defaultValue": "",
+          "placeholder": "Enter your first name",
+          "maxLength": 50,
+          "autocomplete": "given-name",
+          "validation": {
+            "required": true,
+            "pattern": "^[A-Za-z\\-\\'\\s]+$",
+            "message": "Enter a valid first name."
+          },
+          "uiHints": null
+        },
+        {
+          "id": "lastName",
+          "name": "lastName",
+          "fieldCategory": "core",
+          "controlType": "text",
+          "dataType": "string",
+          "label": "Last name",
+          "required": true,
+          "defaultValue": "",
+          "placeholder": "Enter your last name",
+          "maxLength": 50,
+          "autocomplete": "family-name",
+          "validation": {
+            "required": true,
+            "message": "Enter your last name."
+          },
+          "uiHints": null
+        },
+        {
+          "id": "email",
+          "name": "email",
+          "fieldCategory": "core",
+          "controlType": "email",
+          "dataType": "string",
+          "label": "Email address",
+          "required": true,
+          "defaultValue": "",
+          "placeholder": "name@example.com",
+          "autocomplete": "email",
+          "validation": {
+            "required": true,
+            "message": "Enter a valid email address."
+          },
+          "uiHints": null
+        },
+        {
+          "id": "country",
+          "name": "country",
+          "fieldCategory": "core",
+          "controlType": "dropdown",
+          "dataType": "string",
+          "label": "Country of residence",
+          "required": true,
+          "placeholder": "Select a country",
+          "dataSourceRef": "countries",
+          "validation": {
+            "required": true,
+            "message": "Select a country."
+          },
+          "uiHints": null
+        },
+        {
+          "id": "region",
+          "name": "region",
+          "fieldCategory": "core",
+          "controlType": "dropdown",
+          "dataType": "string",
+          "label": "Region",
+          "required": false,
+          "placeholder": "Select a region",
+          "dataSourceRef": "regions",
+          "visibility": {
+            "all": [
+              {
+                "type": "fieldHasAnyValue",
+                "fieldId": "country"
+              }
+            ],
+            "onHide": "clearAndDisable"
+          },
+          "uiHints": null
+        },
+        {
+          "id": "phoneType",
+          "name": "phoneType",
+          "fieldCategory": "core",
+          "controlType": "dropdown",
+          "dataType": "string",
+          "label": "Phone type",
+          "required": true,
+          "options": [
+            {
+              "value": "mobile",
+              "label": "Mobile"
+            },
+            {
+              "value": "home",
+              "label": "Home"
+            }
+          ],
+          "validation": {
+            "required": true,
+            "message": "Select a phone type."
+          },
+          "uiHints": null
+        },
+        {
+          "id": "phoneCode",
+          "name": "phoneCode",
+          "fieldCategory": "core",
+          "controlType": "text",
+          "dataType": "string",
+          "label": "Dialling code",
+          "required": true,
+          "placeholder": "+44",
+          "validation": {
+            "required": true,
+            "message": "Enter a phone code."
+          },
+          "uiHints": null
+        },
+        {
+          "id": "phoneNumber",
+          "name": "phoneNumber",
+          "fieldCategory": "core",
+          "controlType": "text",
+          "dataType": "string",
+          "label": "Phone number",
+          "required": true,
+          "placeholder": "Enter your phone number",
+          "validation": {
+            "required": true,
+            "maxLength": 20,
+            "message": "Enter a valid phone number."
+          },
+          "apiValidation": {
+            "enabled": true,
+            "operationRef": "validatePhoneNumber",
+            "mode": "blurAndSubmit",
+            "request": {
+              "queryParams": [
+                {
+                  "name": "phoneNumber",
+                  "source": "self"
+                },
+                {
+                  "name": "phoneType",
+                  "source": "field",
+                  "fieldId": "phoneType"
+                },
+                {
+                  "name": "countryCode",
+                  "source": "field",
+                  "fieldId": "phoneCode"
+                }
+              ]
+            },
+            "response": {
+              "validField": "isValid",
+              "messageField": "message"
+            }
+          },
+          "uiHints": null
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "heading": "Education",
+      "text": "Add your recent education history if relevant.",
+      "enabled": true,
+      "step": {
+        "order": 20,
+        "optional": true,
+        "removeIfEmpty": false
+      },
+      "visibility": null,
+      "groupType": "repeatable",
+      "repeatableConfig": {
+        "minEntries": 0,
+        "maxEntries": 10,
+        "atLeastOneRequired": false,
+        "addButtonText": "Add education",
+        "removeButtonText": "Remove education"
+      },
+      "elements": [
+        {
+          "id": "schoolName",
+          "name": "schoolName",
+          "fieldCategory": "core",
+          "controlType": "dropdown",
+          "dataType": "string",
+          "label": "School",
+          "required": false,
+          "placeholder": "Search for a school",
+          "dataSourceRef": "schools",
+          "uiHints": null
+        },
+        {
+          "id": "degreeTitle",
+          "name": "degreeTitle",
+          "fieldCategory": "core",
+          "controlType": "text",
+          "dataType": "string",
+          "label": "Qualification",
+          "required": false,
+          "placeholder": "Enter qualification",
+          "uiHints": null
+        },
+        {
+          "id": "educationStartMonth",
+          "name": "educationStartMonth",
+          "fieldCategory": "core",
+          "controlType": "month",
+          "dataType": "string",
+          "label": "Start month",
+          "required": false,
+          "uiHints": null
+        },
+        {
+          "id": "educationEndMonth",
+          "name": "educationEndMonth",
+          "fieldCategory": "core",
+          "controlType": "month",
+          "dataType": "string",
+          "label": "End month",
+          "required": false,
+          "uiHints": null
+        }
+      ]
+    },
+    {
+      "id": "workExperience",
+      "heading": "Work experience",
+      "text": "Add your recent work history.",
+      "enabled": true,
+      "step": {
+        "order": 30,
+        "optional": true,
+        "removeIfEmpty": false
+      },
+      "visibility": null,
+      "groupType": "repeatable",
+      "repeatableConfig": {
+        "minEntries": 0,
+        "maxEntries": 20,
+        "atLeastOneRequired": false,
+        "addButtonText": "Add work experience",
+        "removeButtonText": "Remove work experience"
+      },
+      "elements": [
+        {
+          "id": "employerName",
+          "name": "employerName",
+          "fieldCategory": "core",
+          "controlType": "text",
+          "dataType": "string",
+          "label": "Employer",
+          "required": false,
+          "placeholder": "Enter employer name",
+          "uiHints": null
+        },
+        {
+          "id": "jobTitle",
+          "name": "jobTitle",
+          "fieldCategory": "core",
+          "controlType": "text",
+          "dataType": "string",
+          "label": "Job title",
+          "required": false,
+          "placeholder": "Enter your role",
+          "uiHints": null
+        },
+        {
+          "id": "employmentStartMonth",
+          "name": "employmentStartMonth",
+          "fieldCategory": "core",
+          "controlType": "month",
+          "dataType": "string",
+          "label": "Start month",
+          "required": false,
+          "uiHints": null
+        },
+        {
+          "id": "employmentEndMonth",
+          "name": "employmentEndMonth",
+          "fieldCategory": "core",
+          "controlType": "month",
+          "dataType": "string",
+          "label": "End month",
+          "required": false,
+          "uiHints": null
+        },
+        {
+          "id": "currentlyWorkingHere",
+          "name": "currentlyWorkingHere",
+          "fieldCategory": "core",
+          "controlType": "checkbox",
+          "dataType": "boolean",
+          "label": "I currently work here",
+          "required": false,
+          "defaultValue": false,
+          "uiHints": null
+        },
+        {
+          "id": "workSummary",
+          "name": "workSummary",
+          "fieldCategory": "core",
+          "controlType": "textarea",
+          "dataType": "string",
+          "label": "Summary",
+          "required": false,
+          "placeholder": "Briefly describe your responsibilities",
+          "uiHints": null
+        }
+      ]
+    },
+    {
+      "id": "screeningQuestions",
+      "heading": "Questions",
+      "text": "Please answer the additional questions for this role.",
+      "enabled": true,
+      "step": {
+        "order": 40,
+        "optional": false,
+        "removeIfEmpty": false
+      },
+      "visibility": null,
+      "groupType": "standard",
+      "elements": [
+        {
+          "id": "screeningQuestion1",
+          "name": "screeningQuestion1",
+          "fieldCategory": "atsSpecific",
+          "controlType": "radioGroup",
+          "dataType": "string",
+          "label": "Are you legally authorised to work in the United Kingdom?",
+          "required": true,
+          "questionMetadata": {
+            "questionKey": "screening-question-1",
+            "questionSetKey": "initial-screening",
+            "questionType": "singleSelect",
+            "displayOrder": 10
+          },
+          "options": [
+            {
+              "value": "yes",
+              "label": "Yes",
+              "questionMetadata": {
+                "questionKey": "screening-question-1",
+                "optionKey": "option-yes"
+              }
+            },
+            {
+              "value": "no",
+              "label": "No",
+              "questionMetadata": {
+                "questionKey": "screening-question-1",
+                "optionKey": "option-no"
+              }
+            }
+          ],
+          "validation": {
+            "required": true,
+            "message": "Select an answer."
+          },
+          "uiHints": null
+        },
+        {
+          "id": "screeningQuestion2",
+          "name": "screeningQuestion2",
+          "fieldCategory": "atsSpecific",
+          "controlType": "dropdown",
+          "dataType": "string",
+          "label": "Which office location would you prefer?",
+          "required": true,
+          "questionMetadata": {
+            "questionKey": "screening-question-2",
+            "questionSetKey": "initial-screening",
+            "questionType": "singleSelect",
+            "displayOrder": 20
+          },
+          "options": [
+            {
+              "value": "london",
+              "label": "London",
+              "questionMetadata": {
+                "questionKey": "screening-question-2",
+                "optionKey": "option-london"
+              }
+            },
+            {
+              "value": "remote",
+              "label": "Remote",
+              "questionMetadata": {
+                "questionKey": "screening-question-2",
+                "optionKey": "option-remote"
+              }
+            }
+          ],
+          "validation": {
+            "required": true,
+            "message": "Select a location."
+          },
+          "uiHints": null
+        },
+        {
+          "id": "screeningQuestion3",
+          "name": "screeningQuestion3",
+          "fieldCategory": "atsSpecific",
+          "controlType": "textarea",
+          "dataType": "string",
+          "label": "Please provide any visa sponsorship details.",
+          "required": false,
+          "questionMetadata": {
+            "questionKey": "screening-question-3",
+            "questionSetKey": "initial-screening",
+            "questionType": "text",
+            "displayOrder": 30
+          },
+          "visibility": {
+            "all": [
+              {
+                "type": "fieldValue",
+                "fieldId": "screeningQuestion1",
+                "operator": "equals",
+                "value": "no"
+              }
+            ],
+            "onHide": "clearAndDisable"
+          },
+          "uiHints": null
+        }
+      ]
+    },
+    {
+      "id": "attachments",
+      "heading": "Attachments",
+      "text": "Upload your CV and any supporting documents.",
+      "enabled": true,
+      "step": {
+        "order": 50,
+        "optional": false,
+        "removeIfEmpty": false
+      },
+      "visibility": null,
+      "groupType": "standard",
+      "elements": [
+        {
+          "id": "cvFile",
+          "name": "cvFile",
+          "fieldCategory": "core",
+          "controlType": "file",
+          "dataType": "file",
+          "label": "CV",
+          "required": true,
+          "fileSettings": {
+            "acceptedExtensions": [
+              ".pdf",
+              ".docx"
+            ],
+            "acceptedMimeTypes": [
+              "application/pdf",
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            ],
+            "maxFileSizeMb": 10,
+            "maxFiles": 1,
+            "inputMode": "file",
+            "parseEnabled": true,
+            "saveInDraft": true,
+            "saveAsLastUsed": true
+          },
+          "uiHints": null
+        },
+        {
+          "id": "coverLetter",
+          "name": "coverLetter",
+          "fieldCategory": "core",
+          "controlType": "file",
+          "dataType": "file",
+          "label": "Cover letter",
+          "required": false,
+          "visibility": {
+            "all": [
+              {
+                "type": "featureFlag",
+                "flag": "coverLetterEnabled"
+              }
+            ],
+            "onHide": "clearAndDisable"
+          },
+          "fileSettings": {
+            "acceptedExtensions": [
+              ".pdf",
+              ".docx"
+            ],
+            "acceptedMimeTypes": [
+              "application/pdf",
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            ],
+            "maxFileSizeMb": 10,
+            "maxFiles": 1,
+            "inputMode": "fileOrText",
+            "parseEnabled": false,
+            "saveInDraft": true,
+            "saveAsLastUsed": true
+          },
+          "uiHints": null
+        }
+      ]
+    },
+    {
+      "id": "consent",
+      "heading": "Consent",
+      "text": "Please confirm how we can process your application data.",
+      "enabled": true,
+      "step": {
+        "order": 60,
+        "optional": false,
+        "removeIfEmpty": false
+      },
+      "visibility": null,
+      "groupType": "standard",
+      "elements": [
+        {
+          "id": "privacyAccepted",
+          "name": "privacyAccepted",
+          "fieldCategory": "core",
+          "controlType": "checkbox",
+          "dataType": "boolean",
+          "label": "I agree to the privacy notice.",
+          "required": true,
+          "defaultValue": false,
+          "validation": {
+            "required": true,
+            "message": "You must accept the privacy notice to continue."
+          },
+          "uiHints": null
+        },
+        {
+          "id": "crmConsent",
+          "name": "crmConsent",
+          "fieldCategory": "core",
+          "controlType": "checkbox",
+          "dataType": "boolean",
+          "label": "I am happy to hear about future opportunities.",
+          "required": false,
+          "defaultValue": false,
+          "visibility": {
+            "all": [
+              {
+                "type": "featureFlag",
+                "flag": "crmCandidateCreationEnabled"
+              }
+            ],
+            "onHide": "clearAndDisable"
+          },
+          "uiHints": null
+        }
+      ]
+    }
+  ]
+}

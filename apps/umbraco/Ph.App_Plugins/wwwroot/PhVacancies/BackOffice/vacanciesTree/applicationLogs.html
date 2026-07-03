@@ -1,0 +1,212 @@
+﻿<div ng-controller="Ph.ApplicationLogs.Controller as vm" class="ph-vacancies">
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+        <div class="umb-pane">
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon icon-script"></span> Application Logs</h1>
+                    <p class="muted">Search raw ATS application submissions and troubleshoot failed attempts.</p>
+                    <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-header title="Search Raw Logs"></umb-box-header>
+                <umb-box-content>
+                    <form autocomplete="off" ng-submit="vm.submitSearch()">
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px;">
+
+                            <div>
+                                <label class="control-label" for="jobId">Job ID</label>
+                                <input type="text" id="jobId" placeholder="e.g. JOB-001" autocomplete="off"
+                                       ng-model="vm.search.jobId" class="umb-textstring"
+                                       style="width: 100%; box-sizing: border-box; margin-bottom: 0 !important;">
+                            </div>
+
+                            <div>
+                                <label class="control-label" for="jobRef">Job Ref</label>
+                                <input type="text" id="jobRef" placeholder="ATS Ref" autocomplete="off"
+                                       ng-model="vm.search.jobRef" class="umb-textstring"
+                                       style="width: 100%; box-sizing: border-box; margin-bottom: 0 !important;">
+                            </div>
+
+                            <div>
+                                <label class="control-label" for="status">Status</label>
+                                <select id="status"
+                                        ng-model="vm.search.status" ng-change="vm.onFilterChange()"
+                                        class="umb-dropdown" style="width: 100%; box-sizing: border-box; margin-bottom: 0 !important;">
+                                    <option value="">All</option>
+                                    <option value="S">Success</option>
+                                    <option value="E">Error</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="control-label" for="errorCode">Error Code</label>
+                                <select id="errorCode" ng-model="vm.search.errorCode" ng-change="vm.onFilterChange()" class="umb-dropdown"
+                                        style="width: 100%; box-sizing: border-box; margin-bottom: 0 !important;"
+                                        ng-disabled="vm.search.status === 'S'">
+                                    <option value="">All Errors</option>
+                                    <option ng-repeat="code in vm.errorCodes" value="{{code}}">{{code}}</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="control-label" for="langCode">Language</label>
+                                <select id="langCode" ng-model="vm.search.langCode" ng-change="vm.onFilterChange()" class="umb-dropdown"
+                                        style="width: 100%; box-sizing: border-box; margin-bottom: 0 !important;">
+                                    <option value="">All Languages</option>
+                                    <option ng-repeat="lang in vm.languages" value="{{lang}}">{{lang}}</option>
+                                </select>
+                            </div>
+
+                            <div style="grid-column: span 2;">
+                                <label class="control-label" for="errorMessage">Error Message Contains</label>
+                                <input type="text" id="errorMessage" placeholder="e.g. 'Timeout'" autocomplete="off"
+                                       ng-model="vm.search.errorMessage" class="umb-textstring"
+                                       style="width: 100%; box-sizing: border-box; margin-bottom: 0 !important;">
+                            </div>
+
+                            <div>
+                                <label class="control-label" for="datePreset">Quick Date Range</label>
+                                <select id="datePreset" ng-model="vm.selectedDatePreset"
+                                        ng-change="vm.applyDatePreset()" class="umb-dropdown"
+                                        style="width: 100%; box-sizing: border-box; margin-bottom: 0 !important;">
+                                    <option ng-repeat="p in vm.datePresets" value="{{p.value}}">{{p.label}}</option>
+                                </select>
+                            </div>
+
+                            <div ng-show="vm.selectedDatePreset === 'custom'">
+                                <label class="control-label" for="fromDate">From Date</label>
+                                <input type="date" id="fromDate" ng-model="vm.search.fromDate"
+                                       ng-change="vm.onCustomDateChanged()"
+                                       class="umb-textstring" style="width: 100%; box-sizing: border-box; margin-bottom: 0 !important;">
+                            </div>
+
+                            <div ng-show="vm.selectedDatePreset === 'custom'">
+                                <label class="control-label" for="toDate">To Date</label>
+                                <input type="date" id="toDate" ng-model="vm.search.toDate"
+                                       ng-change="vm.onCustomDateChanged()"
+                                       class="umb-textstring" style="width: 100%; box-sizing: border-box; margin-bottom: 0 !important;">
+                            </div>
+
+                        </div>
+
+                        <div style="display: flex; gap: 10px;">
+                            <button type="submit" class="btn btn-primary" ng-disabled="vm.isLoading">Search Logs</button>
+
+                            <button type="button" class="btn btn-success" title="Export results to CSV file"
+                                    ng-if="vm.logs && vm.logs.length > 0"
+                                    ng-click="vm.exportLogs()"
+                                    ng-disabled="vm.isLoading">
+                                <i class="icon icon-download-alt"></i> Export CSV
+                            </button>
+
+                            <button type="button" class="btn btn-link" title="Clear filters"
+                                    ng-show="vm.search.jobId || vm.search.jobRef || vm.search.status || vm.search.errorCode || vm.search.langCode || vm.search.errorMessage || vm.logs"
+                                    ng-click="vm.resetSearch()"
+                                    ng-disabled="vm.isLoading">
+                                Clear
+                            </button>
+                        </div>
+
+                    </form>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-if="vm.logs && vm.logs.length > 0">
+                <umb-box-content>
+
+                    <div ng-if="vm.filterBySessionActive" class="alert alert-warning">
+                        Filtering by specific session ID. Click "Clear" to remove.
+                    </div>
+
+                    <p class="muted text-right"><small>Showing page {{vm.currentPage}} of {{vm.totalPages}}. Total records: <strong>{{vm.totalLogs | number}}</strong></small></p>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date (UTC)</th>
+                                <th>Status</th>
+                                <th>Session</th>
+                                <th>Job ID</th>
+                                <th>Job Ref</th>
+                                <th>Lang</th>
+                                <th>Error Code</th>
+                                <th>Error Message</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="log in vm.logs">
+                                <td title="{{log.ApplyDateUtc}}"><small>{{log.ApplyDateUtc | date:'yyyy-MM-dd HH:mm:ss'}}</small></td>
+                                <td>
+                                    <umb-badge size="s" title="{{log.ApplicationId}}" color="{{vm.getStatusClass(log.Status)}}">
+                                        {{log.Status === 'S' ? 'Success' : 'Error'}}
+                                    </umb-badge>
+                                </td>
+                                <td>
+                                    <a ng-click="vm.filterBySession(log.SubmissionGroupId)" title="Filter by this session" style="cursor: pointer;">
+                                        <i class="icon icon-vcard color-indigo"></i>
+                                        <small>{{log.SubmissionGroupId | limitTo: 8}}...</small>
+                                    </a>
+                                </td>
+                                <td><code>{{log.JobId}}</code></td>
+                                <td><code>{{log.JobRef}}</code></td>
+                                <td><span class="umb-badge umb-badge--xs" style="background-color: #f8f9fa">{{log.LangCode}}</span></td>
+                                <td>
+                                    <span class="label label-warning"
+                                          ng-if="log.ErrorCode"
+                                          ng-click="vm.filterByErrorCode(log.ErrorCode)"
+                                          title="Click to filter by {{log.ErrorCode}}"
+                                          style="cursor: pointer;">
+                                        {{log.ErrorCode}}
+                                    </span>
+                                </td>
+                                <td style="max-width: 350px; vertical-align: top;">
+                                    <div ng-if="log.ErrorMessage" style="position: relative;">
+                                        <div style="max-height: 100px;
+                                        overflow-y: auto;
+                                        white-space: pre-wrap;
+                                        word-wrap: break-word;
+                                        font-family: Consolas, monospace;
+                                        font-size: 11px;
+                                        line-height: 1.4;
+                                        background-color: #f8f9fa;
+                                        border: 1px solid #e9ecef;
+                                        border-radius: 4px;
+                                        padding: 6px 25px 6px 6px;
+                                        color: #d73a49;
+                                        text-align: left;">{{log.ErrorMessage}}</div>
+
+                                        <button type="button"
+                                                class="btn btn-link"
+                                                style="position: absolute; top: 2px; right: 2px; padding: 2px 5px; text-decoration: none; border-radius: 3px;"
+                                                ng-click="vm.copyToClipboard(log.ErrorMessage, $event)"
+                                                title="Copy to clipboard">
+                                            <i class="icon icon-documents color-indigo" style="font-size: 14px;"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="8" style="border-top: none;">
+                                    <div class="pagination pagination-centered" aria-label="Pagination">
+                                        <umb-pagination page-number="vm.currentPage" total-pages="vm.totalPages" on-next="vm.nextPage" on-prev="vm.prevPage" on-go-to-page="vm.setPage"></umb-pagination>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </umb-box-content>
+            </umb-box>
+
+            <div ng-if="vm.logs && vm.logs.length === 0 && !vm.isLoading" class="alert alert-info text-center">
+                No logs found matching your search criteria.
+            </div>
+
+        </div>
+    </umb-editor-view>
+</div>

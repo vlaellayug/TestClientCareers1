@@ -1,0 +1,120 @@
+<div ng-controller="Ph.Init.UserCleanup.Controller as vm" class="ph-init">
+
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+
+        <div class="umb-pane">
+            <umb-load-indicator ng-show="vm.loading"></umb-load-indicator>
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon icon-users"></span> Disabled User Cleanup</h1>
+                    <p>
+                        This tool shows <strong>disabled users only</strong>. Users with no critical references (content ownership, audit logs)
+                        can be permanently deleted. Users with critical references can have their references reassigned to another user first.
+                    </p>
+                </umb-box-content>
+            </umb-box>
+
+            <!-- Localhost Guard -->
+            <div ng-if="!vm.isLocalhost" class="alert alert-error">
+                <i class="icon icon-alert"></i>
+                <strong>Access Restricted:</strong> This tool is only available on localhost for safety reasons.
+                User deletion and reference reassignment can only be performed on local development environments.
+            </div>
+
+            <!-- Main Content (only on localhost) -->
+            <div ng-if="vm.isLocalhost">
+
+                <div ng-show="vm.error" class="alert alert-error">
+                    {{vm.error}}
+                </div>
+
+                <!-- Filters -->
+                <umb-box ng-show="vm.users.length > 0">
+                    <umb-box-content>
+                        <div class="row">
+                            <div class="span6">
+                                <label>
+                                    <input type="checkbox" ng-model="vm.filters.showDeletableOnly" ng-change="vm.applyFilters()" />
+                                    Show deletable users only (no critical references)
+                                </label>
+                            </div>
+                            <div class="span6">
+                                <input type="text" ng-model="vm.filters.search" ng-change="vm.applyFilters()" placeholder="Search by name or email..." class="search-input" style="width: 100%; padding: 8px;" />
+                            </div>
+                        </div>
+                    </umb-box-content>
+                </umb-box>
+
+                <!-- Users Table -->
+                <umb-box ng-show="vm.filteredUsers.length > 0">
+                    <umb-box-header title="Disabled Users"></umb-box-header>
+                    <umb-box-content>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Username</th>
+                                    <th>Last Login</th>
+                                    <th>Critical References</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="user in vm.filteredUsers">
+                                    <td>
+                                        <a href="/umbraco/#/users/users/user/{{user.id}}" title="Edit user"><strong>{{user.name}}</strong></a>
+                                    </td>
+                                    <td>
+                                        <a href="mailto:{{user.email}}">{{user.email}}</a>
+                                    </td>
+                                    <td>{{user.username}}</td>
+                                    <td>
+                                        <span ng-if="user.lastLoginDate">{{user.lastLoginDate | date:'medium'}}</span>
+                                        <span ng-if="!user.lastLoginDate" style="color: #999;">Never</span>
+                                    </td>
+                                    <td>
+                                        <span ng-class="{'label-success': user.criticalReferenceCount === 0, 'label-warning': user.criticalReferenceCount > 0}" class="label" style="padding: 3px 8px; border-radius: 3px;">
+                                            {{user.criticalReferenceCount}}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-link" ng-click="vm.viewDetails(user)" title="View references">
+                                            <i class="icon icon-info"></i> Details
+                                        </button>
+                                        <button class="btn btn-danger btn-small" ng-click="vm.confirmDelete(user)" ng-disabled="!user.canDelete" title="{{user.canDelete ? 'Delete this user permanently' : 'Cannot delete - user has critical references'}}">
+                                            <i class="icon icon-delete"></i> Delete
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </umb-box-content>
+                </umb-box>
+
+                <div ng-show="!vm.loading && vm.users.length === 0" class="alert alert-success">
+                    <i class="icon icon-check"></i> No disabled users found. All users are currently active.
+                </div>
+
+                <div ng-show="vm.users.length > 0 && vm.filteredUsers.length === 0" class="alert alert-info">
+                    No users match your current filters.
+                </div>
+
+                <!-- Summary -->
+                <umb-box ng-show="vm.users.length > 0">
+                    <umb-box-content>
+                        <small>
+                            <strong>Summary:</strong> Showing {{vm.filteredUsers.length}} of {{vm.users.length}} disabled users.
+                            <span ng-if="vm.deletableCount > 0" style="color: #5cb85c;">{{vm.deletableCount}} user(s) can be safely deleted.</span>
+                            <span ng-if="vm.deletableCount === 0" style="color: #999;">No users can be deleted (all have critical references).</span>
+                        </small>
+                    </umb-box-content>
+                </umb-box>
+
+            </div>
+
+        </div>
+
+    </umb-editor-view>
+</div>

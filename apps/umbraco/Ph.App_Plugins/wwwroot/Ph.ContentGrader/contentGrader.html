@@ -1,0 +1,154 @@
+﻿<div ng-controller="Ph.ContentGrader.Controller as vm" id="ph-cg">
+
+    <h4 class="alert alert-warning text-center" ng-show="!vm.ok"><span class="icon icon-alert"></span> No content found to analyse. You better get typing!</h4>
+
+    <h4 class="alert alert-danger text-center" ng-show="!vm.validLang">This is designed to work with English language only</h4>
+
+    <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+    <h4 class="alert alert-info text-center" ng-show="vm.isLoading"><span class="icon icon-sound-waves"></span> Analysing Content <span class="icon icon-sound-waves"></span></h4>
+
+    <div class="grader-container" ng-show="!vm.isLoading && vm.ok">
+
+        <!-- Readability -->
+        <umb-box>
+            <umb-box-header title="Readability" description="How easy is it to understand your article?"></umb-box-header>
+            <umb-box-content>
+
+                <p><phcg-badge v="vm.readability.result.ragScore"></phcg-badge> {{ vm.readability.result.description }}</p>
+
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <th>Word Count</th>
+                            <td>{{vm.readability.wordCount | number}} words ({{vm.readability.sentenceCount}} sentences)</td>
+                            <td class="muted">Research shows articles over 1,000 words ranks best</td>
+                        </tr>
+                        <tr>
+                            <th>Average Words per Sentence</th>
+                            <td>{{vm.readability.averageWordsPerSentence}}</td>
+                            <td class="muted">The <a href="https://insidegovuk.blog.gov.uk/2014/08/04/sentence-length-why-25-words-is-our-limit/" target="_blank" rel="noopener">UK government advises</a> a limit of 25 words per sentence for readability.</td>
+                        </tr>
+                        <tr>
+                            <th>Average Syllables per Word</th>
+                            <td>{{vm.readability.averageSyllablesPerWord}}</td>
+                            <td class="muted">The more syllables you have the more complex your language is (the average for readability is around 1.66)</td>
+                        </tr>
+                        <tr>
+                            <th>Flesch Kincaid Score</th>
+                            <td>{{vm.readability.fleschKincaid.readingEaseScore}} ({{vm.readability.fleschKincaid.grade}})</td>
+                            <td class="muted">Your <a href="https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests#Flesch_reading_ease" target="_blank" rel="noopener">Flesch reading-ease</a> score. Higher is better. Aim for 60 or more.</td>
+                        </tr>
+                        <tr>
+                            <th>Estimated Reading Time</th>
+                            <td>{{vm.readability.readingTimeValue}}</td>
+                            <td class="muted">This provides an estimated reading time based on an average reader.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </umb-box-content>
+        </umb-box>
+
+        <!-- Heading -->
+        <umb-box>
+            <umb-box-header title="Heading" description="How does your article title stand up?"></umb-box-header>
+            <umb-box-content>
+                <p><phcg-badge v="vm.heading.ragScore"></phcg-badge> Your article heading is one of the key factors that both people and search-engines use to evaluate what your article is about.</p>
+
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <th>Title</th>
+                            <td colspan="2">&quot;{{vm.heading.title}}&quot;</td>
+                        </tr>
+                        <tr>
+                            <th>Length</th>
+                            <td>{{vm.heading.chars | number}} characters</td>
+                            <td class="muted">According to <a href="https://blog.hubspot.com/marketing/anatomy-perfect-blog-post" target="_blank" rel="noopener">Hubspot</a> the ideal length is 60 characters.</td>
+                        </tr>
+                        <tr>
+                            <th>Words</th>
+                            <td>{{vm.heading.words | number}} words</td>
+                            <td class="muted">Research shows that titles with between 8 and 12 words are shared most on social media.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </umb-box-content>
+        </umb-box>
+
+        <!-- Transition Words -->
+        <umb-box>
+            <umb-box-header title="Transition Words" description="Transition words are used to link words, phrases or sentences. They help the reader to progress from one idea to the next idea."></umb-box-header>
+            <umb-box-content>
+                <p><phcg-badge v="vm.transitionWords.score.ragScore"></phcg-badge> {{vm.transitionWords.score.description}}</p>
+                <p class="muted">Transition words are import in getting across your ideas in a concise and readable manner. <a href="https://www.smart-words.org/linking-words/transition-words.html" target="_blank" rel="noopener" aria-label="Read more about Transition Words">Learn more</a>.</p>
+
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <th>Transition Word Count</th>
+                            <td>{{vm.transitionWords.totalTransitionWordCount}} ({{vm.transitionWords.singleWordCount}} single words and {{vm.transitionWords.multipleWordCount}} multiple words).</td>
+                        </tr>
+                        <tr>
+                            <th>Percentage of Sentences</th>
+                            <td>{{vm.transitionWords.percentageOfSentences * 100 | number: 1}}% of your sentences contain at least one transition word.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </umb-box-content>
+        </umb-box>
+
+        <!-- Linter Analysis -->
+        <umb-box>
+            <umb-box-header title="Content Recommendations" description="Based on our analysis of your content"></umb-box-header>
+            <umb-box-content>
+
+                <p><phcg-badge v="vm.linter.result.ragScore"></phcg-badge> {{vm.linter.result.description }}</p>
+
+                <p ng-show="vm.linter.items.length === 0">We couldn't detect any issues with your article. Good work!</p>
+
+                <div ng-show="vm.linter.items.length > 0">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Message</th>
+                                <th>Explanation</th>
+                                <th>Severity</th>
+                            </tr>
+                        </thead>
+                        <tbody ng-repeat="i in vm.linter.items">
+                            <tr>
+                                <td>{{i.message}}</td>
+                                <td>{{i.description}}</td>
+                                <td><span class="label label-{{i.severity}}">{{i.severity}}</span></td>
+                            </tr>
+                            <tr>
+                                <td colspan="5">
+                                    <small class="muted" ng-bind-html="vm.unsafe(i.contentLine)">{{i.contentLine}}</small>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </umb-box-content>
+        </umb-box>
+
+        <!-- Keyword Extraction -->
+        <umb-box>
+            <umb-box-header title="Keywords" description="We have extracted the most prominent keywords and short phrases from your article. Ensure these are aligned with your message."></umb-box-header>
+            <umb-box-content>
+                <p>Your top keywords are: {{ vm.keywords.topKeywords }}.</p>
+                <ul class="inline list-separator">
+                    <li ng-repeat="(k,v) in vm.keywords.values">
+                        <strong>{{k}}</strong> <span class="muted">({{v | number : 2}})</span>
+                    </li>
+                </ul>
+            </umb-box-content>
+        </umb-box>
+
+    </div>
+
+
+</div>

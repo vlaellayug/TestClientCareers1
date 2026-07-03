@@ -1,0 +1,136 @@
+/* Table of Contents
+==================================================
+
+    #Common Footer
+    #Footer Links Section
+    #Footer Social Sharing
+    #Footer Bottom
+    #Footer Copywrite
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#Common Footer
+========================================================================== */
+.footer {
+	margin-top: $global-spacing-sm;
+	padding-top: $global-spacing-sm;
+	color: $white;
+	background-color: $dark;
+	@include media-breakpoint-up(md) {
+		margin-top: $global-spacing;
+		padding-top: $global-spacing;
+	}
+	a {
+		@include word-wrap();
+		text-decoration: none;
+		color: inherit;
+		&:hover, &:focus {
+			text-decoration: underline;
+		}
+	}
+    h2 {
+        @extend .h4;
+    }
+}
+
+.footer-logo {
+	display: block;
+	margin-bottom: 2rem;
+}
+
+/* ==========================================================================
+#Footer Links Section
+========================================================================== */
+
+.footer-links {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 0 calc($spacer / 2);
+	margin-bottom: $spacer;
+	li {
+		a {
+			display: block;
+			padding: .5rem 0;			
+		}
+	}
+}
+
+/* ==========================================================================
+#Footer Social Sharing
+========================================================================== */
+
+.footer-social {
+	a {
+		color: $white;
+	}
+}
+
+/* ==========================================================================
+#Footer Bottom
+========================================================================== */
+
+.footer-bottom {
+	margin-top: 20px;
+	padding: map-get($spacers, 3) 0 5rem;
+	color: rgba(#fff,.8);
+	text-align: center;
+	font-size: $font-size-sm;
+
+	@include media-breakpoint-up(lg) {
+		padding: 3rem 0 5rem;
+		text-align: left;
+	}
+
+	p {
+		padding: 1.1rem 0;
+	}
+
+	p, ul {
+		@include media-breakpoint-up(lg) {
+			margin-bottom: 0;
+		}
+	}
+
+	.list-inline {
+
+		> li {
+			line-height: 1;
+			&:before {
+				content: "/";
+				display: inline-block;
+				margin-right: .5em;
+			}
+			&:first-child {
+				&:before {
+					display: none;
+				}
+			}
+			a {
+				display: inline-block;
+				padding: 1.1rem 0;
+				color: rgba(#fff,.8);
+			}
+		}
+	}
+
+	a {
+		color: #fff;
+	}
+
+	&:first-child {
+		margin: 0;
+		padding: 0 0 2rem;
+		@include media-breakpoint-up(lg) {
+			margin-top: -3rem;
+		}
+		ul {
+			margin-bottom: 0;
+		}
+	}
+}
+
+/* ==========================================================================
+#Footer Copywrite
+========================================================================== */

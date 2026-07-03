@@ -1,0 +1,114 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+	<PropertyGroup>
+		<RuntimeIdentifier>$(MyRuntimeIdentifier)</RuntimeIdentifier>
+	</PropertyGroup>
+	<ItemGroup>
+		<Compile Remove="PhData\**" />
+		<Compile Remove="umbraco\models\**" />
+		<Compile Remove="uSync\**" />
+		<EmbeddedResource Remove="PhData\**" />
+		<EmbeddedResource Remove="sass\**" />
+		<EmbeddedResource Remove="umbraco\models\**" />
+		<EmbeddedResource Remove="uSync\**" />
+		<None Remove="PhData\**" />
+		<None Remove="umbraco\models\**" />
+		<None Remove="uSync\**" />
+	</ItemGroup>
+	<ItemGroup>
+		<Content Remove="appsettings-schema.usync.json" />
+		<Content Remove="appsettings.Local.json" />
+		<Content Remove="wwwroot\sitemap.xml" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Diplo.AuditLogViewer" />
+		<PackageReference Include="Diplo.GodMode" />
+		<PackageReference Include="HappyDance.ContentBlocks" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.MicrosoftAccount" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+		<PackageReference Include="Microsoft.Extensions.Http" />
+		<PackageReference Include="NWebsec.AspNetCore.Middleware" />
+		<PackageReference Include="Our.Umbraco.MultilanguageTextbox" />
+		<PackageReference Include="Schema.NET.Pending" />
+		<PackageReference Include="Smidge.Nuglify" />
+		<PackageReference Include="Umbraco.Cms" />
+	</ItemGroup>
+	<!-- Force Windows to use ICU. Otherwise Windows 10 2019H1+ will do it, but older Windows 10 and most, if not all, Windows Server editions will run NLS -->
+	<ItemGroup>
+		<PackageReference Include="Microsoft.ICU.ICU4C.Runtime" />
+		<PackageReference Include="Umbraco.Community.Contentment" />
+		<PackageReference Include="uSync.Complete" />
+		<RuntimeHostConfigurationOption Include="System.Globalization.AppLocalIcu" Value="68.2.0.9" Condition="$(RuntimeIdentifier.StartsWith('linux')) or $(RuntimeIdentifier.StartsWith('win')) or ('$(RuntimeIdentifier)' == '' and !$([MSBuild]::IsOSPlatform('osx')))" />
+	</ItemGroup>
+	<PropertyGroup>
+		<CopyRazorGenerateFilesToPublishDirectory>false</CopyRazorGenerateFilesToPublishDirectory>
+	</PropertyGroup>
+	<ItemGroup>
+		<Content Include="App_Plugins\**">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+	<ItemGroup>
+		<None Remove="config\lang\en_us.user.xml" />
+	</ItemGroup>
+	<ItemGroup>
+		<Content Include="config\lang\en_us.user.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.App_Plugins\Ph.App_Plugins.csproj" />
+    <ProjectReference Include="..\Ph.Auth\Ph.Auth.csproj" />
+    <ProjectReference Include="..\Ph.Alumni\Ph.Alumni.csproj" />
+    <ProjectReference Include="..\Ph.ContentApi.Auth\Ph.ContentApi.Auth.csproj" />
+    <ProjectReference Include="..\Ph.ContentApi.Contracts\Ph.ContentApi.Contracts.csproj" />
+		<ProjectReference Include="..\Ph.EasyApply.Api\Ph.EasyApply.Api.csproj" />
+		<ProjectReference Include="..\Ph.Azure.Import\Ph.Azure.Import.csproj" />
+		<ProjectReference Include="..\Ph.Azure.Search\Ph.Azure.Search.csproj" />
+		<ProjectReference Include="..\Ph.Cognition\Ph.Cognition.csproj" />
+		<ProjectReference Include="..\Ph.ConfigProviders\Ph.ConfigProviders.csproj" />
+		<ProjectReference Include="..\Ph.CultureHq\Ph.CultureHq.csproj" />
+		<ProjectReference Include="..\Ph.ContentApi\Ph.ContentApi.csproj" />
+		<ProjectReference Include="..\Ph.Dashboards\Ph.Dashboards.csproj" />
+		<ProjectReference Include="..\Ph.Examine.Searcher\Ph.Examine.Searcher.csproj" />
+		<ProjectReference Include="..\Ph.ImageCrops\Ph.ImageCrops.csproj" />
+		<ProjectReference Include="..\Ph.Import.Ats\Ph.Import.Ats.csproj" />
+		<ProjectReference Include="..\Ph.JobAlerts\Ph.JobAlerts.csproj" />
+		<ProjectReference Include="..\Ph.JobsBoard\Ph.JobsBoard.csproj" />
+		<ProjectReference Include="..\Ph.JobsBoard.Azure\Ph.JobsBoard.Azure.csproj" />
+		<ProjectReference Include="..\Ph.JobsBoard.Gts\Ph.JobsBoard.Gts.csproj" />
+		<ProjectReference Include="..\Ph.Modules\Ph.Modules.csproj" />
+		<ProjectReference Include="..\Ph.OpenAI\Ph.OpenAI.csproj" />
+		<ProjectReference Include="..\Ph.Recognitions\Ph.Recognitions.csproj" />
+		<ProjectReference Include="..\Ph.SignalR\Ph.SignalR.csproj" />
+		<ProjectReference Include="..\Ph.StorageProviders.Cloudflare\Ph.StorageProviders.Cloudflare.csproj" />
+		<ProjectReference Include="..\Ph.Video\Ph.Video.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Update="IISUrlRewrite.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+	<ItemGroup>
+		<Folder Include="uSync\v9\" />
+		<Folder Include="Views\MacroPartials\" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Include="appsettings-schema.usync.json" />
+		<None Include="appsettings.Local.json" />
+		<None Include="App_Plugins\Robots\Robots_Production.txt" />
+		<None Include="App_Plugins\Robots\Robots_UAT.txt" />
+		<None Include="App_Plugins\Robots\_readme.txt" />
+	</ItemGroup>
+	<ItemGroup>
+		<Content Update="App_Plugins\Ph.EmailTemplates\Default.html">
+			<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+		</Content>
+	</ItemGroup>
+	<!-- Keep this as false if ModelsBuilder mode is InMemoryAuto -->
+	<PropertyGroup>
+		<RazorCompileOnBuild>true</RazorCompileOnBuild>
+		<RazorCompileOnPublish>true</RazorCompileOnPublish>
+		<UserSecretsId>27d6ea9b-ef12-4358-ae22-d011971f3bc1</UserSecretsId>
+	</PropertyGroup>
+</Project>

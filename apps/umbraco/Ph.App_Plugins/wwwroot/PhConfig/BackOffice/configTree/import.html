@@ -1,0 +1,123 @@
+<div ng-controller="Ph.Config.Import.Controller as vm">
+
+    <form name="importForm" val-form-manager>
+        <umb-editor-view>
+            <umb-editor-header name="'Import Settings From JSON'" name-locked="true" hide-alias="true" hide-description="true" hide-icon="true">
+            </umb-editor-header>
+
+            <umb-editor-container class="form-horizontal">
+                <umb-box ng-if="!vm.preview">
+                    <umb-box-header title="Import {{vm.environment}} Settings"></umb-box-header>
+
+                    <umb-box-content>
+                        <p ng-show="vm.environment">
+                            <strong>Note:</strong> Imported settings will only apply in <strong>{{vm.environment}}</strong>.
+                        </p>
+
+                        <p ng-show="!vm.environment">
+                            <strong>Note:</strong> Imported settings will be created as <strong>Global</strong> keys unless overridden in a specific environment.
+                        </p>
+
+                        <div class="control-group">
+                            <label class="control-label" for="config-import-json">JSON</label>
+                            <div class="controls">
+                                <textarea id="config-import-json" ng-model="vm.model.json" rows="16" style="width:100%" required></textarea>
+                                <p class="help-inline">Paste an <code>appsettings.json</code>-style object. Only leaf values are imported.</p>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label" for="config-import-wrap">Wrap in "PhCreative"?</label>
+                            <div class="controls">
+                                <input id="config-import-wrap" type="checkbox" ng-model="vm.model.wrapInPhCreative" />
+                                <span class="help-inline">When on, the pasted JSON is treated as living under <code>PhCreative</code>. If the JSON already starts with <code>PhCreative</code> at the root, it is left alone.</span>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <label class="control-label" for="config-import-deletable">Deletable?</label>
+                            <div class="controls">
+                                <input id="config-import-deletable" type="checkbox" ng-model="vm.model.deletable" />
+                                <span class="help-inline">Whether the imported settings can be deleted later.</span>
+                            </div>
+                        </div>
+                    </umb-box-content>
+                </umb-box>
+
+                <umb-box ng-if="vm.preview && vm.preview.Success && !vm.result">
+                    <umb-box-header title="Preview"></umb-box-header>
+
+                    <umb-box-content>
+                        <p><strong>{{vm.preview.Message}}</strong></p>
+                        <p ng-if="vm.preview.WrappedInPhCreative">The pasted JSON was wrapped in a <code>PhCreative</code> root section.</p>
+                        <p ng-if="vm.preview.RepairedJson">The importer repaired missing trailing closing braces or brackets before parsing.</p>
+                        <p class="help-inline">Values are masked. Check the keys carefully before confirming &mdash; existing keys will be skipped.</p>
+
+                        <table class="table" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th style="width:55%">Key</th>
+                                    <th style="width:25%">Value</th>
+                                    <th style="width:10%">Length</th>
+                                    <th style="width:10%">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="entry in vm.preview.Entries track by $index">
+                                    <td><code>{{entry.Key}}</code></td>
+                                    <td><code>{{entry.ValuePreview}}</code></td>
+                                    <td>{{entry.ValueLength}}</td>
+                                    <td>
+                                        <span ng-if="entry.AlreadyExists" style="color:#d9534f">Will skip</span>
+                                        <span ng-if="!entry.AlreadyExists" style="color:#5cb85c">Will create</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </umb-box-content>
+                </umb-box>
+
+                <umb-box ng-if="vm.result">
+                    <umb-box-header title="Import Result"></umb-box-header>
+
+                    <umb-box-content>
+                        <p><strong>{{vm.result.Message}}</strong></p>
+                        <p ng-if="vm.result.RepairedJson">The importer repaired missing trailing closing braces or brackets before parsing.</p>
+                        <p>Created: {{vm.result.CreatedCount}} | Skipped: {{vm.result.SkippedCount}}</p>
+
+                        <div ng-if="vm.result.CreatedKeys.length">
+                            <h5>Created Keys</h5>
+                            <ul>
+                                <li ng-repeat="key in vm.result.CreatedKeys track by $index">{{key}}</li>
+                            </ul>
+                        </div>
+
+                        <div ng-if="vm.result.SkippedKeys.length">
+                            <h5>Skipped Existing Keys</h5>
+                            <ul>
+                                <li ng-repeat="key in vm.result.SkippedKeys track by $index">{{key}}</li>
+                            </ul>
+                        </div>
+
+                        <div ng-if="vm.result.Errors.length">
+                            <h5>Errors</h5>
+                            <ul>
+                                <li ng-repeat="error in vm.result.Errors track by $index">{{error}}</li>
+                            </ul>
+                        </div>
+                    </umb-box-content>
+                </umb-box>
+            </umb-editor-container>
+
+            <umb-editor-footer>
+                <umb-editor-footer-content-right>
+                    <umb-button action="vm.close()" type="button" button-style="link" shortcut="esc" label="Close"></umb-button>
+                    <umb-button ng-if="vm.preview && !vm.result" action="vm.backToEdit()" type="button" button-style="link" label="Back to edit"></umb-button>
+                    <umb-button ng-if="!vm.preview || !vm.preview.Success" action="vm.previewImport()" type="button" button-style="primary" label="Preview" state="vm.previewButtonState" disabled="!vm.model.json || !vm.user"></umb-button>
+                    <umb-button ng-if="vm.preview && vm.preview.Success && !vm.result" action="vm.save()" type="button" button-style="primary" label="Confirm Import" state="vm.saveButtonState" disabled="!vm.user"></umb-button>
+                </umb-editor-footer-content-right>
+            </umb-editor-footer>
+        </umb-editor-view>
+    </form>
+
+</div>

@@ -1,0 +1,57 @@
+using Ph.Ats.{Ats}.Services;
+using Ph.BasePackage.Configuration;
+using Ph.EasyApply.Abstractions.Models;
+using Ph.EasyApply.Abstractions.Services;
+
+namespace Ph.Ats.{Ats}.EasyApply
+{
+    /// <summary>
+    /// Normalizes {ServiceName} application behaviour into the generic application contract.
+    /// Mirror <c>GreenhouseApplicationProviderAdapter</c>: this stays thin and delegates to the
+    /// FormBuilder, SubmissionMapper, and JobBoard service.
+    /// </summary>
+    public sealed class {Ats}ApplicationProviderAdapter : IApplicationProviderAdapter
+    {
+        private readonly {Ats}ApplicationFormBuilder formBuilder;
+        private readonly {Ats}ApplicationSubmissionMapper submissionMapper;
+        private readonly I{Ats}JobBoardService jobBoardService;
+
+        public {Ats}ApplicationProviderAdapter(
+            {Ats}ApplicationFormBuilder formBuilder,
+            {Ats}ApplicationSubmissionMapper submissionMapper,
+            I{Ats}JobBoardService jobBoardService)
+        {
+            this.formBuilder = formBuilder;
+            this.submissionMapper = submissionMapper;
+            this.jobBoardService = jobBoardService;
+        }
+
+        public ApplicationFormProvider Provider => ApplicationFormProvider.{ApplicationFormProviderEnum};
+
+        public Task<ApplicationFormResponse> GetFormAsync(ApplicationFormSourceData sourceData, ApplicationFormContentDto content, ApplicationFormRenderOptions options, CancellationToken ct) =>
+            formBuilder.BuildAsync(sourceData, content, options, ct);
+
+        public Task<ApplicationLookupResponse> ResolveLookupAsync(string sourceKey, ApplicationLookupRequest request, string? languageCode, CancellationToken ct) =>
+            throw new NotSupportedException($"Lookup source '{sourceKey}' is not supported by the {ServiceName} adapter.");
+
+        public Task<ApplicationValidationResponse> ValidateAsync(string validatorKey, ApplicationValidationRequest request, string? languageCode, CancellationToken ct) =>
+            throw new NotSupportedException("{ServiceName} server-side validators are not supported.");
+
+        public Task<ApplicationStatusResponse> GetStatusAsync(string candidateId, string jobId, string? languageCode, CancellationToken ct) =>
+            throw new NotSupportedException("{ServiceName} status checks are not supported.");
+
+        public Task<ApplicationSubmitResponse> SubmitAsync(ApplicationSubmitRequest request, string? languageCode, CancellationToken ct)
+        {
+            // TODO: call jobBoardService to submit the mapped payload, then map the response.
+            _ = submissionMapper.Map(request);
+            throw new NotImplementedException("Implement {ServiceName} application submission.");
+        }
+
+        public Task<ApplicationRawSubmitPayloadResponse> GenerateRawPayloadAsync(ApplicationSubmitRequest request, string? languageCode, CancellationToken ct)
+        {
+            // TODO: serialize the mapped payload and return it for diagnostic preview.
+            _ = submissionMapper.Map(request);
+            throw new NotImplementedException("Implement {ServiceName} raw payload generation.");
+        }
+    }
+}

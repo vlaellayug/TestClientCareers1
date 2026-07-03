@@ -1,0 +1,25 @@
+/* Table of Contents
+==================================================
+
+    #Timeline item
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#Timeline item
+========================================================================== */
+
+.card-timeline {
+    .card-title {
+        padding-top: 0;
+    }
+    .card-body {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .card-link {
+        margin-top: auto;
+    }
+ }

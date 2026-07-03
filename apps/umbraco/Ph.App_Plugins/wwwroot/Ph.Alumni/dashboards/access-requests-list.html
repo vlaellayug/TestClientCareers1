@@ -1,0 +1,75 @@
+<div ng-controller="Ph.Alumni.AccessRequestsListController" class="ph-alumni-section">
+
+    <div class="ph-alumni-section__header">
+        <div>
+            <h1 class="ph-alumni-section__title">Access requests</h1>
+            <p class="ph-alumni-section__subtitle">
+                Review pending submissions from the public alumni form. Click a row to view details and approve or reject.
+            </p>
+        </div>
+        <div class="ph-alumni-section__meta" ng-if="!loading">
+            <strong>{{visibleRequests.length}}</strong>
+            <span ng-if="model.appliedSearch"> of {{requests.length}}</span>
+            pending
+        </div>
+    </div>
+
+    <div class="ph-alumni-toolbar" ng-if="!loading && requests.length > 0">
+        <input class="ph-alumni-toolbar__search"
+               type="text"
+               ng-model="model.searchInput"
+               placeholder="Search by name, email, or last position"
+               ng-keyup="$event.keyCode === 13 && search()" />
+        <button class="ph-alumni-btn ph-alumni-btn--primary" ng-click="search()">
+            <i class="icon-search"></i> Search
+        </button>
+        <button class="ph-alumni-btn" ng-click="clearSearch()" ng-if="model.searchInput || model.appliedSearch">Clear</button>
+    </div>
+
+    <div class="ph-alumni-card">
+        <div ng-if="loading" class="ph-alumni-loading">Loading…</div>
+
+        <div ng-if="!loading && requests.length === 0" class="ph-alumni-empty">
+            <i class="icon-mailbox ph-alumni-empty__icon"></i>
+            <p class="ph-alumni-empty__message">No pending requests. New submissions land here as they come in.</p>
+        </div>
+
+        <table class="ph-alumni-table" ng-if="!loading && requests.length > 0">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Last position</th>
+                    <th class="ph-alumni-table__th--sortable" ng-click="toggleSort()">
+                        Submitted
+                        <span class="ph-alumni-table__sort">{{sortDesc ? '↓' : '↑'}}</span>
+                    </th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="r in visibleRequests track by r.key" ng-click="openDetail(r)">
+                    <td>
+                        <span ng-if="r.firstName || r.lastName">{{r.firstName || ''}} {{r.lastName || ''}}</span>
+                        <span ng-if="!r.firstName && !r.lastName" class="ph-alumni-table__cell--muted">(no name supplied)</span>
+                    </td>
+                    <td class="ph-alumni-table__email">{{r.email}}</td>
+                    <td>
+                        <span ng-if="r.lastPosition">{{r.lastPosition}}</span>
+                        <span ng-if="!r.lastPosition" class="ph-alumni-table__cell--muted">—</span>
+                    </td>
+                    <td class="ph-alumni-table__cell--muted">{{r.createdAt | date:'yyyy-MM-dd HH:mm'}}</td>
+                    <td class="ph-alumni-table__actions">
+                        <span class="ph-alumni-badge ph-alumni-badge--pending">Pending</span>
+                    </td>
+                </tr>
+                <tr ng-if="model.appliedSearch && visibleRequests.length === 0">
+                    <td colspan="5" class="ph-alumni-table__no-match">
+                        No requests match "{{model.appliedSearch}}".
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>

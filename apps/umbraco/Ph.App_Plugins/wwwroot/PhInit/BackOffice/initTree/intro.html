@@ -1,0 +1,119 @@
+﻿<div ng-controller="Ph.Init.Intro.Controller as vm" class="ph-init">
+
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+
+        <div class="umb-pane">
+
+            <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon icon-umb-developer"></span> Site Initialisation</h1>
+                    <p>Used for initialising a new site and truncating database table content. Expand the menu for more options. Be careful :)</p>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-show="vm.alerts.length > 0">
+                <umb-box-header title="Log Output"></umb-box-header>
+                <umb-box-content style="max-height:500px; overflow-y: scroll">
+                    <div class="alert alert-{{a.alertType | lowercase}}" ng-repeat="a in vm.alerts">{{a.message}}</div>
+                </umb-box-content>
+                <umb-box-content>
+                    <umb-button action="vm.clearLog()"
+                                type="button"
+                                button-style="action"
+                                state="init"
+                                label="Clear Alert Log"
+                                disabled="!vm.alerts">
+                    </umb-button>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-show="vm.initialiseShow">
+                <umb-box-header title="Intialise New Site"></umb-box-header>
+                <umb-box-content>
+                    <p>This initialises a <em>new</em> site (after the DB has been cloned) and should be used very carefully. It's purpose is to remove 'demo' page content and truncate logs.</p>
+
+                    <p>It truncates log tables, removed old page content, deletes TEMP directories and blanks out some demo content. It will only run on localhost.</p>
+
+                    <p>
+                        <umb-button action="vm.initialiseSite()"
+                                    type="button"
+                                    button-style="danger"
+                                    state="vm.initialiseButtonState"
+                                    label="Initialise Site"
+                                    icon="icon-wand"
+                                    disabled="vm.initialiseButtonState === 'busy'">
+                        </umb-button>
+                    </p>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-header title="Previous Page Versions"></umb-box-header>
+                <umb-box-content>
+                    <p>
+                        This removes the old revisions of pages (ie. the previous versions) and helps reduce database size.
+                        <br />Once a revision is removed the page cannot be rolled back to that previous state.
+                    </p>
+
+                    <br />
+
+                    <p>If you wish to keep a certain amount of versions, you can enter a value below.<br />(ie. 5; this will keep the latest 5 versions of the page) otherwise all but the last revision will be removed.</p>
+
+                    <input type="number" style="width:130px; margin-top:10px" min="0" max="20" ng-model="vm.versionsToKeep" placeholder="Enter value" />
+
+                    <umb-button action="vm.removePreviousVersions()"
+                                type="button"
+                                button-style="warning"
+                                state="vm.removePreviousButtonState"
+                                label="Remove Previous Versions"
+                                icon="icon-brush-alt"
+                                disabled="vm.removePreviousButtonState === 'busy'">
+                    </umb-button>
+
+
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-header title="Truncate Database Table"></umb-box-header>
+                <umb-box-content>
+                    <p>
+                        Site initialisation truncates ALL tables. However, you can also select which individual tables to truncate manually (which removes ALL data from the table). Be careful!
+                    </p>
+
+                    <label for="tableSelect">Choose table:</label>
+                    <select id="tableSelect" style="width:500px"
+                            ng-model="vm.selectedTable"
+                            ng-options="key as value for (key, value) in vm.tableMap">
+                        <option value="" selected>-- Select a table --</option>
+                    </select>
+
+                    <br />
+
+                    <umb-button action="vm.truncateTable()"
+                                type="button"
+                                button-style="danger"
+                                state="vm.truncateTableButtonState"
+                                label="Truncate {{vm.selectedTable}}"
+                                icon="icon-flash"
+                                disabled="vm.truncateTableButtonState === 'busy' || vm.selectedTable === null">
+                    </umb-button>
+
+
+                </umb-box-content>
+            </umb-box>
+
+
+            <umb-box ng-show="vm.response">
+                <umb-box-header title="Response"></umb-box-header>
+                <umb-box-content>
+                    <pre style="white-space:pre-wrap; font-family:Consolas, serif">{{vm.response}}</pre>
+                </umb-box-content>
+            </umb-box>
+
+        </div>
+
+    </umb-editor-view>
+</div>

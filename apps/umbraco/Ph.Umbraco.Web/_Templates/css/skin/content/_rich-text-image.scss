@@ -1,0 +1,23 @@
+/* Table of Contents
+==================================================
+
+    #Spacing
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#Spacing
+========================================================================== */
+
+.section-image {
+    margin: $global-spacing-sm 0;
+    @include media-breakpoint-up(lg) {
+        margin: $global-spacing 0;
+    }
+    img {
+        @include media-breakpoint-down(md) {
+            margin-bottom: 1rem;
+        }
+    }
+}

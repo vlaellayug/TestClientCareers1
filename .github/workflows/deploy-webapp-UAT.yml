@@ -1,0 +1,58 @@
+name: Staging - Build/Deploy to Web App
+
+on:
+    push:
+        branches: [develop]
+        paths:
+            - apps/umbraco/**
+    workflow_dispatch:
+
+env:
+    # Build config
+    BuildConfiguration: 'UAT'
+    dotnetVersion: '8.0.x'
+
+    # ✅ Your web project
+    WebProject: './apps/umbraco/Ph.Umbraco.Web/Ph.Umbraco.Web.csproj'
+
+    # Azure target (matching your working workflow inputs)
+    environment_name: 'Staging'
+    resource_group: 'uk-south-uat-shared-hosting'
+    webapp_name: 'headless-base-backend'
+    runner_label: 'uk-south'
+
+    # Publish output folder
+    AZURE_WEBAPP_PACKAGE_PATH: 'staging'
+
+jobs:
+    build-and-deploy:
+        # If you truly need the isolated UAT runner, use your label (same as the working workflow)
+        runs-on: [self-hosted, uk-south]
+        environment: Staging
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v3
+
+            - name: Setup .NET
+              uses: actions/setup-dotnet@v4
+              with:
+                  dotnet-version: ${{ env.dotnetVersion }}
+
+            - name: Restore
+              run: dotnet restore ${{ env.WebProject }} --locked-mode
+
+            - name: Build
+              run: dotnet build ${{ env.WebProject }} --configuration ${{ env.BuildConfiguration }} --no-restore
+
+            - name: Publish
+              run: dotnet publish ${{ env.WebProject }} --configuration ${{ env.BuildConfiguration }} --no-build -o '${{ env.AZURE_WEBAPP_PACKAGE_PATH }}'
+
+            - name: Azure login
+              run: az login --identity --allow-no-subscriptions
+
+            - name: Deploy to Azure Web App
+              uses: azure/webapps-deploy@v2
+              with:
+                  app-name: ${{ env.webapp_name }}
+                  package: '${{ env.AZURE_WEBAPP_PACKAGE_PATH }}'

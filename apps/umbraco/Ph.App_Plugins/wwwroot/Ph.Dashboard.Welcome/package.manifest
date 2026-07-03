@@ -1,0 +1,8 @@
+{
+  "javascript": [
+    "~/App_Plugins/Ph.Dashboard.Welcome/ph.Welcome.Controller.js"
+  ],
+  "css": [
+    "~/App_Plugins/Ph.Dashboard.Welcome/ph.Welcome.css"
+  ]
+}

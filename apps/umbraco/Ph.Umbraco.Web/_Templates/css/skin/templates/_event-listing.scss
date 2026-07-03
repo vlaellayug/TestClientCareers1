@@ -1,0 +1,47 @@
+.event-search-form-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: .75rem 0;
+	width: 100%;
+	font-weight: 700;
+	font-size: 1.25rem;
+	color: $body-color;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	&:focus {
+		outline: none;
+	}
+	&[aria-expanded=true] {
+		.icon-sprite {
+			transform: rotate(180deg);
+		}
+	}
+}
+
+.event-search-form {
+	position: relative;
+    margin-bottom: 2rem;
+	padding: .5rem 1.5rem;
+	border: $card-border-width solid $card-border-color;
+	background-color: $card-bg;
+	border-radius: $card-border-radius;
+	box-shadow: $card-box-shadow;
+	@include media-breakpoint-up(lg) {
+		padding: 1.5rem;
+	}
+	legend {
+		margin-bottom: 1rem;
+	}
+    .custom-control, .input-group, .select2, select {
+        margin-top: .5rem;
+    }	
+	
+}
+
+#event-filter {
+    @include media-breakpoint-up(lg) {
+        display: block;
+    }
+}

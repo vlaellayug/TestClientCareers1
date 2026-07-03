@@ -1,0 +1,125 @@
+<div ng-controller="Ph.Translate.ImportController as vm" class="ph-dict-import">
+
+    <umb-editor-view>
+
+        <umb-editor-header name="'Import Dictionary CSV'"
+                           name-locked="true"
+                           hide-icon="true"
+                           alias-locked="true"
+                           hide-alias="true"
+                           hide-description="true">
+        </umb-editor-header>
+
+        <umb-editor-container>
+
+            <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+            <umb-box>
+                <umb-box-content>
+                    <p class="muted">
+                        Upload a CSV of dictionary items to bulk-create them. Only rows with the action <strong>ADD</strong> are imported; other actions are ignored. The file is validated and previewed before anything is written.
+                    </p>
+
+                    <div class="control-group">
+                        <label class="control-label" for="csvFile">CSV file</label>
+                        <input id="csvFile" type="file" accept=".csv" ph-file-change="vm.onFileSelected(files)" />
+                        <span ng-show="vm.fileName">&nbsp;{{vm.fileName}}</span>
+                    </div>
+
+                    <div class="control-group">
+                        <umb-toggle checked="vm.overwrite"
+                                    on-click="vm.toggle()"
+                                    show-labels="true"
+                                    label-on="Overwrite existing items"
+                                    label-off="Skip existing items"
+                                    label-position="right"
+                                    hide-icons="true">
+                        </umb-toggle>
+                    </div>
+
+                    <div class="control-group">
+                        <umb-button action="vm.runPreview()"
+                                    type="button"
+                                    button-style="info"
+                                    state="vm.previewButtonState"
+                                    label="Preview"
+                                    disabled="vm.previewButtonState === 'busy' || !vm.file">
+                        </umb-button>
+                    </div>
+                </umb-box-content>
+            </umb-box>
+
+            <!-- Preview results -->
+            <umb-box ng-show="vm.preview && vm.preview.IsValid">
+                <umb-box-header title="'Preview'"></umb-box-header>
+                <umb-box-content>
+                    <p>
+                        <strong>{{vm.preview.AddCount}}</strong> to add,
+                        <strong>{{vm.preview.SkipCount}}</strong> skipped,
+                        <strong>{{vm.preview.ErrorCount}}</strong> invalid.
+                        <span ng-show="vm.preview.MatchedCultures.length">Languages: {{vm.preview.MatchedCultures.join(', ')}}.</span>
+                    </p>
+
+                    <p ng-show="vm.preview.UnmatchedCultures.length" class="alert alert-warning">
+                        Ignored unknown language column(s): {{vm.preview.UnmatchedCultures.join(', ')}}
+                    </p>
+
+                    <table class="table table-condensed">
+                        <thead>
+                            <tr>
+                                <th style="width:60px">Line</th>
+                                <th style="width:140px">Status</th>
+                                <th style="width:18%">Parent</th>
+                                <th style="width:22%">Item</th>
+                                <th style="width:12%">Languages</th>
+                                <th>Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in vm.preview.Items">
+                                <td>{{item.SourceLine}}</td>
+                                <td><span class="badge ph-import-badge" ng-class="vm.statusClass(item.Status)">{{vm.statusLabel(item.Status)}}</span></td>
+                                <td>{{item.ParentKey}}</td>
+                                <td>{{item.ItemName}}</td>
+                                <td>{{item.Cultures.join(', ')}}</td>
+                                <td>{{item.Message}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </umb-box-content>
+            </umb-box>
+
+            <!-- Final result -->
+            <umb-box ng-show="vm.result && vm.result.IsValid">
+                <umb-box-header title="'Result'"></umb-box-header>
+                <umb-box-content>
+                    <p class="alert" ng-class="vm.result.ErrorCount > 0 ? 'alert-warning' : 'alert-success'">
+                        {{vm.result.Message}}
+                    </p>
+                    <div ng-show="vm.result.Errors.length">
+                        <strong>Errors:</strong>
+                        <ul>
+                            <li ng-repeat="err in vm.result.Errors">Line {{err.SourceLine}} ({{err.ItemName}}): {{err.Message}}</li>
+                        </ul>
+                    </div>
+                </umb-box-content>
+            </umb-box>
+
+            <p ng-show="vm.alert" class="alert alert-{{vm.alert.alertType | lowercase}}">{{vm.alert.message}}</p>
+
+        </umb-editor-container>
+
+        <umb-editor-footer>
+            <umb-editor-footer-content-right>
+                <umb-button action="vm.runImport()"
+                            type="button"
+                            button-style="action"
+                            state="vm.importButtonState"
+                            label="Import"
+                            disabled="vm.importButtonState === 'busy' || !vm.canImport()">
+                </umb-button>
+            </umb-editor-footer-content-right>
+        </umb-editor-footer>
+
+    </umb-editor-view>
+</div>

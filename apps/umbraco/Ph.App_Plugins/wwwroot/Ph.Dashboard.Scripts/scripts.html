@@ -1,0 +1,219 @@
+<div id="ph-scripts-dashboard" ng-controller="Ph.Scripts.Controller as vm">
+
+    <!-- ============ HERO ============ -->
+    <div class="sc-hero">
+        <div class="sc-hero-head">
+            <div>
+                <div class="sc-eyebrow">Embedded scripts</div>
+                <h1 class="sc-hero-title">Site overview</h1>
+            </div>
+            <div class="sc-hero-aside">
+                <small class="sc-last-updated" ng-show="vm.lastUpdated">
+                    Updated {{vm.lastUpdated | date:'medium'}}
+                </small>
+                <div class="sc-hero-actions" ng-hide="vm.loading">
+                    <umb-button type="button"
+                                button-style="info"
+                                action="vm.refresh()"
+                                label="Refresh"
+                                icon="icon-refresh"
+                                size="xs">
+                    </umb-button>
+                </div>
+            </div>
+        </div>
+
+        <umb-load-indicator ng-show="vm.loading"></umb-load-indicator>
+
+        <div ng-hide="vm.loading || vm.error" class="sc-stats">
+            <div class="sc-stat sc-stat-pages" ng-class="{ 'sc-stat-zero': !vm.pages.length }">
+                <div class="sc-stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                    </svg>
+                </div>
+                <div class="sc-stat-body">
+                    <div class="sc-stat-value">{{vm.pages.length}}</div>
+                    <div class="sc-stat-label">Pages with scripts</div>
+                </div>
+            </div>
+
+            <div class="sc-stat sc-stat-scripts" ng-class="{ 'sc-stat-zero': !vm.totalScripts() }">
+                <div class="sc-stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                </div>
+                <div class="sc-stat-body">
+                    <div class="sc-stat-value">{{vm.totalScripts()}}</div>
+                    <div class="sc-stat-label">Total scripts</div>
+                </div>
+            </div>
+
+            <div class="sc-stat sc-stat-classes" ng-class="{ 'sc-stat-zero': !vm.classifications.length }">
+                <div class="sc-stat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                        <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                    </svg>
+                </div>
+                <div class="sc-stat-body">
+                    <div class="sc-stat-value">{{vm.classifications.length}}</div>
+                    <div class="sc-stat-label">Classifications</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============ ERROR ============ -->
+    <umb-box ng-show="vm.error">
+        <umb-box-content>
+            <div class="sc-error">
+                <strong>Couldn't load scripts.</strong>
+                <span>{{vm.error}}</span>
+            </div>
+        </umb-box-content>
+    </umb-box>
+
+    <!-- ============ FILTERS ============ -->
+    <umb-box ng-hide="vm.loading || vm.error || !vm.pages.length">
+        <umb-box-header title="Filter"
+                        description="Narrow the list by cookie classification or search the page name and script description."></umb-box-header>
+        <umb-box-content>
+            <div class="sc-filters">
+                <div class="sc-filter-row">
+                    <div class="sc-filter-label">Classification</div>
+                    <div class="sc-chips">
+                        <button type="button"
+                                class="sc-chip"
+                                ng-class="{ 'sc-chip-selected': !vm.selectedClassification }"
+                                ng-click="vm.selectClassification('')">
+                            <span class="sc-chip-label">All</span>
+                            <span class="sc-chip-count">{{vm.totalScripts()}}</span>
+                        </button>
+                        <button type="button"
+                                class="sc-chip"
+                                ng-class="{ 'sc-chip-selected': vm.selectedClassification === c.code }"
+                                ng-repeat="c in vm.classifications"
+                                ng-click="vm.selectClassification(c.code)">
+                            <span class="sc-chip-label">{{c.name}}</span>
+                            <span class="sc-chip-count">{{c.count}}</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sc-filter-row">
+                    <div class="sc-filter-label">Keyword</div>
+                    <div class="sc-search">
+                        <svg class="sc-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text"
+                               ng-model="vm.keyword"
+                               ng-change="vm.applyFilters()"
+                               placeholder="Search by page name or script description&hellip;">
+                        <button type="button" class="sc-search-clear" ng-click="vm.clearFilters()" ng-show="vm.keyword || vm.selectedClassification" aria-label="Clear filters">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sc-filter-summary" ng-show="vm.keyword || vm.selectedClassification">
+                    Showing <strong>{{vm.filteredScriptCount()}}</strong> of <strong>{{vm.totalScripts()}}</strong> scripts across <strong>{{vm.filtered.length}}</strong> page<span ng-show="vm.filtered.length !== 1">s</span>.
+                </div>
+            </div>
+        </umb-box-content>
+    </umb-box>
+
+    <!-- ============ EMPTY ============ -->
+    <umb-box ng-show="!vm.loading && !vm.error && !vm.pages.length">
+        <umb-box-content>
+            <div class="sc-empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                <div class="sc-empty-title">No embedded scripts</div>
+                <div class="sc-empty-sub">No pages on this site have any embedded scripts attached.</div>
+            </div>
+        </umb-box-content>
+    </umb-box>
+
+    <umb-box ng-show="!vm.loading && !vm.error && vm.pages.length && !vm.filtered.length">
+        <umb-box-content>
+            <div class="sc-empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <div class="sc-empty-title">No matches</div>
+                <div class="sc-empty-sub">No scripts match the current filters.</div>
+                <button type="button" class="sc-link" ng-click="vm.clearFilters()">Clear filters</button>
+            </div>
+        </umb-box-content>
+    </umb-box>
+
+    <!-- ============ PAGES ============ -->
+    <umb-box ng-repeat="page in vm.filtered track by page.NodeId">
+        <umb-box-content>
+            <div class="sc-page-head">
+                <div class="sc-page-title">
+                    <span class="sc-page-name">{{page.PageName}}</span>
+                    <span class="sc-badge sc-badge-global" ng-if="page.IsGlobal">Global</span>
+                    <span class="sc-page-count">{{page.Scripts.length}} script<span ng-show="page.Scripts.length !== 1">s</span></span>
+                </div>
+                <div class="sc-page-meta">
+                    <span class="sc-page-url" ng-if="page.Url" title="{{page.Url}}">{{page.Url}}</span>
+                    <umb-button type="button"
+                                button-style="info"
+                                action="vm.editNode(page.NodeId)"
+                                label="Edit node"
+                                icon="icon-edit"
+                                size="xs">
+                    </umb-button>
+                </div>
+            </div>
+            <table class="table sc-table">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Classification</th>
+                        <th class="sc-col-position">Position</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="script in page.Scripts track by $index">
+                        <td>
+                            <span class="sc-desc" ng-show="script.Description">{{script.Description}}</span>
+                            <span class="sc-desc sc-desc-empty" ng-hide="script.Description">No description</span>
+                        </td>
+                        <td>
+                            <span class="sc-class">
+                                <span class="sc-class-dot" ng-class="{ 'sc-class-dot-empty': !script.ClassificationCode }"></span>
+                                {{script.Classification}}
+                            </span>
+                        </td>
+                        <td class="sc-col-position">
+                            <span ng-class="vm.positionClass(script.Position)">{{script.Position || '—'}}</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </umb-box-content>
+    </umb-box>
+
+</div>

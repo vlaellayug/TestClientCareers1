@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+	<env:Body>
+		<bsvc:Get_References_Request xmlns:bsvc="urn:com.workday/bsvc">
+			<bsvc:Request_Criteria>
+				<bsvc:Reference_ID_Type>{{Reference_ID_Type}}</bsvc:Reference_ID_Type>
+				<bsvc:Include_Defaulted_Values_Only>0</bsvc:Include_Defaulted_Values_Only>
+			</bsvc:Request_Criteria>
+			<bsvc:Response_Filter>
+				<bsvc:Page>{{Page}}</bsvc:Page>
+				<bsvc:Count>{{Count}}</bsvc:Count>
+			</bsvc:Response_Filter>
+		</bsvc:Get_References_Request>
+	</env:Body>
+</env:Envelope>

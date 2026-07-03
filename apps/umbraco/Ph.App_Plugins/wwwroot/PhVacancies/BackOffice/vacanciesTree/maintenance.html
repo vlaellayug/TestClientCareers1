@@ -1,0 +1,214 @@
+﻿<div ng-controller="Ph.Maintenance.Controller as vm" class="ph-vacancies">
+
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+
+        <div class="umb-pane">
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-orange icon icon-settings"></span> Maintenance <small>{{vm.config.searchName}}</small></h1>
+
+                    <p>Here you can manage {{vm.config.searchName}} configuration. Please do not do this unless you are a developer and understand the consequences of making changes.</p>
+
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Setting</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="(k,v) in vm.config.properties">
+                                <th>{{k}}</th>
+                                <td>{{v}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </umb-box-content>
+            </umb-box>
+
+            <div class="alert alert-info alert-block" ng-show="vm.response">
+                <h4>Response</h4>
+                <pre style="white-space:pre-wrap; margin-top:6px"><code>{{ vm.response | json }}</code></pre>
+                <button class="btn" ng-click="vm.response = null">Clear</button>
+            </div>
+
+            <umb-box ng-show="vm.alerts.length > 0" style="max-height:1000px; overflow-y: scroll">
+                <umb-box-content>
+                    <h3>Information</h3>
+                    <div class="alert alert-{{a.alertType | lowercase}}" ng-repeat="a in vm.alerts">{{a.message}}</div>
+                    <button class="btn" ng-click="vm.alerts = null">Clear</button>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+            <umb-box ng-show="vm.config.indexManagement">
+                <umb-box-content>
+
+                    <h3>Index Management <small>{{vm.config.indexName}}</small></h3>
+
+                    <table class="table" ng-show="!vm.isLoading">
+                        <colgroup>
+                            <col span="1" style="width: 20%">
+                            <col span="1" style="width: 80%">
+                        </colgroup>
+                        <tbody>
+                            <tr>
+                                <th>
+                                    <button class="btn btn-primary btn-block" ng-click="vm.getIndexDetails()">View Index Details</button>
+                                </th>
+                                <td>
+                                    <em>Displays the full definition for the index (as JSON).</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <button class="btn btn-success btn-block" ng-click="vm.createOrUpdateIndex()">Create Or Update Index</button>
+                                </th>
+                                <td>
+                                    <em>
+                                        This either creates a new index called <strong>{{vm.config.indexName}}</strong> or, if the index exists, it updates the field definitions based on the vacancy model.
+                                        <br />Existing data is retained (unless the field is removed or renamed).
+                                    </em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <button class="btn btn-danger btn-block" ng-click="vm.dropIndex()">Drop &amp; Rebuild Index</button>
+                                </th>
+                                <td>
+                                    <em>This deletes the index <strong>{{vm.config.indexName}}</strong> and then recreates it. All job data in the index will be <strong>permanently</strong> deleted. Be careful!</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <button class="btn btn-primary btn-block" ng-click="vm.listIndexes()">List All Indexes</button>
+                                </th>
+                                <td>
+                                    <em>Lists all the indexes in the Azure service.</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <button class="btn btn-primary btn-block" ng-click="vm.serviceStats()">Service Statistics</button>
+                                </th>
+                                <td>
+                                    <em>Gets the stats for Azure service.</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <button class="btn btn-primary btn-block" ng-click="vm.getSearchState()">Search State</button>
+                                </th>
+                                <td>
+                                    <em>Gets details of the current search index state (failed requests / throttled etc).</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    <div class="progress progress-{{vm.capacity.CssClass}} progress-striped">
+                                        <div class="bar" ng-style="{width: vm.capacity.PercentageUsed + '%'}"></div>
+                                    </div>
+                                    <p>The search service is using <strong>{{vm.capacity.Indexes}}</strong> of the <strong>{{vm.capacity.Quota}}</strong> index quota in the current search service. There is room for <strong>{{vm.capacity.Remaining}}</strong> new indexes.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-show="vm.config.cacheManagement">
+                <umb-box-content>
+
+                    <h3>Cache and Lookup Management</h3>
+
+                    <table class="table" ng-show="!vm.isLoading">
+                        <colgroup>
+                            <col span="1" style="width: 20%">
+                            <col span="1" style="width: 80%">
+                        </colgroup>
+                        <tbody>
+                            <tr>
+                                <th>
+                                    <button class="btn btn-success btn-block" ng-click="vm.regenerateLookups()">Regenerate Lookups</button>
+                                </th>
+                                <td>
+                                    <em>Regenerates all the search filters as JSON files. Also regenerates <strong>Sitemap.xml</strong> file. This requires iterating over all vacancies so may take a while.</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <button class="btn btn-warning btn-block" ng-click="vm.verifyJobCache()">Verify Job Cache</button>
+                                </th>
+                                <td>
+                                    <em>This fetches all jobs from {{vm.config.searchName}} and removes any cached jobs/forms not in the index. It may take a while.</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <button class="btn btn-danger btn-block" ng-click="vm.clearJobCache()">Clear Job Cache</button>
+                                </th>
+                                <td>
+                                    <em>This deletes ALL the cached job vacancies, related jobs and any cached apply forms. Only do this if there is a problem as it can affect performance.</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <button class="btn btn-warning btn-block" ng-click="vm.clearXmlCache()">Clear XML Cache</button>
+                                </th>
+                                <td>
+                                    <em>This clears the XML feed cache on disk. It can't remove files that are cached in the CDN or in browser.</em>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <button class="btn btn-warning btn-block" ng-click="vm.clearGeoCache()">Clear Geo Cache</button>
+                                </th>
+                                <td>
+                                    <em>This clears the geocoding cache on disk (used when geocoding job locations during import). It will be rebuilt from the geocoding API on the next import.</em>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-content>
+
+                    <h3>ATS <small>{{vm.config.atsName}}</small></h3>
+
+                    <table class="table" ng-show="!vm.isLoading">
+                        <colgroup>
+                            <col span="1" style="width: 20%">
+                            <col span="1" style="width: 80%">
+                        </colgroup>
+                        <tbody>
+                            <tr>
+                                <th>
+                                    <button class="btn btn-primary btn-block" ng-click="vm.atsConfig()">ATS Config</button>
+                                </th>
+                                <td>
+                                    <em>Gets all the advanced ATS configuration for <strong>{{vm.config.atsName}}</strong> details</em>
+                                </td>
+                            </tr>
+                            <tr ng-show="vm.supportsRawAtsDownload">
+                                <th>
+                                    <button class="btn btn-primary btn-block" ng-click="vm.getRawAtsResponse()"><i class="icon icon-download-alt"></i> Download ATS Response</button>
+                                </th>
+                                <td>
+                                    <em>Downloads the raw response from <strong>{{vm.config.atsName}}</strong> (this can take a while). You can then inspect this using your editor of choice.</em>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </umb-box-content>
+            </umb-box>
+
+        </div>
+
+    </umb-editor-view>
+</div>

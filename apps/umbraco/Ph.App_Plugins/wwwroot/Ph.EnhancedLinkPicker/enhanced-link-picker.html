@@ -1,0 +1,42 @@
+<div class="ph-elp" ng-controller="Ph.EnhancedLinkPicker.Controller as vm">
+
+    <div ui-sortable="vm.sortableOptions" ng-model="vm.value">
+        <div class="ph-elp__row" ng-repeat="item in vm.value track by $index">
+
+            <button type="button" class="ph-elp__field"
+                    ng-repeat="def in vm.fields"
+                    ng-class="{ 'ph-elp__field--empty': !vm.fieldHasValue(item, def) }"
+                    ng-click="vm.editField(item, def)">
+                {{ vm.fieldDisplay(item, def) }}
+            </button>
+
+            <button type="button" class="ph-elp__link"
+                    ng-class="{ 'ph-elp__link--empty': !vm.hasLink(item) }"
+                    ng-click="vm.pickLink(item)">
+                <i ng-if="vm.hasLink(item)" class="icon icon-link ph-elp__link-icon" title="Link set"></i>
+                <span ng-if="vm.hasLink(item)" class="ph-elp__link-text">
+                    <span class="ph-elp__link-name">{{ vm.linkName(item) }}</span>
+                    <span class="ph-elp__link-url" ng-if="vm.linkUrl(item)">{{ vm.linkUrl(item) }}</span>
+                </span>
+                <span ng-if="!vm.hasLink(item)">Add Link</span>
+            </button>
+
+            <i class="icon icon-navigation ph-elp__handle" title="Reorder"></i>
+
+            <button type="button" class="ph-elp__remove" title="Remove" ng-click="vm.remove($index)">
+                <i class="icon-trash"></i>
+            </button>
+        </div>
+    </div>
+
+    <button type="button" class="ph-elp__add" ng-click="vm.add()" ng-show="vm.canAdd()">
+        <localize key="general_add">Add</localize>
+    </button>
+
+    <div class="ph-elp__validation" ng-if="vm.showRequiredWarning()">
+        Every required field must be set on each link.
+    </div>
+    <div class="ph-elp__validation" ng-if="vm.showMinWarning()">
+        At least {{ vm.minNumberDisplay }} link(s) required.
+    </div>
+</div>

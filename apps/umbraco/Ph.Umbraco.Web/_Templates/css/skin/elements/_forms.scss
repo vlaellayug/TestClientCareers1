@@ -1,0 +1,133 @@
+/* Table of Contents
+==================================================
+
+    #error-handling
+    #general
+    #range inputs
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#error-handling
+========================================================================== */
+.form-control {
+    +.error {
+        color: $danger;
+        font-size: $font-size-sm;
+    }
+
+    &.error {
+        border-color: $danger;
+    }
+}
+
+.field-validation-error {
+    color: $danger;
+    font-size: $font-size-sm;
+}
+
+.required {
+    color: $danger;
+}
+
+
+/* ==========================================================================
+#general
+========================================================================== */
+
+
+form {
+    fieldset:not(:last-child) {
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid $light;
+    }
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.submit {
+    text-align: center;
+}
+
+.ts-control {
+    padding-right: $form-select-indicator-padding;
+    background-image: escape-svg($form-select-indicator);
+    background-repeat: no-repeat;
+    background-position: $form-select-bg-position;
+    background-size: $form-select-bg-size;
+}
+
+/* ==========================================================================
+#range inputs
+========================================================================== */
+
+$range-primary: #002F6C; //primary
+
+:root {
+   //These vars are used by the js for the range control in app.js
+    --rangeProgressColour: #{$range-primary};
+    --rangeThumbColour: #{$range-primary};
+    --rangeTrackColour: #{$gray-200};
+}
+
+/* range 2 */
+.form-range {
+    -webkit-appearance: none;
+    appearance: none; 
+    width: 100%;
+    cursor: pointer;
+    outline: none;
+    border-radius: 15px;
+    height: 6px;
+    background: var(--rangeTrackColour);
+    margin-top: 1.25rem;
+
+    // WebKit browsers (e.g., Chrome, Safari)
+    &::-webkit-slider-runnable-track {
+        background-color: unset;
+    }
+    &::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none; 
+        height: 15px;
+        width: 15px;
+        background-color: var(--rangeThumbColour);
+        border-radius: 50%;
+        border: none;
+        transition: .2s ease-in-out;
+        &:hover {
+            box-shadow: 0 0 0 10px rgba($range-primary, 0.1);
+        }
+    }
+    &:focus,
+    &:active {
+        &::-webkit-slider-thumb {
+            box-shadow: 0 0 0 13px rgba($range-primary, 0.2);
+        }
+    }
+    // Firefox
+    &::-moz-range-thumb {
+        height: 15px;
+        width: 15px;
+        background-color: var(--rangeThumbColour);
+        border-radius: 50%;
+        border: none;
+        transition: .2s ease-in-out;
+        &:hover {
+            box-shadow: 0 0 0 10px rgba($range-primary, 0.1);
+        }
+    }
+    &:focus,
+    &:active {
+        &::-moz-range-thumb {
+            box-shadow: 0 0 0 13px rgba($range-primary, 0.2);
+        }
+    }
+}
+.input-group + .form-label {
+    margin-top: 1rem;
+}

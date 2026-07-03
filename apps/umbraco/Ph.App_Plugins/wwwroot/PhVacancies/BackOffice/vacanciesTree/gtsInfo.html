@@ -1,0 +1,140 @@
+﻿<div ng-controller="Ph.GtsInfo.Controller as vm" class="ph-vacancies">
+
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+
+        <div class="umb-pane">
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon-cloud-upload"></span> GTS Info <small>{{vm.config.indexName}}</small></h1>
+                    <p>Note that the defaults are configured in <code>appSettings.json</code></p>
+                    <a href="https://console.cloud.google.com/talent-solution/overview?project={{vm.config.indexName}}" target="_blank" class="btn btn-primary" style="float:right; position:relative; top:-70px">View in Google Cloud</a>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-header title="All Tenants in Project"></umb-box-header>
+                <umb-box-content>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>External Id</th>
+                                <th>Tenant Id</th>
+                                <th>Tenant Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="t in vm.gtsTentants" ng-style="t.IsDefault && {'font-weight':'bold'} || { 'color': '#999' }">
+                                <td>{{t.ExternalId}} </td>
+                                <td><code>{{t.TenantId}}</code></td>
+                                <td><small>{{t.Name}}</small></td>
+                                <td>
+                                    <span ng-if="t.IsDefault" class="badge" title="You cannot delete the default tenant">Default</span>
+                                    <umb-button ng-if="!t.IsDefault" action="vm.deleteTenant(t.TenantId, t.ExternalId)" state="vm.deleteTenantButtonState" disabled="vm.deleteTenantButtonState === 'busy'" type="button" label="Delete" button-style="danger"></umb-button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p class="alert alert-danger" ng-show="vm.noTenantAlert"><strong>No default Tenant has been configured.</strong>. Please add the TenantID to GTS config in appSettings.json of the tenant you want to be the default.</p>
+
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-header title="All Companies in Default Tenant"></umb-box-header>
+                <umb-box-content>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>External Id</th>
+                                <th>Display Name</th>
+                                <th>Company Id</th>
+                                <th>Company Name</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="t in vm.gtsCompanies" ng-style="t.IsDefault && {'font-weight':'bold'} || { 'color': '#999' }">
+                                <td>{{t.DisplayName}}</td>
+                                <td>{{t.ExternalId}}</td>
+                                <td><code>{{t.CompanyId}}</code></td>
+                                <td><small>{{t.Name}}</small></td>
+                                <td>
+                                    <span ng-if="t.IsDefault" class="badge" title="You cannot delete the default company">Default</span>
+                                    <umb-button ng-if="!t.IsDefault" action="vm.deleteCompany(t.CompanyId, t.DisplayName)" state="vm.deleteCompanyButtonState" disabled="vm.deleteCompanyButtonState === 'busy'" type="button" label="Delete" button-style="danger"></umb-button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p class="alert alert-danger" ng-show="vm.noCompanyAlert"><strong>No default Company has been configured.</strong>. Please create one and then add the CompanyID to GTS config in appSettings.json.</p>
+
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-header title="Create New Company (in default Tenant)"></umb-box-header>
+                <umb-box-content>
+                    <form autocomplete="off">
+                        <fieldset>
+                            <label class="control-label">External ID <span>*</span></label>
+                            <input type="text" placeholder="Your unique identifier for this company" ng-model="vm.company.externalId" maxlength="250" style="width:100%" required autocomplete="off">
+
+                            <label class="control-label">Name <span>*</span></label>
+                            <input type="text" placeholder="The display name for the company" ng-model="vm.company.displayName" style="width:100%" required autocomplete="off">
+
+                            <label class="control-label">Website URL</label>
+                            <input type="url" placeholder="The website URL for the company" ng-model="vm.company.websiteUri" style="width:100%" autocomplete="off">
+
+                            <label class="control-label">Logo URL</label>
+                            <input type="url" placeholder="The URL of the company logo" ng-model="vm.company.imageUri" style="width:100%" autocomplete="off">
+
+                            <label class="control-label">HQ Address</label>
+                            <input type="text" placeholder="The address of the company headquarters" ng-model="vm.company.headquartersAddress" style="width:100%" autocomplete="off">
+
+                            <umb-button action="vm.createCompany()" type="button" button-style="action" state="vm.createCompanyState" label="Create Company" disabled="vm.createCompanyState === 'busy' || vm.company.externalId == null || vm.company.externalId < 3 || !vm.company.displayName"></umb-button>
+                        </fieldset>
+                    </form>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-header title="Create New Tenant"></umb-box-header>
+                <umb-box-content>
+                    <form autocomplete="off">
+                        <fieldset>
+                            <label class="control-label">External ID <span>*</span></label>
+                            <input type="text" placeholder="Your unique identifier for this tenant" ng-model="vm.newTenant" maxlength="250" style="width:100%" required autocomplete="off">
+                            <umb-button action="vm.createTenant()" type="button" button-style="action" state="vm.createTenantState" label="Create Tenant" disabled="vm.createTenantState === 'busy' || vm.newTenant == null || vm.newTenant.length < 3"></umb-button>
+                        </fieldset>
+                    </form>
+                </umb-box-content>
+            </umb-box>
+
+
+            <umb-box>
+                <umb-box-header title="Delete all Vacancies"></umb-box-header>
+                <umb-box-content>
+                    <p>Vacancies are associated with a company. This will delete all vacancies across all companies, but will leave the companies. You may delete a company once it's associated vacancies have gone.</p>
+                    <p>
+                        <umb-button action="vm.deleteVacancies()" type="button" button-style="danger" state="vm.deleteVacanciesState" label="Delete All Vacancies" disabled="vm.deleteVacanciesState === 'busy'"></umb-button>
+                    </p>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-show="vm.alerts.length > 0" style="height:500px; overflow-y: scroll">
+                <umb-box-content>
+                    <h3>
+                        Update Log &nbsp;&nbsp;
+                        <umb-button action="vm.clearLog()" type="button" button-style="warning" state="init" label="Clear Logs" disabled="vm.isLoading"></umb-button>
+                    </h3>
+                    <div class="alert alert-{{a.alertType | lowercase}}" ng-repeat="a in vm.alerts">{{a.message}}</div>
+                </umb-box-content>
+            </umb-box>
+
+        </div>
+
+    </umb-editor-view>
+</div>

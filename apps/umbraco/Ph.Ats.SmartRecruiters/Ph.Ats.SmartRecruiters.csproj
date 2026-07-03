@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.Rest\Ph.Rest.csproj" />
+		<ProjectReference Include="..\Ph.SignalR\Ph.SignalR.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Umbraco.Cms" />
+	</ItemGroup>
+</Project>

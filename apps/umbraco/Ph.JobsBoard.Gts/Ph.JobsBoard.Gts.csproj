@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);1591;1573</NoWarn>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Umbraco.Cms" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.BasePackage\Ph.BasePackage.csproj" />
+		<ProjectReference Include="..\Ph.Examine.Searcher\Ph.Examine.Searcher.csproj" />
+		<ProjectReference Include="..\Ph.Gts.Api\Ph.Gts.Api.csproj" />
+		<ProjectReference Include="..\Ph.Import.Core\Ph.Import.Core.csproj" />
+		<ProjectReference Include="..\Ph.JobsBoard\Ph.JobsBoard.csproj" />
+		<ProjectReference Include="..\Ph.Modules\Ph.Modules.csproj" />
+	</ItemGroup>
+</Project>

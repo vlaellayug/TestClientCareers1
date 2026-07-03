@@ -1,0 +1,19 @@
+﻿{
+  "propertyEditors": [
+    {
+      "alias": "Ph.Mp4VideoUrl",
+      "name": "Mp4 Video URL",
+      "icon": "icon-movie",
+      "group": "Ph.Creative",
+      "editor": {
+        "view": "~/App_Plugins/Ph.Mp4VideoUrl/Ph.Mp4VideoUrlEditor.html",
+        "valueType": "STRING"
+      },
+      "prevalues": {
+      }
+    }
+  ],
+  "javascript": [
+    "~/App_Plugins/Ph.Mp4VideoUrl/Ph.Mp4VideoUrlController.js"
+  ]
+}

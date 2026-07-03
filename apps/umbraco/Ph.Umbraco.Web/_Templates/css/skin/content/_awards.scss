@@ -1,0 +1,25 @@
+/* Table of Contents
+==================================================
+
+    #Spacing
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#Spacing
+========================================================================== */
+
+.section-awards {
+    margin: $global-spacing-sm 0;
+    @include media-breakpoint-up(lg) {
+        margin: $global-spacing 0;
+    }
+    .card-award {
+      width: fit-content;
+      margin: 0 auto;
+    }
+    .swiper-wrapper {
+        align-items: center;
+    }
+}

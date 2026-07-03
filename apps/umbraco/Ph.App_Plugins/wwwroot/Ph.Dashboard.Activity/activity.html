@@ -1,0 +1,53 @@
+﻿<div id="ph-activity-dashboard" ng-controller="Ph.Activity.Controller as vm">
+    <umb-box>
+        <div class="row row-header">
+            <div class="span6">
+                <div class="umb-box-header-title">{{vm.heading}}</div>
+            </div>
+            <div class="span6">
+                <umb-toggle style="float:right" checked="vm.mode"
+                            on-click="vm.toggleMode()"
+                            show-labels="true"
+                            label-on="My activity"
+                            label-off="All activity"
+                            label-position="left"
+                            hide-icons="true">
+                </umb-toggle>
+            </div>
+        </div>
+    </umb-box>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Action</th>
+                <th>Page</th>
+                <th>Date</th>
+                <th>Info</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="l in vm.activity">
+                <td>
+                    <img ng-if="l.UserAvatar" src="/media/{{l.UserAvatar}}" width="20" height="20" alt="{{l.UserName}}" class="avatar" />
+                    <span ng-if="!l.UserAvatar" class="circle avatar"></span>
+                    <a href="mailto:{{l.UserEmail}}" target="_blank" title="{{l.UserEmail}}">{{l.UserName}}</a>
+                </td>
+                <td title="{{l.LogHeader}}">{{l.Action}}</td>
+                <td><a href="/umbraco/#/content/content/edit/{{l.NodeId}}" title="Edit">{{l.NodeName}}</a></td>
+                <td title="{{l.Datestamp}}">{{l.Datestamp | date:'medium'}}</td>
+                <td><small>{{l.LogComment}}</small></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <umb-box>
+        <umb-box-content>
+            <small>
+                <strong>Info:</strong> This panel shows recent CMS activity (latest first). You can toggle between viewing all activity or just your own (using the toggle in the top right).
+            </small>
+        </umb-box-content>
+    </umb-box>
+
+</div>

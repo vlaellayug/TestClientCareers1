@@ -1,0 +1,72 @@
+﻿<div class="welcome-dashboard" ng-controller="Ph.Welcome.Controller as vm">
+
+    <h3 class="heading-happydance">Welcome to your Careers Site <a href="https://www.happydance.love/" target="_blank"><img src="https://brandassets.happydance.website/logos/happydance-full-logo.svg" alt="Happydance - Careers Site Platform" class="logo" /></a></h3>
+
+    <div ng-show="vm.data.Display">
+
+        <div class="alert" ng-class="vm.data.AlertClass">
+            Umbraco <strong>{{vm.data.UmbracoVersion}}</strong> (<em>{{vm.data.DebugVersion}}</em>). Connected to DB <strong>{{ vm.data.DbName }}</strong> on <strong>{{ vm.data.DbServer }}</strong> with '<strong>{{ vm.data.DbUser }}</strong>' user. Environment: <strong>{{vm.data.HostingEnvironment}}</strong>.
+        </div>
+
+        <div ng-repeat="message in vm.data.Messages">
+            <div class="alert" ng-class="message.CssClass">
+                {{ message.Message }}
+            </div>
+        </div>
+
+        <div ng-show="!vm.data.Display">
+            <div ng-repeat="message in vm.data.Messages">
+                <div class="alert" ng-class="message.CssClass">
+                    {{ message.Message }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div ng-repeat="alert in vm.api.Welcome.Alerts">
+        <div class="alert alert-info">
+            {{ alert.Title }}
+            &nbsp;&nbsp;<a ng-if="alert.Link" href="{{alert.Link}}" target="_blank">Learn More</a>
+        </div>
+    </div>
+
+    <umb-box>
+        <umb-box-content>
+            <div ng-bind-html="vm.api.Welcome.WelcomeText | safe_html"></div>
+        </umb-box-content>
+    </umb-box>
+
+    <h3 ng-show="vm.api.Posts.length > 0">Happydance Resources</h3>
+
+    <div ng-repeat="post in vm.api.Posts">
+        <umb-box>
+            <umb-box-content>
+                <div class="media">
+                    <a class="pull-left" href="{{post.Url}}" target="_blank">
+                        <img ng-src="{{vm.imageUrl(post.ImageUrl)}}" width="230" height="128" alt="" />
+                    </a>
+                    <div class="media-body">
+                        <h4 class="media-heading"><a href="{{post.Url}}" target="_blank" title="Find out more">{{post.Title}}</a></h4>
+                        <div class="media">
+                            <p>
+                                {{post.Content}} &nbsp;<a href="{{post.Url}}" target="_blank">Learn more</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </umb-box-content>
+        </umb-box>
+    </div>
+
+    <hr />
+
+    <div class="row">
+        <div class="span6">
+            <p>&copy; Happydance - <a href="https://www.happydance.love/" target="_blank" title="Happydance website">www.happydance.love</a></p>
+        </div>
+        <div class="span6">
+            <p class="pull-right"><a href="https://support.happydance.love/" target="_blank" title="Report an issue or get help"><i class="icon icon-help-alt"></i> Support Desk</a> | <a href="https://status.happydance.love/" target="_blank" title="Platform status"><i class="icon icon-info"></i> Status Page</a></p>
+        </div>
+    </div>
+
+</div>

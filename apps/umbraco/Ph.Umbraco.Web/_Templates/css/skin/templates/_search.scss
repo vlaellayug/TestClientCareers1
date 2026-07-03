@@ -1,0 +1,38 @@
+/* Table of Contents
+==================================================
+
+    #search-results
+
+   ==================================================
+*/
+
+#site-search {
+	margin-bottom: 2rem;
+}
+
+.search-results {
+
+	li {
+		margin-bottom: 2rem;
+		padding-bottom: 2rem;
+		border-bottom: 1px solid $light;
+
+		&:last-child {
+			margin-bottom: 0;
+			border-bottom: 0;
+		}
+
+	}
+
+	p:last-child {
+		margin-bottom: 0;
+	}
+
+}
+
+.url {
+	margin-bottom: 1rem;
+    &:last-child {
+        margin-bottom: 0;
+    }
+}

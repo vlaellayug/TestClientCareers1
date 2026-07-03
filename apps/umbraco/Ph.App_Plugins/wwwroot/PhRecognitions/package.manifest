@@ -1,0 +1,8 @@
+{
+  "javascript": [
+    "~/App_Plugins/PhRecognitions/BackOffice/Scripts/Ph.Recognitions.Controller.js",
+    "~/App_Plugins/PhRecognitions/BackOffice/Scripts/Ph.Recognitions.Edit.Controller.js",
+    "~/App_Plugins/PhRecognitions/BackOffice/Scripts/Ph.Recognitions.Docs.Controller.js",
+    "~/App_Plugins/PhRecognitions/BackOffice/Scripts/Ph.Recognitions.Resources.js"
+  ]
+}

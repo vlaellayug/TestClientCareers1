@@ -1,0 +1,39 @@
+﻿@inherits UmbracoViewPage<StandardContentModelBase>
+@{
+    Layout = "__Master.cshtml";
+}
+
+<a class="visually-hidden-focusable" href="#content">@Umbraco.Dictionary("Skip To Content")</a>
+
+<header class="header @Html.If(Model.IsSqueezePage, "header-simple")" id="header">
+    <div class="container">
+        <div class="row align-items-center justify-content-between">
+            <div class="col-9 col-lg-auto">
+            </div>
+        </div>
+    </div>
+</header>
+
+<main id="content">
+
+    
+    @RenderBody()
+
+</main>
+
+<footer class="footer">
+    
+</footer>
+
+
+@section HeadExtra {
+    @RenderSection("HeadExtra", false)
+}
+
+@section ExtraScripts {
+    @RenderSection("ExtraScripts", false)
+}
+
+@section ScriptsFooter {
+    @RenderSection("ScriptsFooter", false)
+}

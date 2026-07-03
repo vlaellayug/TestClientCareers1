@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<rewrite>
+	<rules>
+		<!-- ======================  BLOCK RULES  ====================== -->
+
+		<!-- Universal traversal / dot-encoding -->
+		<rule name="Block traversal/double-encoding" stopProcessing="true">
+			<match url="(\.\./|%2e%2e/|%2e%2e\\|\.{2}\\|%2e%2e%5c|%255c|%252e)" ignoreCase="true" />
+			<action type="AbortRequest" />
+		</rule>
+
+		<!-- Block .php, phpMyAdmin, xmlrpc, wp-json, etc. -->
+		<rule name="Block common WP/PHP probes" stopProcessing="true">
+			<match url="^((wp-admin|wp-includes|wp-content|wp-login\.php|xmlrpc\.php|wp-json|phpmyadmin|pma|phpinfo\.php)(/|$))|(.+\.php($|[/?]))" ignoreCase="true" />
+			<action type="CustomResponse" statusCode="404" statusReason="Not Found" />
+		</rule>
+
+		<!-- Block other noisy scanners & secrets -->
+		<rule name="Block env/git/composer/server-status and friends" stopProcessing="true">
+			<match url="^(?:\.env(?:$|/)|composer\.(?:json|lock)(?:$|/)|server-status(?:$|/)|readme\.html?$|license\.txt$|setup\.php$|install\.php$|upgrade\.php$|cfide/|muieblackcat/|cgi-bin/)" ignoreCase="true" />
+			<action type="CustomResponse" statusCode="403" statusReason="Forbidden" />
+		</rule>
+
+		<!-- Block Drupal/Joomla & generic CMS fingerprints -->
+		<rule name="Block other CMS paths" stopProcessing="true">
+			<match url="^(?:sites/default/files|misc/drupal|user/login|administrator/?|media/system/js|templates/|includes/)" ignoreCase="true" />
+			<action type="CustomResponse" statusCode="404" statusReason="Not Found" />
+		</rule>
+
+		<!-- Don’t block legitimate .well-known paths (Android/ACME) -->
+		<rule name="Allow .well-known/assetlinks.json" enabled="true" stopProcessing="true">
+			<match url="^\.well-known/assetlinks\.json$" ignoreCase="true" />
+			<action type="None" />
+		</rule>
+		<rule name="Allow .well-known/acme-challenge" enabled="true" stopProcessing="true">
+			<match url="^\.well-known/acme-challenge/.*$" ignoreCase="true" />
+			<action type="None" />
+		</rule>
+
+		<!-- ======================  OTHER RULES ====================== -->
+		
+	</rules>
+</rewrite>

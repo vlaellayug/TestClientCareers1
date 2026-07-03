@@ -1,0 +1,13 @@
+<Project Sdk="MSTest.Sdk/4.2.2">
+	<PropertyGroup>
+		<LangVersion>latest</LangVersion>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Moq" PrivateAssets="all" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.BasePackage\Ph.BasePackage.csproj" />
+		<ProjectReference Include="..\Ph.JobAlerts\Ph.JobAlerts.csproj" />
+	</ItemGroup>
+</Project>

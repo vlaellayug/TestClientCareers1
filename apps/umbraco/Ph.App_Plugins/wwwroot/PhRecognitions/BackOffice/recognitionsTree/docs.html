@@ -1,0 +1,116 @@
+﻿<div ng-controller="Ph.Recognitions.Docs.Controller as vm" class="ph-vacancies">
+
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+        
+        <div class="umb-pane">
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon icon-help-alt"></span> Help</h1>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-content>
+                    <h3>CORS</h3>
+                    <p>
+                        Before calling the API from javascript, we need to add the frontend domains that will use these APIs in <code>appsettings.json</code>
+                    </p>
+<pre><code>"PhCreative"{
+    "Recognitions": {
+        "CorsAllowedDomains": [ "https://add.domain.here" ]
+    }
+}</code></pre>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-content>
+                    <h3>Create Recognition</h3>
+                    <div>
+                        <strong>Endpoint:</strong>
+                        <p><code>POST  /RecognitionsApi/Create</code></p>
+                    </div>
+                    <div>
+                        <strong>Authorization:</strong>
+                        <p>Add a request header <code>X-Api-Key</code> with the value from <code>appsettings.json</code></p>
+<pre><code>"PhCreative"{
+    "Recognitions": {
+        "Api-Key": "Get the API key here"
+    }
+}</code></pre>
+                    </div>
+                    <div>
+                        <strong>Request Body:</strong>
+<pre><code>{   
+    "name": "string (255 char limit)",
+    "pillar": "string (255 char limit)",
+    "message": "string (4000 char limit)",
+    "position": "string (255 char limit)",
+    "recipientsName": "string (255 char limit)",
+    "recipientsEmail": "string (255 char limit)"
+}</code></pre>
+                    </div>
+
+                    <div>
+                        <strong>Response:</strong>
+<pre><code>{
+    "id": int,
+    "createdAt": "datetime",
+    "name": "string",
+    "position": "string",
+    "recipientsName": "string",
+    "recipientsEmail": "string",
+    "pillar": "string",
+    "message": "string"    
+}</code></pre>
+                    </div>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-content>
+                    <h3>Get Visible and Approved Recognitions</h3>
+                    <div>
+                        <strong>Description:</strong>
+                        <p>Gets all <strong>visible</strong> and <strong>approved</strong> recognitions</p>
+                        <p>The <code>visible</code> field is used to indicate whether the recognition should be displayed to the API. While the <code>approved</code> field is a flag that shows whether the recognition has been approved by an admin.</p>
+                        <p>These fields are used, for example, when there are many approved recognitions, but only a few items need to be visible to the API.</p>
+                    </div>
+                    <div>
+                        <strong>Authorization:</strong>
+                        <p>Add a request header <code>X-Api-Key</code> with the value from <code>appsettings.json</code></p>
+<pre><code>"PhCreative"{
+    "Recognitions": {
+        "Api-Key": "Get the API key here"
+    }
+}</code></pre>
+                    </div>
+                    <div>
+                        <strong>Endpoint:</strong>
+                        <p><code>GET  /RecognitionsApi/Get</code></p>
+                    </div>
+                    <div>
+                        <strong>Response:</strong>
+<pre><code>[
+    {
+        "id": int,
+        "createdAt": "string",
+        "name": "string",
+        "position": "string",
+        "recipientsName": "string",
+        "recipientsEmail": "string",
+        "pillar": "string",
+        "message": "string",
+        "visible": bool,
+        "approved": bool
+    },
+]</code></pre>
+                    </div>
+                </umb-box-content>
+            </umb-box>
+
+        </div>
+
+    </umb-editor-view>
+</div>

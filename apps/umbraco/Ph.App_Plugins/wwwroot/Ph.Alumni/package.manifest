@@ -1,0 +1,40 @@
+{
+    "name": "Ph.Alumni",
+    "version": "0.2.0",
+    "allowPackageTelemetry": false,
+    "css": [
+        "~/App_Plugins/Ph.Alumni/styles/alumni-section.css"
+    ],
+    "javascript": [
+        "~/App_Plugins/Ph.Alumni/services/alumni.resource.js",
+        "~/App_Plugins/Ph.Alumni/services/alumni-access-request.resource.js",
+        "~/App_Plugins/Ph.Alumni/dashboards/alumni-list.controller.js",
+        "~/App_Plugins/Ph.Alumni/dashboards/alumni-edit.controller.js",
+        "~/App_Plugins/Ph.Alumni/dashboards/access-requests-list.controller.js"
+    ],
+    "dashboards": [
+        {
+            "alias": "alumniList",
+            "view": "/App_Plugins/Ph.Alumni/dashboards/alumni-list.html",
+            "sections": ["alumni"],
+            "weight": 0
+        }
+    ],
+    "javascriptRoutes": [
+        {
+            "name": "alumni-list",
+            "path": "alumni/alumniMembers/list",
+            "view": "/App_Plugins/Ph.Alumni/dashboards/alumni-list.html"
+        },
+        {
+            "name": "alumni-edit",
+            "path": "alumni/alumniMembers/edit/:key",
+            "view": "/App_Plugins/Ph.Alumni/dashboards/alumni-edit.html"
+        },
+        {
+            "name": "alumni-access-requests-list",
+            "path": "alumni/alumniAccessRequests/list",
+            "view": "/App_Plugins/Ph.Alumni/dashboards/access-requests-list.html"
+        }
+    ]
+}

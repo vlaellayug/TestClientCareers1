@@ -1,0 +1,17 @@
+<Project Sdk="MSTest.Sdk/4.2.2">
+	<PropertyGroup>
+		<LangVersion>latest</LangVersion>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Moq" PrivateAssets="all" />
+		<PackageReference Include="Umbraco.Cms" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.Azure.Search\Ph.Azure.Search.csproj" />
+		<ProjectReference Include="..\Ph.Import.Core\Ph.Import.Core.csproj" />
+		<ProjectReference Include="..\Ph.Jobs.Contracts\Ph.Jobs.Contracts.csproj" />
+		<ProjectReference Include="..\Ph.JobsBoard\Ph.JobsBoard.csproj" />
+		<ProjectReference Include="..\Ph.JobsBoard.Azure\Ph.JobsBoard.Azure.csproj" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,54 @@
+﻿<div ng-controller="Ph.Config.Create.Controller as vm">
+
+    <form name="recognitionForm" val-form-manager>
+        <umb-editor-view>
+            <umb-editor-header name="'Create Setting'" name-locked="true" hide-alias="true" hide-description="true" hide-icon="true">
+            </umb-editor-header>
+
+            <umb-editor-container class="form-horizontal">
+                <umb-box>
+                    <umb-box-header title="New {{vm.environment}} Setting"></umb-box-header>
+
+                    <umb-box-content>
+
+                        <umb-property ng-if="!vm.isLoading" property="property" ng-repeat="property in vm.properties">
+                            <umb-property-editor model="property"></umb-property-editor>
+                        </umb-property>
+
+                        <hr />
+
+                        <p ng-show="vm.environment">
+                            <strong>Note:</strong> This setting will only be valid when the site is running in the <strong>{{vm.environment}}</strong> environment.
+                        </p>
+
+                        <p ng-show="!vm.environment">
+                            <strong>Note:</strong> This setting will be available across <em>all</em> environments unless overridden by another key with the same name in a specific environment.
+                        </p>
+
+                        <p>
+                            Separate nested paths in the key using a <code>:</code> symbol eg. <pre>PhCreative<strong>:</strong>AzureSearch<strong>:</strong>QueryApiKey</pre>
+                        </p>
+
+                        <umb-load-indicator ng-if="vm.isLoading"></umb-load-indicator>
+
+                    </umb-box-content>
+                </umb-box>
+            </umb-editor-container>
+
+            <umb-editor-footer>
+
+                <umb-editor-footer-content-right>
+                    <umb-button action="vm.close()" type="button" button-style="link" shortcut="esc" label="Cancel">
+                    </umb-button>
+
+                    <umb-button action="vm.save(model)" type="button" button-style="success" label="Save">
+                    </umb-button>
+
+                </umb-editor-footer-content-right>
+
+            </umb-editor-footer>
+
+        </umb-editor-view>
+    </form>
+    
+</div>

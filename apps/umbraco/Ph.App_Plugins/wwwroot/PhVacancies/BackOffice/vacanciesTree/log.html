@@ -1,0 +1,25 @@
+﻿<div ng-controller="Ph.Log.Controller as vm" class="ph-vacancies">
+
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+
+        <div class="umb-pane">
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon icon-server-alt"></span> Import Log <small>{{vm.config.searchName}}</small></h1>
+                    <p class="muted">Here you can view a log of the last import of vacancies from <strong>{{vm.config.atsName}}</strong> (to view historical logs expand the tree on left).</p>
+                    <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-content>
+                    <h3>Import Log</h3>
+                    <div class="alert alert-{{a.alertType | lowercase}}" ng-repeat="a in vm.log">{{a.message}}</div>
+                </umb-box-content>
+            </umb-box>
+
+        </div>
+
+    </umb-editor-view>
+</div>

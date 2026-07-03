@@ -1,0 +1,7 @@
+﻿<div ng-controller="Ph.LatLng.Controller">
+    <div>
+        <input type="text" name="ph-lat" class="umb-textstring textstring" ng-blur="valueChanged()" ng-change="valueChanged()" ng-model="lat" placeholder="Latitude" ng-style="!latValid && {'color': 'red'}" maxlength="16">
+        &nbsp;&nbsp;
+        <input type="text" name="ph-lng" class="umb-textstring textstring" ng-blur="valueChanged()" ng-change="valueChanged()" ng-model="lng" placeholder="Longitude" ng-style="!lngValid && {'color': 'red'}" maxlength="16">
+    </div>
+</div>

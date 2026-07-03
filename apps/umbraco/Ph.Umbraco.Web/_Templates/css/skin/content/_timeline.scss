@@ -1,0 +1,31 @@
+/* Table of Contents
+==================================================
+
+    #Spacing
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#Spacing
+========================================================================== */
+
+.section-timeline {
+   margin: $global-spacing-sm 0;
+   @include media-breakpoint-up(lg) {
+      margin: $global-spacing 0;
+   }
+   .swiper-timeline {
+      padding-left: 24px;
+      padding-right: 24px;
+   }
+   .swiper-button-next {
+      right: 0;
+   }
+   .swiper-button-prev {
+      left: 0;
+   }
+   .swiper-slide {
+      height: auto;
+   }
+}

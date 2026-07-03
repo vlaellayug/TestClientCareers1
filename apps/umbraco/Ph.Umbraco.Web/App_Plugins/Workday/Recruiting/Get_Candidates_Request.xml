@@ -1,0 +1,20 @@
+﻿<?xml version='1.0' encoding='UTF-8'?>
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+	<env:Body>
+		<bsvc:Get_Candidates_Request xmlns:bsvc="urn:com.workday/bsvc">
+			<bsvc:Request_References bsvc:Skip_Non_Existing_Instances="false">
+				<bsvc:Candidate_Reference>
+					<bsvc:ID bsvc:type="WID">{{Candidate_ID}}</bsvc:ID>
+				</bsvc:Candidate_Reference>
+			</bsvc:Request_References>
+			<bsvc:Response_Filter>
+				<bsvc:Page>{{Page}}</bsvc:Page>
+				<bsvc:Count>{{Count}}</bsvc:Count>
+			</bsvc:Response_Filter>
+			<bsvc:Response_Group>
+				<bsvc:Include_Reference>false</bsvc:Include_Reference>
+				<bsvc:Exclude_All_Attachments>true</bsvc:Exclude_All_Attachments>
+			</bsvc:Response_Group>
+		</bsvc:Get_Candidates_Request>
+	</env:Body>
+</env:Envelope>

@@ -1,0 +1,526 @@
+/* ============================================================
+   Alumni back-office Section — shared styles
+   Loaded once via package.manifest; scoped to .ph-alumni-section
+   to avoid leaking onto other dashboards.
+   ============================================================ */
+
+.ph-alumni-section {
+    padding: 24px 28px;
+    color: #1b264f;
+    background: #f3f3f5;
+    /* Fill the tree-routed editor container (which Umbraco gives us a
+       positioned ancestor for) and scroll inside it, rather than letting
+       overflow push the whole back-office chrome offscreen. height: 100%
+       alone fails when an ancestor lacks an explicit height — absolute
+       positioning sidesteps that and works in every tree view. */
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* ---- Header --------------------------------------------------- */
+
+.ph-alumni-section__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.ph-alumni-section__title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 600;
+    color: #1b264f;
+}
+
+.ph-alumni-section__subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #5e5e5f;
+}
+
+.ph-alumni-section__meta {
+    color: #5e5e5f;
+    font-size: 12px;
+}
+
+.ph-alumni-section__back {
+    background: none;
+    border: none;
+    color: #1b6ec2;
+    padding: 0;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.ph-alumni-section__back:hover { text-decoration: underline; }
+
+/* ---- Toolbar (search + actions) ------------------------------ */
+
+.ph-alumni-toolbar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: #ffffff;
+    padding: 12px 16px;
+    border-radius: 6px;
+    border: 1px solid #e6e6e8;
+    margin-bottom: 12px;
+}
+
+.ph-alumni-toolbar__search {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 12px;
+    border: 1px solid #d8d7d9;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.ph-alumni-toolbar__search:focus {
+    outline: none;
+    border-color: #1b6ec2;
+    box-shadow: 0 0 0 2px rgba(27, 110, 194, 0.15);
+}
+
+/* ---- Card container ------------------------------------------ */
+
+.ph-alumni-card {
+    background: #ffffff;
+    border: 1px solid #e6e6e8;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.ph-alumni-card + .ph-alumni-card { margin-top: 16px; }
+
+.ph-alumni-card__body { padding: 20px 24px; }
+
+.ph-alumni-card__header {
+    padding: 14px 20px;
+    border-bottom: 1px solid #ececee;
+    font-weight: 500;
+    color: #1b264f;
+    background: #fafafa;
+}
+
+/* ---- Table ---------------------------------------------------- */
+
+.ph-alumni-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.ph-alumni-table th {
+    text-align: left;
+    padding: 12px 16px;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6c6c6e;
+    border-bottom: 1px solid #ececee;
+    background: #fafafa;
+}
+
+.ph-alumni-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f4f4f5;
+    vertical-align: middle;
+}
+
+.ph-alumni-table tbody tr {
+    cursor: pointer;
+    transition: background-color 0.1s;
+}
+
+.ph-alumni-table tbody tr:hover { background: #f8f9fb; }
+
+.ph-alumni-table tbody tr:last-child td { border-bottom: none; }
+
+.ph-alumni-table__cell--muted { color: #8e8e90; font-size: 12px; }
+
+.ph-alumni-table__email { font-weight: 500; }
+
+.ph-alumni-table__actions { text-align: right; white-space: nowrap; }
+
+.ph-alumni-table__th--sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.ph-alumni-table__th--sortable:hover { color: #1b264f; }
+
+.ph-alumni-table__sort {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 11px;
+    color: #1b6ec2;
+}
+
+.ph-alumni-table__no-match {
+    padding: 40px 16px !important;
+    text-align: center;
+    color: #6c6c6e;
+    font-style: italic;
+}
+
+/* ---- Status badge -------------------------------------------- */
+
+.ph-alumni-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.ph-alumni-badge--active        { background: #e3f5e9; color: #1f7a3a; }
+.ph-alumni-badge--pending       { background: #fff3d6; color: #946800; }
+.ph-alumni-badge--awaiting      { background: #e0edff; color: #1b4f9c; }
+.ph-alumni-badge--locked        { background: #fde7eb; color: #c2185b; }
+.ph-alumni-badge--disabled      { background: #ececee; color: #6c6c6e; }
+
+/* ---- Buttons (lean overrides; falls back to Umbraco .btn) ---- */
+
+.ph-alumni-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.1s, border-color 0.1s;
+    background: #ffffff;
+    color: #1b264f;
+    border-color: #d8d7d9;
+}
+
+.ph-alumni-btn:hover:not(:disabled) { background: #f5f5f6; }
+
+.ph-alumni-btn--primary {
+    background: #1b6ec2;
+    color: #ffffff;
+    border-color: #1b6ec2;
+}
+
+.ph-alumni-btn--primary:hover:not(:disabled) { background: #155ba1; border-color: #155ba1; }
+
+.ph-alumni-btn--success {
+    background: #2f9e54;
+    color: #ffffff;
+    border-color: #2f9e54;
+}
+
+.ph-alumni-btn--success:hover:not(:disabled) { background: #267d43; border-color: #267d43; }
+
+.ph-alumni-btn--danger {
+    background: #ffffff;
+    color: #c2185b;
+    border-color: #f1c0d2;
+}
+
+.ph-alumni-btn--danger:hover:not(:disabled) { background: #fde7eb; border-color: #c2185b; }
+
+.ph-alumni-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.ph-alumni-btn--sm { padding: 4px 10px; font-size: 12px; }
+
+/* ---- Tag picker (chips) -------------------------------------- */
+
+.ph-alumni-tagpicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.ph-alumni-tag {
+    background: #f3f3f4;
+    border: 1px solid #d8d8d9;
+    color: #2c2c2e;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.2;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.ph-alumni-tag:hover {
+    border-color: #b6b6b8;
+}
+
+.ph-alumni-tag--selected {
+    background: #1b3a7a;
+    border-color: #1b3a7a;
+    color: #ffffff;
+}
+
+.ph-alumni-tag--selected:hover {
+    background: #15306a;
+    border-color: #15306a;
+}
+
+/* ---- Empty + loading states ---------------------------------- */
+
+.ph-alumni-empty {
+    padding: 60px 24px;
+    text-align: center;
+    color: #6c6c6e;
+}
+
+.ph-alumni-empty__icon {
+    font-size: 36px;
+    color: #c4c4c6;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.ph-alumni-empty__message {
+    font-size: 14px;
+    margin: 0;
+}
+
+.ph-alumni-loading {
+    padding: 40px 24px;
+    text-align: center;
+    color: #6c6c6e;
+    font-size: 13px;
+}
+
+/* ---- Pager --------------------------------------------------- */
+
+.ph-alumni-pager {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    border-top: 1px solid #ececee;
+    background: #fafafa;
+    flex-wrap: wrap;
+}
+
+.ph-alumni-pager__page-input {
+    width: 60px;
+    padding: 4px 8px;
+    border: 1px solid #d8d7d9;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.ph-alumni-pager__label { color: #6c6c6e; font-size: 13px; }
+
+/* ---- Access request card (queue view) ------------------------ */
+
+.ph-alumni-request {
+    padding: 18px 20px;
+    border-bottom: 1px solid #f4f4f5;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: start;
+}
+
+.ph-alumni-request:last-child { border-bottom: none; }
+
+.ph-alumni-request__header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.ph-alumni-request__name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1b264f;
+}
+
+.ph-alumni-request__email {
+    color: #5e5e5f;
+    font-size: 13px;
+}
+
+.ph-alumni-request__meta {
+    color: #8e8e90;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.ph-alumni-request__field { margin-top: 8px; font-size: 13px; }
+
+.ph-alumni-request__field-label {
+    color: #6c6c6e;
+    font-weight: 500;
+    margin-right: 6px;
+}
+
+.ph-alumni-request__reason {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #fafafa;
+    border-left: 3px solid #1b6ec2;
+    border-radius: 0 4px 4px 0;
+    font-size: 13px;
+    color: #1b264f;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.ph-alumni-request__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 120px;
+}
+
+/* ---- Editor form --------------------------------------------- */
+
+.ph-alumni-form { display: grid; gap: 20px; }
+
+.ph-alumni-fieldset {
+    background: #ffffff;
+    border: 1px solid #e6e6e8;
+    border-radius: 6px;
+    padding: 0;
+    margin: 0;
+}
+
+.ph-alumni-fieldset__legend {
+    padding: 14px 20px;
+    border-bottom: 1px solid #ececee;
+    font-weight: 500;
+    color: #1b264f;
+    background: #fafafa;
+    border-radius: 6px 6px 0 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ph-alumni-fieldset__body { padding: 20px 24px; display: grid; gap: 14px; }
+
+.ph-alumni-field { display: grid; gap: 4px; }
+
+.ph-alumni-field__label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1b264f;
+}
+
+.ph-alumni-field__help {
+    font-size: 12px;
+    color: #6c6c6e;
+}
+
+.ph-alumni-field__readonly { display: flex; flex-direction: column; gap: 6px; }
+.ph-alumni-field__hint     { margin: 0; font-size: 12px; color: #6c6c6e; }
+
+.ph-alumni-field__input,
+.ph-alumni-field__select,
+.ph-alumni-field__textarea {
+    padding: 8px 12px;
+    border: 1px solid #d8d7d9;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1b264f;
+    background: #ffffff;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.ph-alumni-field__input:focus,
+.ph-alumni-field__select:focus,
+.ph-alumni-field__textarea:focus {
+    outline: none;
+    border-color: #1b6ec2;
+    box-shadow: 0 0 0 2px rgba(27, 110, 194, 0.15);
+}
+
+.ph-alumni-field__input:disabled {
+    background: #f3f3f5;
+    color: #6c6c6e;
+    cursor: not-allowed;
+}
+
+.ph-alumni-field__textarea { resize: vertical; min-height: 100px; }
+
+.ph-alumni-field__row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+@media (max-width: 720px) {
+    .ph-alumni-field__row { grid-template-columns: 1fr; }
+    .ph-alumni-request { grid-template-columns: 1fr; }
+    .ph-alumni-request__actions { flex-direction: row; }
+}
+
+/* Editor (alumni-edit) — sits inside umb-editor-view, so Umbraco's native
+   header / scrolling container / footer chrome handles layout. We only add
+   light padding + the sub-header (email + ID + status badge) below the
+   editor's name field. */
+.ph-alumni-editor__body {
+    padding: 16px 24px 24px;
+}
+
+.ph-alumni-editor__subhead {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #5e5e5f;
+}
+
+.ph-alumni-editor__email { font-weight: 500; color: #1b264f; }
+.ph-alumni-editor__id    { color: #8e8e90; }
+
+.ph-alumni-audit {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 10px 20px;
+    font-size: 14px;
+    color: #1b264f;
+}
+
+.ph-alumni-audit dt { color: #6c6c6e; font-weight: 500; }
+.ph-alumni-audit dd { margin: 0; }
+
+/* ---- Access-request detail flyout ---------------------------- */
+
+/* The flyout reuses .ph-alumni-audit for its key/value rows, but the
+   flyout is roomier than an inline page, so bump everything one step. */
+.ph-alumni-overlay .ph-alumni-audit {
+    font-size: 15px;
+    gap: 12px 24px;
+}
+
+.ph-alumni-overlay .ph-alumni-audit dt { font-size: 13px; }
+
+.ph-alumni-overlay__reason {
+    margin: 0;
+    padding: 14px 16px;
+    background: #fafafa;
+    border-left: 3px solid #1b6ec2;
+    border-radius: 0 4px 4px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #1b264f;
+    white-space: pre-wrap;
+    word-break: break-word;
+}

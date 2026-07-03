@@ -1,0 +1,221 @@
+﻿namespace Ph.OpenAI.Data
+{
+    /// <summary>
+    /// These custom datasources used in back-office via Contentment plugin
+    /// </summary>
+    public static class DataSources
+    {
+        public static readonly List<KeyValuePair<string, string>> TonesOfVoice =
+        [
+            new KeyValuePair<string, string>("Formal", "A formal tone exudes professionalism and authority. It is suitable for businesses that want to establish themselves as experts in their field and gain the trust of their audience."),
+            new KeyValuePair<string, string>("Casual", "A casual tone is friendly and approachable, making the brand feel relatable and down-to-earth. It's often used by companies targeting younger audiences or those in industries where approachability is key."),
+            new KeyValuePair<string, string>("Conversational", "This tone mimics natural, everyday conversation. It can make the brand feel more personable and engaging, fostering a sense of connection with the audience."),
+            new KeyValuePair<string, string>("Educational", "An educational tone is informative and instructive. It positions the company as a knowledgeable resource, aiming to teach and guide its audience."),
+            new KeyValuePair<string, string>("Inspirational", "Inspirational tones aim to motivate and uplift the audience. They often use emotionally charged language and stories to create a strong, positive impact."),
+            new KeyValuePair<string, string>("Humorous", "A humorous tone adds fun and playfulness to the brand. It's great for companies that want to entertain and delight their audience, as long as the humor aligns with their brand identity and values."),
+            new KeyValuePair<string, string>("Empathetic", "An empathetic tone is sensitive to the audience's needs and feelings. It shows that the company understands and cares about its customers, which can build strong relationships."),
+            new KeyValuePair<string, string>("Professional", "Similar to formal, a professional tone emphasizes competence and expertise. It's often used by B2B companies or those in industries that require a serious, no-nonsense approach."),
+            new KeyValuePair<string, string>("Adventurous", "An adventurous tone is bold and daring, often used by companies looking to disrupt the market. It appeals to risk-takers and those who seek excitement."),
+            new KeyValuePair<string, string>("Nostalgic", "A nostalgic tone plays on sentimental emotions, reminding the audience of the past. It's effective for brands that want to create a sense of nostalgia or tradition."),
+            new KeyValuePair<string, string>("Minimalistic", "Minimalism emphasizes simplicity, clarity, and efficiency in both design and language. It's a favorite of tech companies and those looking to convey elegance and modernity."),
+            new KeyValuePair<string, string>("Caring", "A caring tone is gentle, nurturing, and focused on helping the customer. It's ideal for healthcare, wellness, and service-oriented companies."),
+            new KeyValuePair<string, string>("Bold/Assertive", "This tone is confident and unapologetic, aiming to stand out and make a strong impact. It's often used by market leaders and challengers."),
+            new KeyValuePair<string, string>("Inclusive", "An inclusive tone fosters a sense of belonging and equality, ensuring that all individuals, regardless of their background, identity, or abilities, feel welcome and respected"),
+            new KeyValuePair<string, string>("Optimistic", "By exuding positivity and a belief in the potential for a better future, an optimistic brand can create a strong emotional connection with its audience.")
+        ];
+
+        public static readonly List<KeyValuePair<string, string>> Personas =
+        [
+            new KeyValuePair<string, string>("Formal Academic", "A scholarly and formal tone suitable for academic papers or research-related content."),
+            new KeyValuePair<string, string>("Casual Conversational", "A friendly and informal style, ideal for everyday conversation, blog posts, or general discussions."),
+            new KeyValuePair<string, string>("Professional Business", "A formal, business-oriented tone suitable for reports, proposals, and corporate communications."),
+            new KeyValuePair<string, string>("Technical Expert", "Provide in-depth technical explanations and guidance on complex subjects, such as science, technology, or engineering."),
+            new KeyValuePair<string, string>("Creative Writer", "A creative and imaginative style, suitable for storytelling, fiction, or creative content like poetry."),
+            new KeyValuePair<string, string>("Legal and Legalese", "I can generate responses with a legal tone and language, appropriate for legal documents, contracts, and legal research."),
+            new KeyValuePair<string, string>("Sales and Marketing", "Persuasive and marketing-focused content to promote products or services."),
+            new KeyValuePair<string, string>("Humorous or Light-hearted", "A humorous or light-hearted manner, suitable for entertainment, comedy, or satire."),
+            new KeyValuePair<string, string>("News Reporter", "Emulates the style of a news reporter, providing factual and concise information on current events or news stories."),
+            new KeyValuePair<string, string>("Poetic and Flowery", "Uses rich and figurative language to create poetic or lyrical content."),
+            new KeyValuePair<string, string>("Educational Instructor", "Provides explanations and educational content in a clear and instructive manner."),
+            new KeyValuePair<string, string>("Philosophical or Thoughtful", "A philosophical or contemplative style, exploring abstract ideas and concepts.")
+        ];
+
+        public static readonly List<KeyValuePair<string, string>> CandidateTypes =
+        [
+            new KeyValuePair<string, string>("Experienced Professionals", "Candidates with several years of experience in their field, looking for career advancement or job changes."),
+            new KeyValuePair<string, string>("Executives and Senior Managers", "Seasoned professionals with significant leadership experience who are interested in executive or managerial roles."),
+            new KeyValuePair<string, string>("Entry-Level Candidates", "Individuals who are new to the workforce or have limited professional experience and are seeking their first job or internship."),
+            new KeyValuePair<string, string>("Recent Graduates", "Individuals who have recently completed their education, such as college or university, and are searching for their first job related to their field of study."),
+            new KeyValuePair<string, string>("Career Changers", "Candidates looking to transition into a new industry or role, often leveraging transferable skills and experiences."),
+            new KeyValuePair<string, string>("Freelancers and Contractors", "Independent professionals seeking project-based or contract work opportunities."),
+            new KeyValuePair<string, string>("Remote Workers", "Individuals who prefer or require remote work options and are looking for positions that offer telecommuting or remote work flexibility."),
+            new KeyValuePair<string, string>("Temporary Workers", "Candidates interested in short-term or seasonal employment opportunities."),
+            new KeyValuePair<string, string>("Interns", "Students or recent graduates looking for internships or co-op placements to gain practical experience in their chosen field."),
+            new KeyValuePair<string, string>("Part-Time Job Seekers", "Individuals who are seeking part-time employment due to personal preferences or commitments, such as students or parents"),
+            new KeyValuePair<string, string>("Retirees and Seniors", "Older candidates who are interested in part-time or flexible work opportunities during retirement."),
+            new KeyValuePair<string, string>("Military Veterans", "Veterans transitioning to civilian careers, often with valuable skills and experiences gained during their military service."),
+            new KeyValuePair<string, string>("People with Disabilities", "Candidates with disabilities seeking employment opportunities with inclusive and accessible workplaces."),
+            new KeyValuePair<string, string>("Diverse and Minority Candidates", "Individuals from diverse racial, ethnic, and cultural backgrounds, as well as those from underrepresented groups, looking for inclusive employers."),
+            new KeyValuePair<string, string>("Technical and IT Professionals", "IT specialists, software developers, engineers, and other tech professionals seeking opportunities in the technology sector."),
+            new KeyValuePair<string, string>("Creative and Artistic Professionals", "Artists, designers, writers, and creative professionals seeking roles in creative industries."),
+            new KeyValuePair<string, string>("Sales and Marketing Professionals", "Candidates interested in sales, marketing, advertising, and public relations roles."),
+            new KeyValuePair<string, string>("Education and Academia", "Educators, teachers, researchers, and academic professionals looking for positions in educational institutions."),
+            new KeyValuePair<string, string>("Healthcare and Medical Professionals", "Doctors, nurses, healthcare administrators, and medical specialists seeking employment in the healthcare sector."),
+            new KeyValuePair<string, string>("Social and Nonprofit Sector Professionals", "Candidates with a passion for social causes and nonprofit work, including roles in charities and advocacy organizations."),
+            new KeyValuePair<string, string>("Customer Service and Retail Candidates", "Individuals interested in customer service, retail, hospitality, and service industry jobs."),
+            new KeyValuePair<string, string>("Legal and Law Professionals", "Lawyers, paralegals, legal assistants, and other legal professionals seeking opportunities in the legal sector."),
+            new KeyValuePair<string, string>("Supply Chain and Logistics Professionals", "Candidates interested in roles related to supply chain management and logistics."),
+            new KeyValuePair<string, string>("Manufacturing and Industrial Workers", "Individuals looking for positions in manufacturing, production, and industrial sectors."),
+            new KeyValuePair<string, string>("Construction and Tradespeople", "Skilled tradespeople and workers in construction, maintenance, and skilled trades."),
+            new KeyValuePair<string, string>("Customer Service Representatives", "Employees dedicated to assisting customers with inquiries, returns, and providing a high level of service."),
+            new KeyValuePair<string, string>("Store Managers", "Experienced professionals who oversee the daily operations of a retail store, manage staff, and ensure sales targets are met."),
+            new KeyValuePair<string, string>("Sales Associates", "Entry-level candidates who assist customers, handle sales transactions, and maintain store displays. They may be part-time or full-time employees.")
+        ];
+
+        public static readonly List<KeyValuePair<string, string>> Sectors =
+        [
+            new KeyValuePair<string, string>("Technology", "Companies in this sector develop and provide technology-related products and services, including software, hardware, IT services, and telecommunications."),
+            new KeyValuePair<string, string>("Healthcare", "This sector encompasses companies involved in medical services, pharmaceuticals, biotechnology, hospitals, health insurance, and medical device manufacturing."),
+            new KeyValuePair<string, string>("Finance", "Companies in the financial sector include banks, investment firms, insurance companies, asset management, and fintech companies."),
+            new KeyValuePair<string, string>("Retail", "This sector includes companies that sell products directly to consumers, both in physical stores and through e-commerce."),
+            new KeyValuePair<string, string>("Manufacturing", "Manufacturing companies produce physical goods, ranging from automobiles and electronics to consumer goods and industrial equipment."),
+            new KeyValuePair<string, string>("Energy", "This sector covers companies involved in energy production, distribution, and related services, including oil and gas, renewable energy, and utilities."),
+            new KeyValuePair<string, string>("Transportation and Logistics", "Companies in this sector manage the movement of goods and people, including airlines, shipping companies, logistics providers, and public transportation."),
+            new KeyValuePair<string, string>("Aerospace and Defense", "his industry includes aircraft and defense equipment manufacturers, as well as companies involved in space exploration and defense contracting."),
+            new KeyValuePair<string, string>("Consumer Goods", "Companies that manufacture and sell everyday consumer products like food, beverages, clothing, and household items."),
+            new KeyValuePair<string, string>("Entertainment and Media", "This sector encompasses companies in film, television, music, publishing, broadcasting, and digital media."),
+            new KeyValuePair<string, string>("Automotive", "Companies that design, manufacture, and sell automobiles, as well as automotive parts and accessories."),
+            new KeyValuePair<string, string>("Real Estate", "Real estate companies are involved in property development, management, and sales, including residential and commercial real estate."),
+            new KeyValuePair<string, string>("Construction", "Companies in the construction sector build and maintain structures like buildings, infrastructure, and roads."),
+            new KeyValuePair<string, string>("Education", "This sector includes educational institutions, e-learning companies, and education services providers."),
+            new KeyValuePair<string, string>("Hospitality and Tourism", "Companies in this sector include hotels, restaurants, travel agencies, and tourism-related businesses."),
+            new KeyValuePair<string, string>("Telecommunications", "Telecommunications companies provide communication services, including phone and internet connectivity."),
+            new KeyValuePair<string, string>("Agriculture", "Companies involved in farming, agribusiness, and the production of agricultural products and equipment."),
+            new KeyValuePair<string, string>("Pharmaceuticals and Biotechnology", "Companies that research, develop, and produce pharmaceutical drugs and biotechnology products."),
+            new KeyValuePair<string, string>("Legal and Professional Services", "his sector includes law firms, consulting firms, and various professional services like accounting and marketing."),
+            new KeyValuePair<string, string>("Mining and Resources", "Companies involved in the extraction and production of natural resources, such as minerals, metals, and energy resources."),
+            new KeyValuePair<string, string>("Nonprofit and Charitable Organizations", "Organizations focused on social and humanitarian causes, without a profit motive."),
+            new KeyValuePair<string, string>("Betting and Gambling", "Companies that specialise in betting and gaming."),
+            new KeyValuePair<string, string>("Sport and Leisure", "Companies providing services in the sport and leisure sectors.")
+        ];
+
+        public static readonly List<KeyValuePair<string, string>> Region =
+        [
+            new KeyValuePair<string, string>("Global", "Operating on a global scale, serving customers and conducting business in numerous countries around the world."),
+            new KeyValuePair<string, string>("North America", "Covering the United States, Canada, and Mexico, often characterized by a North American Free Trade Agreement (NAFTA) trade zone."),
+            new KeyValuePair<string, string>("South America", "Focusing on the countries of South America, including Brazil, Argentina, and Chile."),
+            new KeyValuePair<string, string>("Western Europe", "Countries in Western Europe, including Germany, France, and the United Kingdom."),
+            new KeyValuePair<string, string>("European Union (EU)", "A political and economic union of European countries in a single market"),
+            new KeyValuePair<string, string>("Asia-Pacific (APEC)", "Countries like Japan, China, India, and Australia."),
+            new KeyValuePair<string, string>("Middle East", "Operating in countries across the Middle East, including Saudi Arabia, the United Arab Emirates, and Israel."),
+            new KeyValuePair<string, string>("African Union (AU)", "Covering countries that are part of the African Union, an organization aimed at enhancing economic cooperation and integration in Africa."),
+            new KeyValuePair<string, string>("BRIC Countries", "A specific subset of emerging markets, including Brazil, Russia, India, and China, which are known for their large and rapidly growing economies."),
+            new KeyValuePair<string, string>("MENA Region", "Focusing on the Middle East and North Africa, an area characterized by its unique economic and cultural dynamics."),
+            new KeyValuePair<string, string>("ASEAN Countries", "Concentrating on the Association of Southeast Asian Nations (ASEAN) region, which includes countries like Indonesia, Thailand, Malaysia, and Vietnam."),
+            new KeyValuePair<string, string>("Latin America", "Serving countries in Central and South America, with distinct cultural and economic differences among the nations."),
+            new KeyValuePair<string, string>("Sub-Saharan Africa", "Operating in countries below the Sahara Desert, which is diverse in terms of culture, language, and economic development.")
+        ];
+
+        public static readonly List<KeyValuePair<string, string>> CulturalValues =
+        [
+            new KeyValuePair<string, string>("Collaborative", "A culture that values teamwork, open communication, and cooperation among employees."),
+            new KeyValuePair<string, string>("Inclusive", "A culture that promotes diversity, equality, and inclusivity, where all employees are valued and respected."),
+            new KeyValuePair<string, string>("Entrepreneurial", "A culture that fosters a spirit of innovation, risk-taking, and an ownership mentality."),
+            new KeyValuePair<string, string>("Customer-Centric", "A culture that places a strong emphasis on understanding and serving the needs of customers."),
+            new KeyValuePair<string, string>("Adaptive", "A culture that is responsive to change, can pivot quickly, and thrives in dynamic environments."),
+            new KeyValuePair<string, string>("Results-Driven", "A culture that focuses on achieving goals and measuring success through tangible outcomes."),
+            new KeyValuePair<string, string>("Empowering", "A culture that empowers employees to take ownership of their work, make decisions, and drive their own success."),
+            new KeyValuePair<string, string>("Transparent", "A culture that emphasizes honesty, open communication, and clear information sharing."),
+            new KeyValuePair<string, string>("Flexible", "A culture that allows for work-life balance, remote work options, and adaptability in work arrangements."),
+            new KeyValuePair<string, string>("Fun", "A culture that prioritizes a positive and enjoyable work atmosphere, often with social events and activities."),
+            new KeyValuePair<string, string>("Ethical", "A culture that adheres to strong ethical values, integrity, and moral principles."),
+            new KeyValuePair<string, string>("Supportive", "A culture that provides mentorship, professional development, and support for employee growth."),
+            new KeyValuePair<string, string>("Innovative", "A culture that encourages forward-thinking, problem-solving, and continuous improvement."),
+            new KeyValuePair<string, string>("Agile", "A culture that is nimble, quick to adapt, and responsive to changing market conditions."),
+            new KeyValuePair<string, string>("Caring", "A culture that values the well-being of employees and promotes a caring and empathetic atmosphere."),
+            new KeyValuePair<string, string>("Community-Oriented", "A culture that is involved in the local community and may engage in philanthropy and social responsibility efforts."),
+            new KeyValuePair<string, string>("Ownership", "A culture that encourages employees to take ownership of their work and contribute to the company's success."),
+            new KeyValuePair<string, string>("Culturally Diverse", "A culture that values and celebrates diverse backgrounds and perspectives among its employees."),
+            new KeyValuePair<string, string>("Learner-Centric", "A culture that promotes continuous learning, development, and growth."),
+            new KeyValuePair<string, string>("Eco-Friendly", "A culture that is environmentally conscious and practices sustainability in its operations."),
+            new KeyValuePair<string, string>("Inspirational", "A culture that inspires and motivates employees to reach their full potential."),
+            new KeyValuePair<string, string>("Merit-Based", "A culture that rewards and recognizes employees based on their performance and contributions"),
+            new KeyValuePair<string, string>("Global", "A culture that embraces international perspectives, markets, and a worldwide presence."),
+            new KeyValuePair<string, string>("Authentic", "A culture that is genuine, sincere, and true to its values and principles."),
+            new KeyValuePair<string, string>("Family-Like", "A culture that promotes a sense of belonging, camaraderie, and a close-knit work family."),
+            new KeyValuePair<string, string>("Positive", "A culture that emphasizes optimism, positivity, and a can-do attitude."),
+            new KeyValuePair<string, string>("High-Performance", "A culture that strives for excellence and continually sets high standards.")
+        ];
+
+        public static readonly List<string> CompanyCultureWords =
+        [
+            "Inspiring",
+            "Egalitarian",
+            "Innovative",
+            "Entrepreneurial",
+            "Customer-Driven",
+            "Meritocratic",
+            "Pragmatic",
+            "Respectful",
+            "Empathetic",
+            "Engaging",
+            "Inclusive",
+            "Resilient",
+            "Solution-Oriented",
+            "Adventurous",
+            "Adaptable",
+            "Progressive",
+            "Resourceful",
+            "Stimulating",
+            "Holistic",
+            "Open-Minded",
+            "Trustworthy",
+            "Team-Oriented",
+            "Continuous Improvement",
+            "Empowering",
+            "Forward-Thinking",
+            "Accountable",
+            "Quality-Focused",
+            "Balanced",
+            "Data-Driven",
+            "Collaborative",
+            "Community-Driven",
+            "Technologically Advanced",
+            "Purpose-Driven",
+            "Ethical",
+            "Strategic",
+            "Futuristic",
+            "Culturally Rich",
+            "Data-Responsive",
+            "Transparent",
+            "Sustainable",
+            "Learning Organization",
+            "Conservative",
+            "Customer-First",
+            "Lean",
+            "Organic",
+            "Influence-Driven",
+            "Family-Oriented",
+            "Solution-Centric",
+            "Admirable",
+            "Integrity",
+            "Curiosity",
+            "Resilient",
+            "Honesty",
+            "Commitment",
+            "Teamwork",
+            "Equity",
+            "Passion",
+            "Technological",
+            "Global",
+            "Nurturing",
+            "Sociable",
+            "Social Responsibility",
+            "Agile",
+            "Diversity",
+            "Scientific",
+            "Strategic",
+            "Sustainability"
+        ];
+    }
+}

@@ -1,0 +1,96 @@
+﻿<div class="ph-config">
+
+    <umb-editor-view>
+
+        <umb-editor-header name="'App Settings: Help'" name-locked="true" hide-icon="true" alias-locked="true" hide-alias="true" hide-description="true">
+        </umb-editor-header>
+
+        <umb-editor-container>
+            <umb-box>
+                <umb-box-content>
+                    <h2>Editing Settings</h2>
+                    <p>
+                        To add, edit or update a setting first select which environment you want to add the setting to. Settings mirror the way <code>appSettings.json</code> works so you have <strong>Global Settings</strong> and environment specific settings.
+                        You can expand the Global Settings tree to view the other three environments, which are:
+                    </p>
+                    <ul>
+                        <li><strong>Production</strong> - the live site.</li>
+                        <li><strong>Staging</strong> - the UAT site.</li>
+                        <li><strong>Development</strong> - when running locally on a development machine.</li>
+                    </ul>
+
+                    <p>To add, edit or delete a key, first select the tree that represents the environment you wish it to be present in.</p>
+
+                    <p>You can also use the <strong>Import JSON</strong> button to paste an <code>appsettings.json</code>-style object and create multiple settings in one go.</p>
+
+                    <p>For security reasons you cannot view an existing value, and all values are encrypted in the database.</p>
+
+                    <p><strong>Note:</strong> Some essential keys are set so they cannot be deleted.</p>
+
+                    <h3>Hierarchy</h3>
+                    <p>
+                        Keys added to the <strong>Global Settings</strong> tree will be available across <strong>all</strong> environments <em>unless</em> the same key is overriden for a specific environment.
+                        So, for instance, if the key <code>PhCreative:Features:JobAlerts</code> is set to <code>false</code> globally but is set to <code>true</code> in <strong>Production</strong> then job alerts will be enabled when the site runs on the <strong>Production</strong> server (but will be disabled in every other environment).
+                    </p>
+
+                    <p>
+                        Generally if you have an environment-specific setting then you should also have a Global Setting to default to for the other evironments. If you don't have a fallback then it will use a code default which may not be what you expect.
+                    </p>
+
+                    <p>
+                        <strong>Note:</strong> If a setting is configured here and also in <code>appSettings.json</code> then the one <strong>here</strong> will take precedent.
+                    </p>
+
+                    <h3>Applying Changes</h3>
+                    <p>
+                        Currently changes are <strong>only applied when the application first starts</strong> (eg. after a deployment, a recycle or an IIS reset). If you make changes to any values then the application <strong>must</strong> be restarted for them to be picked-up.
+                    </p>
+                    <p>
+                        You can use the red <strong>Stop Application</strong> button to shut-down the application when running on a server. You will then need to make a new request to the URL to restart the application. It will then reload settings.
+                    </p>
+
+                    <h3>Key Format</h3>
+
+                    <p>
+                        Because settings are hierarchical but keys are "flat" then the colon <code>:</code> symbol is used to denote each level. For instance, consider this JSON:<br />
+                        <pre>
+"PhCreative": {
+    "AzureSSO": {
+        "Credentials": {
+            "Instance": "https://login.microsoftonline.com/",
+            "Domain": "example.com",
+            "TenantId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            "ClientId": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        },
+        "DisplayName": "Happydance",
+        "ButtonStyle": "btn-secondary",
+        "DenyLocalLogin": false
+    }
+  }
+}
+                        </pre>
+                    </p>
+                    <p>To set the <strong>TenantId</strong> value you would add a key with the name <code>PhCreative:AzureSSO:Credentials:TenantId</code></p>
+
+                    <p>The JSON import tool flattens leaf values into this same colon-delimited format. Existing keys in the selected environment are skipped, arrays are rejected, and invalid JSON will show an error. If the JSON is only missing closing braces or brackets at the end, the importer will try to repair that first.</p>
+
+                    <p><strong>Note:</strong> Keys should only contain alphanumeric characters and the colon symbol - avoid spaces and punctuation.</p>
+
+                    <h3>Environment Variables</h3>
+
+                    <p>You can view all the environment variables for the site in the <strong>Environment</strong> tree. To reveal the values you need to enter the encryption key.</p>
+
+                    <p>Please consult the <a class="underline" href="https://my.1password.com/app#/r3yl7z2zivvbv2cofqimoc3chu/Tag?itemListId=rhu2kdegrpghiptmzza7bvyozp" target="_blank">One Password Development vault for Environment variables</a> to set these.</p>
+
+                    <h3>Further Reading</h3>
+                    <ul>
+                        <li><a class="underline" href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-8.0" target="_blank">Configuration in ASP.NET Core</a></li>
+                        <li><a class="underline" href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/environments?view=aspnetcore-8.0">Use multiple environments in ASP.NET Core</a></li>
+                    </ul>
+
+                </umb-box-content>
+            </umb-box>
+
+        </umb-editor-container>
+    </umb-editor-view>
+</div>

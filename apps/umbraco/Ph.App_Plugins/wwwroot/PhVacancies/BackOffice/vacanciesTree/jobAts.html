@@ -1,0 +1,48 @@
+﻿<div ng-controller="Ph.AtsJob.Controller as vm" class="ph-vacancies">
+
+    <umb-editor-view footer="true" header="false" style="top:-70px">
+
+        <umb-editor-container>
+            <umb-box>
+                <umb-box-header title="ATS API JSON"></umb-box-header>
+                <umb-box-content>
+                    <h4>{{vm.config.DataSourceName}} Job <code>{{vm.id}}</code></h4>
+
+                    <div class="ph-vacancies-json-header">
+                        <div class="ph-vacancies-json-toolbar">
+                            <button type="button" class="btn btn-link btn-small" ng-click="vm.expandAll()">
+                                <umb-icon icon="icon-navigation-right"></umb-icon> Expand All
+                            </button>
+                            <button type="button" class="btn btn-link btn-small" ng-click="vm.collapseAll()">
+                                <umb-icon icon="icon-navigation-down"></umb-icon> Collapse All
+                            </button>
+                            <button type="button" class="btn btn-link btn-small" ng-click="vm.copyToClipboard()">
+                                <umb-icon icon="icon-documents"></umb-icon> Copy JSON
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ph-vacancies-json">
+                        <ph-json-tree data="vm.job" initial-depth="2" control="vm.treeControl"></ph-json-tree>
+                    </div>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+        </umb-editor-container>
+        <umb-editor-footer>
+
+            <umb-editor-footer-content-right>
+                <umb-button type="button"
+                            button-style="link"
+                            label-key="general_close"
+                            shortcut="esc"
+                            action="model.close()">
+                </umb-button>
+            </umb-editor-footer-content-right>
+
+        </umb-editor-footer>
+
+    </umb-editor-view>
+</div>

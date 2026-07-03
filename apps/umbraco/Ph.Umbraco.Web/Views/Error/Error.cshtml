@@ -1,0 +1,221 @@
+@model Ph.Modules.ErrorHandling.ErrorModel
+<!doctype html>
+<html lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow" />
+    <title>@Model.PageTitle | @Model.SiteName</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page-bg: #f5f5f7;
+            --panel-bg: #ffffff;
+            --text: #121826;
+            --muted: #5f6675;
+            --border: #d8dce5;
+            --accent: #263fa3;
+            --accent-hover: #1d317f;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--page-bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            line-height: 1.55;
+        }
+
+        a {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+
+        a:hover,
+        a:focus {
+            color: var(--accent-hover);
+        }
+
+        .visually-hidden-focusable {
+            position: absolute;
+            left: 1rem;
+            top: 1rem;
+            z-index: 10;
+            padding: .75rem 1rem;
+            border-radius: 4px;
+            background: var(--panel-bg);
+            color: var(--accent);
+            transform: translateY(-150%);
+        }
+
+        .visually-hidden-focusable:focus {
+            transform: translateY(0);
+        }
+
+        .header-simple {
+            width: 100%;
+            padding: 2rem clamp(1rem, 4vw, 3rem) 0;
+        }
+
+        .header-simple h1 {
+            max-width: 960px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: clamp(1rem, 2vw, 1.125rem);
+            font-weight: 700;
+            letter-spacing: 0;
+            text-align:center;
+        }
+
+        main {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            width: 100%;
+            padding: clamp(1.5rem, 5vw, 4rem) 1rem;
+        }
+
+        .container {
+            width: min(100%, 760px);
+        }
+
+        .main-col {
+            padding: clamp(1.5rem, 5vw, 3rem);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--panel-bg);
+            box-shadow: 0 18px 45px rgba(18, 24, 38, .08);
+        }
+
+        .page-header {
+            margin: 0 0 1rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.05;
+            letter-spacing: 0;
+        }
+
+        .cms-content h2 {
+            margin: 0 0 1rem;
+            font-size: clamp(1.15rem, 3vw, 1.45rem);
+            line-height: 1.35;
+        }
+
+        .cms-content p {
+            margin: 0 0 1rem;
+            color: var(--muted);
+        }
+
+        .cms-content strong {
+            color: var(--text);
+        }
+
+        .cms-content ul {
+            margin: 1rem 0 0;
+            padding-left: 1.25rem;
+            color: var(--muted);
+        }
+
+        .cms-content li + li {
+            margin-top: .35rem;
+        }
+
+        .cms-content hr {
+            margin: 1.75rem 0 1rem;
+            border: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .cms-content pre {
+            overflow-x: auto;
+            margin: .5rem 0 0;
+            padding: .75rem;
+            border-radius: 4px;
+            background: #f0f2f6;
+            color: #394052;
+            font-family: Consolas, Monaco, monospace;
+            font-size: .875rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .footer {
+            padding: 0 1rem 1.5rem;
+            color: var(--muted);
+            font-size: .875rem;
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+    <header class="header header-simple">
+        <h1>Server Error - @Model.SiteName</h1>
+    </header>
+    <main id="content" class="align-self-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8 main-col">
+
+                    <div class="header-content">
+                        <h1 class="page-header">@Model.Heading</h1>
+                    </div>
+
+                    <div class="cms-content">
+                        @if (Model.NotFound)
+                        {
+                            <p>
+                                <strong>Sorry, the resource you requested could not be found on @Model.SiteName.</strong>
+                            </p>
+                            <p>
+                                You may return to the <a href="/">Home Page</a>.
+                            </p>
+                        }
+                        else
+                        {
+                            <h2>
+                                We're very sorry, but there is a problem displaying the page you requested on <strong>@Model.SiteName.</strong>.
+                            </h2>
+                            <p>
+                                <strong>Please try again in a few minutes or try a different page.</strong>
+                            </p>
+                            <ul>
+                                <li>You may also try <a href="./">reloading this page</a>, or</li>
+                                <li>Returning to the <a href="/">home page</a>.</li>
+                            </ul>
+                            <hr />
+                            <p>
+                                <pre>@DateTime.Now.ToString("O")</pre>
+                                <pre style="white-space:pre-wrap">@Model.ErrorUrl</pre>
+                            </p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer pt-0 mt-5">
+        <div class="footer-bottom mt-0 pb-0">
+            <div class="text-center">
+                <p class="m-0">&copy; @Model.OrganisationName @DateTime.Today.Year - All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
+

@@ -1,0 +1,18 @@
+﻿<div ng-controller="Ph.Mp4VideoUrlController">
+
+    <div class="text-input">
+        <input name="videoUrl" type="url" ng-model="model.value"  ng-change="urlBlur()" ng-model-options="{ debounce: 500 }" class="umb-property-editor umb-textstring" placeholder="Paste in Mp4 video URL" maxlength="300" />
+    </div>
+
+    <p style="margin-top:10px" ng-show="valid && model.value">
+        <video id="videoplayer" width="300" height="169" muted playsinline controls preload="metadata">
+            <source src="{{videoUrl}}" type="video/mp4">
+        </video>
+    </p>
+    <p style="margin-top:10px" class="text-error" ng-show="!valid && model.value">
+        <small>
+            Not a recognised Mp4 video URL
+            <span ng-if="additionalErrorMessage"> ({{additionalErrorMessage}})</span>
+        </small>
+    </p>
+</div>

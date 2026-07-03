@@ -1,0 +1,96 @@
+﻿<div ng-controller="Ph.Config.List.Controller as vm" class="ph-config">
+
+    <umb-editor-view>
+
+        <umb-editor-header name="'App Settings: Configuration'" name-locked="true" hide-icon="true" alias-locked="true" hide-alias="true" hide-description="true">
+        </umb-editor-header>
+
+        <umb-editor-container>
+
+            <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+            <umb-box>
+                <umb-box-content>
+                    <h3><span class="color-indigo icon icon-settings"></span> Edit {{vm.environment}} App Settings</h3>
+
+                    <p class="muted">
+                        This dashboard allows you to add, edit and delete the {{vm.environment}} application settings.
+                    </p>
+
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-show="!vm.isLoading">
+                <umb-box-content>
+
+                    <div class="control-group" style="margin-bottom:10px">
+                        <input type="search"
+                               ng-model="vm.filter"
+                               placeholder="Filter by key…"
+                               style="width:100%;max-width:400px"
+                               aria-label="Filter settings by key" />
+                        <small ng-if="vm.filter" class="muted" style="margin-left:8px">
+                            Showing {{(vm.settings | filter:{ Id: vm.filter }).length}} of {{vm.settings.length}}
+                            <a href ng-click="vm.filter = ''" style="margin-left:6px">clear</a>
+                        </small>
+                    </div>
+
+                    <table class="table">
+                        <colgroup>
+                            <col style="width:50%" />
+                            <col style="width:25%" />
+                            <col style="width:25%" />
+                        </colgroup>
+                        <tr>
+                            <th>Key</th>
+                            <th>Updated</th>
+                            <th></th>
+                        </tr>
+                        <tr ng-repeat="s in vm.settings | filter:{ Id: vm.filter }">
+                            <th>
+                                <span class="ph-config-key" ng-init="parts = s.Id.split(':')" title="{{s.Id}}">
+                                    <span ng-repeat="part in parts track by $index"
+                                          ng-class="{ 'ph-config-key__segment': $index < parts.length - 1, 'ph-config-key__segment--leaf': $index === parts.length - 1 }">{{part}}<span ng-if="!$last" class="ph-config-key__sep">:</span></span>
+                                </span>
+                                <small ng-if="s.ValueType === 'File'" class="muted">
+                                    <br />File: {{s.FileName}} ({{s.ContentLength | number}} bytes)
+                                </small>
+                            </th>
+                            <td>
+                                <span title="{{s.Updated}}">{{s.Updated | date : 'medium'}}</span>
+                            </td>
+                            <td style="text-align:right">
+                                <umb-button action="vm.edit(s.Id, s.Env)" type="button" button-style="primary" label="Edit"></umb-button>
+                                <umb-button action="vm.copy(s.Id, s.Env)" type="button" button-style="info" label="Copy" title="Copy this setting to another environment"></umb-button>
+                                <umb-button disabled="!s.Deletable" action="vm.delete(s.Id, s.Env)" type="button" button-style="danger" label="Delete"></umb-button>
+                            </td>
+                        </tr>
+                    </table>
+
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-show="vm.isOffline">
+                <umb-box-content>
+                    <p class="alert alert-danger">The site is now being taken offline. You will need to <strong>manually</strong> restart it by sending a new request to the URL. If running locally you will need to restart IIS Express from Visual Studio instead.</p>
+                </umb-box-content>
+            </umb-box>
+
+        </umb-editor-container>
+
+        <umb-editor-footer>
+
+            <umb-editor-footer-content-left>
+                <umb-button button-style="danger" action="vm.stopApplication()" icon="icon-scull" label="Stop Application" title="Stops application so settings can be applied on restart"></umb-button>
+            </umb-editor-footer-content-left>
+
+            <umb-editor-footer-content-right>
+                <umb-button button-style="primary" action="vm.importJson()" title="Import multiple {{vm.environment}} config settings from JSON" label="Import JSON"></umb-button>
+                <umb-button button-style="primary" action="vm.createFile()" title="Upload a small encrypted file setting" label="Upload File"></umb-button>
+                <umb-button button-style="success" action="vm.create()" title="Add new {{vm.environment}} config setting" label="Add New Setting"></umb-button>
+            </umb-editor-footer-content-right>
+
+        </umb-editor-footer>
+
+    </umb-editor-view>
+</div>

@@ -1,0 +1,11 @@
+﻿<?xml version='1.0' encoding='UTF-8'?>
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+	<env:Body>
+		<bsvc:Get_Questionnaires_Request xmlns:bsvc="urn:com.workday/bsvc">
+			<bsvc:Response_Filter>
+				<bsvc:Page>{{Page}}</bsvc:Page>
+				<bsvc:Count>{{Count}}</bsvc:Count>
+			</bsvc:Response_Filter>
+		</bsvc:Get_Questionnaires_Request>
+	</env:Body>
+</env:Envelope>

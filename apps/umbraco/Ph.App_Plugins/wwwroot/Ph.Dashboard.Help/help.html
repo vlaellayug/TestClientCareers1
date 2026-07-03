@@ -1,0 +1,127 @@
+﻿<div class="welcome-dashboard" ng-controller="Ph.Help.Controller as vm">
+
+    <umb-box>
+        <umb-box-content>
+            <h3 class="heading-happydance">Help and Tips <img src="https://brandassets.happydance.website/logos/happydance-full-logo.svg" alt="Happydance - Careers Site Platform" class="logo" /></h3>
+            <p>
+                Hi, <strong>{{vm.currentUser.name}}</strong>! On your left you will see the <strong>Content</strong> menu that contains all the pages in your site.
+                You can expand the tree to see more pages by left-clicking the arrow to the left of each page.
+            </p>
+            <p>
+                The area you are looking at now is the place where you will usually edit your content
+                once you have selected it. This area is contextual, so your options may vary depending on the type of page you are editing.
+            </p>
+            <p>
+                You can select a page to edit by left-clicking it. Clicking the <code>&hellip;</code> next to an item triggers the contextual menu for that item. Alternatively, right-click a
+                page to see more options, such as creating new pages, sorting pages or deleting existing pages.
+            </p>
+            <hr />
+
+            <p><strong>🎞️ Video:</strong> <a href="https://www.youtube.com/watch?v=O1_CAIJJhVM&list=PLgX62vUaGZsFGdGif5aLVhTh5lGi8zC4b" title="Watch on YouTube" target="_blank">Layout of the Happydance Backoffice</a>.</p>
+        </umb-box-content>
+    </umb-box>
+
+    <umb-box>
+        <umb-box-content>
+
+            <h4>Editing Pages</h4>
+
+            <ul class="bullet-list" style="margin-bottom:20px">
+                <li>
+                    When editing a page you can click <span class="btn btn-success">
+                        <localize key="buttons_saveAndPublish">Save and publish</localize>
+                    </span> to save your changes and publish them so they are live and visible.
+                </li>
+                <li>
+                    You can also preview any changes you have made (without actually publishing) by clicking the <span class="btn">
+                        <localize key="buttons_showPage">Save &amp; preview</localize>
+                    </span> button.
+                </li>
+                <li>To rename a page click the page name at the top of your page and enter your new name</li>
+                <li>
+                    To unpublish a page (stop it being live) you can click the arrow <span class="btn btn-success">
+                        <span class="caret"></span>
+                    </span> to the right of the <strong>Save and publish</strong> button and select <strong>Unpublish</strong>.
+                </li>
+                <li>
+                    Further advanced options can be access by clicking the <span class="btn">
+                        <localize key="general_actions">Actions</localize> <span class="caret"></span>
+                    </span> button at the top-right of the page
+                </li>
+                <li>
+                    <strong>Tip:</strong> If you are copying content from Word or another source that has formatting you can paste the copied content as plain-text (without formatting) using <code>CTRL + SHIFT + V</code> (Windows) or <code>Command + Shift + V</code> (Mac)
+                </li>
+                <li>
+                    <p><strong>Further help:</strong> More tips on using the Rich Text Editor can be found in the <a href="https://docs.umbraco.com/umbraco-cms/v/10.latest-lts/tutorials/editors-manual/working-with-content" target="_blank">online manual</a>.</p>
+                </li>
+            </ul>
+            <p>
+                <strong>Note:</strong> If you accidently delete a page or file it will be sent to the <strong>
+                    <i class="icon icon-trash"></i> Recycle Bin
+                </strong>. You can recover files from the bin by right-clicking and select <strong>Restore</strong> to put them back in the main tree.
+            </p>
+
+            <hr />
+
+            <p><strong>🎞️ Video:</strong> <a href="https://www.youtube.com/watch?v=qKXQNGfh264&list=PLgX62vUaGZsFGdGif5aLVhTh5lGi8zC4b" title="Watch on YouTube" target="_blank">Updating content in Happydance</a>.</p>
+
+        </umb-box-content>
+    </umb-box>
+
+    <umb-box>
+        <umb-box-content>
+            <h4>Managing Media</h4>
+            <p>
+                To manage your media (images, files etc) please select the <strong>Media</strong> section in the top bar.
+                You can then drag files to the section below to upload them.<br />
+            </p>
+            <p>
+                <strong>Tip:</strong> always categorise your media files in folders and check the AI generated descriptions are suitable (this will be used as the <strong>alt-text</strong> and is <a href="https://webaim.org/techniques/alttext/" target="_blank">important for accessibility</a> and SEO).
+            </p>
+            <p>
+                You can also manage the crops for your images - the online documentation <a href="https://docs.umbraco.com/umbraco-cms/v/10.latest-lts/tutorials/editors-manual/media-management/cropping-images" target="_blank">Cropping Images</a> explains more.
+            </p>
+        </umb-box-content>
+    </umb-box>
+
+    <umb-box>
+        <umb-box-content>
+            <h4>Searching &amp; Acitivity</h4>
+            <p>
+                You can select the search icon in the top-right to search your content (or use <code>CTRL + SPACE</code>).
+            </p>
+            <p>
+                You can also find an activity log of the latest edits and changes in the <strong>Activity</strong> tab at the top of this page.
+            </p>
+        </umb-box-content>
+    </umb-box>
+
+    <umb-box>
+        <umb-box-content>
+            <h4>Your Details</h4>
+            <p>
+                You can edit your details or change your password by clicking your user avatar in the top right of the screen (next to the search). Shortcut <code>CTRL + SHIFT + U</code>
+            </p>
+        </umb-box-content>
+    </umb-box>
+
+    <umb-box ng-if="vm.hasSectionAccess('vacanciesSection')">
+        <umb-box-content>
+            <h4>Vacancies</h4>
+            <p>
+                You can view all the vacancies that have been imported from your ATS in the <a href="/umbraco/#/vacanciesSection/vacanciesTree/intro?mculture=en-US">Vacancies section</a>. You can also run a manual import if necessary.
+            </p>
+        </umb-box-content>
+    </umb-box>
+
+    <umb-box>
+        <umb-box-content>
+            <h4>Further Help <img src="https://brandassets.happydance.website/logos/happydance-full-logo.svg" alt="Happydance - Careers Site Platform" style="height: 20px" /></h4>
+            <p>An <a href="https://docs.umbraco.com/umbraco-cms/v/10.latest-lts/tutorials/editors-manual/" target="_blank">online manual</a> is available that contains further help on all these aspects and more.</p>
+            <p>
+                You can contact your Customer Success Manager at <strong>Happydance</strong> or get support from our dedicated <a href="https://support.happydance.love/" target="_blank" rel="noopener" title="Happydance support desk">Support Desk Team</a> if you require more help.
+            </p>
+        </umb-box-content>
+    </umb-box>
+
+</div>

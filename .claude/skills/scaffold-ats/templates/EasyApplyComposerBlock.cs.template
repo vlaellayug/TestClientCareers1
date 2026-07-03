@@ -1,0 +1,17 @@
+// Insert these lines into the existing {Ats}Composer.Compose(...) method
+// in apps/umbraco/Ph.Import.Ats/{Ats}/{Ats}Composer.cs.
+//
+// The matching `IAtsProviderComposer` is the ONLY place ATS-specific EasyApply services
+// should be registered (per Ph.EasyApply/AGENTS.md). Do NOT add a new composer
+// in Ph.EasyApply, and do NOT add a project reference from Ph.EasyApply to Ph.Ats.{Ats}.
+//
+// You will also need these usings on the composer file:
+//   using Ph.Ats.{Ats}.EasyApply;
+//   using Ph.EasyApply.Abstractions.Services;
+//   using Ph.Import.Ats.{Ats}.EasyApply;
+
+            // --- EasyApply registrations ---
+            builder.Services.AddTransient<{Ats}ApplicationFormBuilder>();
+            builder.Services.AddTransient<{Ats}ApplicationSubmissionMapper>();
+            builder.Services.AddTransient<IApplicationProviderAdapter, {Ats}ApplicationProviderAdapter>();
+            builder.Services.AddTransient<IApplicationFormSource, {Ats}{DirectOrAzure}ApplicationFormSource>();

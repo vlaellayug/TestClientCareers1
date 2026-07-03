@@ -1,0 +1,104 @@
+// === DIRECT VARIANT ===
+// Use when the form data is fetched live from the ATS API at request time.
+// Mirror: Ph.Import.Ats.Greenhouse.EasyApply.GreenhouseDirectApplicationFormSource
+// Lives in: Ph.Import.Ats/{Ats}/EasyApply/{Ats}DirectApplicationFormSource.cs
+
+using Ph.Ats.{Ats}.Services;
+using Ph.BasePackage.Configuration;
+using Ph.EasyApply.Abstractions.Models;
+using Ph.EasyApply.Abstractions.Services;
+
+namespace Ph.Import.Ats.{Ats}.EasyApply
+{
+    /// <summary>
+    /// Direct source for {ServiceName} application forms, fetched live from the {ServiceName} API.
+    /// Mirror <c>GreenhouseDirectApplicationFormSource</c> for the worked example.
+    /// </summary>
+    public sealed class {Ats}DirectApplicationFormSource : IApplicationFormSource
+    {
+        private const string PayloadFormat = "{Ats-lower}-job-v1";
+
+        private readonly I{Ats}JobBoardService jobBoardService;
+
+        public {Ats}DirectApplicationFormSource(I{Ats}JobBoardService jobBoardService)
+        {
+            this.jobBoardService = jobBoardService;
+        }
+
+        public ApplicationFormProvider Provider => ApplicationFormProvider.{ApplicationFormProviderEnum};
+
+        public async Task<ApplicationFormSourceData> GetFormSourceDataAsync(ApplicationFormSourceRequest request, CancellationToken ct)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(request.JobId);
+
+            var response = await jobBoardService.GetJob(request.JobId, ct);
+
+            if (!response.Success || response.Model is null)
+            {
+                throw new InvalidOperationException(response.ErrorMessage ?? $"Unable to retrieve {ServiceName} job '{request.JobId}'.");
+            }
+
+            // TODO: populate the rest of ApplicationFormSourceData from the job —
+            // see GreenhouseDirectApplicationFormSource for a worked example.
+            return new ApplicationFormSourceData
+            {
+                Provider = Provider,
+                SourceKind = "direct",
+                LanguageCode = request.LanguageCode,
+                JobId = response.Model.Id,
+                Title = response.Model.Title,
+                PayloadFormat = PayloadFormat
+            };
+        }
+    }
+}
+
+
+// === AZURE VARIANT ===
+// Use when form data is read from the pre-imported Azure Search index instead of live ATS calls.
+// Mirror: Ph.Import.Ats.WorkdayDirect.EasyApply.WorkdayAzureApplicationFormSource
+// Lives in: Ph.Import.Ats/{Ats}/EasyApply/{Ats}AzureApplicationFormSource.cs
+
+using Microsoft.Extensions.Options;
+using Ph.Ats.{Ats};
+using Ph.Azure.Search.Services;
+using Ph.BasePackage.Configuration;
+using Ph.BasePackage.Services;
+using Ph.EasyApply.Abstractions.Models;
+using Ph.Import.Ats.EasyApply;
+using Ph.Jobs.Contracts;
+
+namespace Ph.Import.Ats.{Ats}.EasyApply
+{
+    /// <summary>
+    /// Resolves {ServiceName} application form seed data from Azure Search.
+    /// Mirror <c>WorkdayAzureApplicationFormSource</c>.
+    /// </summary>
+    public sealed class {Ats}AzureApplicationFormSource : AzureJobApplicationFormSourceBase
+    {
+        public {Ats}AzureApplicationFormSource(IValidIdentifierService validIdentifierService, IAzureSearchService azureSearchService, IOptions<{Ats}Config> config)
+            : base(validIdentifierService, azureSearchService)
+        {
+        }
+
+        public override ApplicationFormProvider Provider => ApplicationFormProvider.{ApplicationFormProviderEnum};
+
+        protected override ApplicationFormSourceData BuildSourceData(AzureJob job, string? languageCode)
+        {
+            // TODO: populate ApplicationFormSourceData from the indexed AzureJob.
+            // See WorkdayAzureApplicationFormSource for a worked example (locations, raw questionnaire payload, etc.).
+            return new ApplicationFormSourceData
+            {
+                Provider = Provider,
+                SourceKind = "azure",
+                LanguageCode = languageCode,
+                JobId = job.Id,
+                OriginalId = job.OriginalId,
+                Reference = job.Reference,
+                Title = job.Title,
+                LocationDisplay = job.LocationDisplay,
+                PayloadFormat = "{Ats-lower}-azure-v1"
+            };
+        }
+    }
+}

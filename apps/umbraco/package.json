@@ -1,0 +1,14 @@
+{
+	"name": "umbraco",
+	"version": "0.1.0",
+	"private": true,
+	"description": "HappyDance Umbraco App",
+	"type": "module",
+	"scripts": {
+		"clean": "git clean -xdf .next .cache .turbo dist",
+		"predev": "dotnet build Base-v13.sln /nr:false",
+		"dev": "dotnet run --project Ph.Umbraco.Web --no-build /nr:false",
+		"build": "dotnet build Base-v13.sln /nr:false -v diag"
+	},
+	"dependencies": {}
+}

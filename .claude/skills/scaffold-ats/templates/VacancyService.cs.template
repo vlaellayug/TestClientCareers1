@@ -1,0 +1,28 @@
+using Ph.Ats.{Ats}.Models;
+using Ph.Ats.{Ats}.Services;
+using Ph.BasePackage.Models;
+using Ph.Import.Core.Services;
+
+namespace Ph.Import.Ats.{Ats}
+{
+    /// <summary>
+    /// Fetches new jobs from {ServiceName} for the import pipeline.
+    /// Mirrors <c>Ph.Import.Ats.Greenhouse.GreenhouseVacancyService</c>.
+    /// </summary>
+    public sealed class {Ats}VacancyService : IExternalDataService<{Ats}Job>
+    {
+        private readonly I{Ats}JobBoardService jobBoardService;
+
+        public {Ats}VacancyService(I{Ats}JobBoardService jobBoardService)
+        {
+            this.jobBoardService = jobBoardService;
+        }
+
+        public Task<DataResponse<{Ats}Job>> GetAllNewContentAsync(CancellationToken cancellationToken = default)
+        {
+            // TODO: replace this with the real call. Greenhouse delegates to a JobDataService that
+            // returns DataResponse<GreenhouseJob> wrapping a list of jobs — replicate that shape.
+            throw new NotImplementedException();
+        }
+    }
+}

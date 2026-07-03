@@ -1,0 +1,10 @@
+{
+	"name": "Ph.HeadlessPreview",
+	"version": "1.0.0",
+	"allowPackageTelemetry": false,
+	"javascript": [
+		"~/App_Plugins/Ph.HeadlessPreview/js/headlessPreview.decorator.js",
+		"~/App_Plugins/Ph.HeadlessPreview/js/headlessPreview.service.js",
+		"~/App_Plugins/Ph.HeadlessPreview/js/resources.js"
+	]
+}

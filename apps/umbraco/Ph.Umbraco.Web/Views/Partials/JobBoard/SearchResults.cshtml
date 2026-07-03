@@ -1,0 +1,34 @@
+﻿@using Ph.JobsBoard.Content
+@inherits UmbracoViewPage<JobBoard>
+@*
+    Displays the results of a job search
+*@
+
+<p umb-if="Model.SearchResponse.Criteria.DebugMode">
+    @Model.SearchResponse.DebugInfo
+</p>
+
+@if (Model.SearchResponse.HasResults)
+{
+    <div class="row">
+        <div class="col">
+            <p class="job-count">@Html.Raw(Umbraco.Dictionary("Showing Pagination").Replace("{number}", Model.SearchResponse.PagedResults.GetResultFormattedString(Umbraco.Dictionary("To"), Umbraco.Dictionary("Of"), Umbraco.Dictionary("No Matches")).ToString()))</p>
+        </div>
+    </div>
+
+
+    <div class="grid job-listing" id="js-job-search-results" data-results="@Model.SearchResponse.TotalCount">
+        @foreach (var job in Model.SearchResponse.PagedResults.CurrentItems)
+        {
+            <partial name="JobBoard/JobSummaryCard" model="@job" />
+        }
+    </div>
+
+    <pagination paging="@Model.SearchResponse.PagedResults" anchor="results" no-follow="true"></pagination>
+}
+else
+{
+    <div class="grid job-listing cms-content">
+        @Model.NoResultsMessage
+    </div>
+}

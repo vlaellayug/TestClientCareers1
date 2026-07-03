@@ -1,0 +1,226 @@
+﻿<div ng-controller="Ph.Init.Variations.Controller as vm" class="ph-init">
+
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+
+        <div class="umb-pane">
+
+            <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon icon-page-add"></span> Page Variants</h1>
+                    <p>Used for creating default pages and cloning page language variants etc.</p>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-show="vm.alerts.length > 0">
+                <umb-box-header title="Log Output"></umb-box-header>
+                <umb-box-content style="max-height:500px; overflow-y: scroll">
+                    <div class="alert alert-{{a.alertType | lowercase}}" ng-repeat="a in vm.alerts">{{a.message}}</div>
+                </umb-box-content>
+                <umb-box-content>
+                    <umb-button action="vm.clearLog()"
+                                type="button"
+                                button-style="action"
+                                state="init"
+                                label="Clear Alert Log"
+                                disabled="!vm.alerts">
+                    </umb-button>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-header title="Create Default Page Variations"></umb-box-header>
+                <umb-box-content>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Options</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>
+                                        Creates the default pages for a site for every language variation where they are currently missing.<br />
+                                        It does this by copying the default language content and uses this to create variations for every missing language.<br />
+                                        By default if content already exists it is left, but you can opt to overwrite.<br />
+                                        You can also choose whether to auto-translate simple text properties (this is disabled by default and when enabled will slow the process).
+                                    </p>
+                                </td>
+                                <td>
+
+                                    <umb-toggle checked="vm.defaultOverwriteChecked"
+                                                on-click="vm.toggleDefaultOverwrite()"
+                                                show-labels="true"
+                                                label-position="right"
+                                                label-on="Overwrite values"
+                                                label-off="Preserve values">
+                                    </umb-toggle>
+
+                                    <br />
+
+                                    <umb-toggle checked="vm.defaultTranslateChecked"
+                                                disabled="vm.loading"
+                                                on-click="vm.toggleDefaultTranlsate()"
+                                                show-labels="true"
+                                                label-position="right"
+                                                label-on="Auto translate"
+                                                label-off="Do not translate">
+                                    </umb-toggle>
+
+                                </td>
+                                <td>
+                                    <umb-button action="vm.createDefaultVariations()"
+                                                type="button"
+                                                button-style="action"
+                                                state="vm.defaultButtonState"
+                                                label="Run"
+                                                disabled="vm.defaultButtonState === 'busy'">
+                                    </umb-button>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box>
+                <umb-box-header title="Create Other Page Variations"></umb-box-header>
+                <umb-box-content>
+
+                    <p>This will create variations for all missing pages of the given type using the selected options (below).</p>
+
+                    <table class="table">
+                        <tr>
+                            <td>
+                                <umb-toggle checked="vm.variationOverwriteChecked"
+                                            on-click="vm.toggleVariationOverwrite()"
+                                            show-labels="true"
+                                            label-position="right"
+                                            label-on="Overwrite existing values"
+                                            label-off="Preserve existing values">
+                                </umb-toggle>
+                            </td>
+                            <td>
+                                <umb-toggle checked="vm.variationTranslateChecked"
+                                            on-click="vm.toggleVariationTranlsate()"
+                                            show-labels="true"
+                                            label-position="right"
+                                            label-on="Auto translate"
+                                            label-off="Do not translate">
+                                </umb-toggle>
+                            </td>
+                            <td>
+                                <umb-toggle checked="vm.variationOnlyMandatoryChecked"
+                                            disabled="vm.disabled"
+                                            on-click="vm.toggleVariationOnlyMandatory()"
+                                            show-labels="true"
+                                            label-position="right"
+                                            label-on="Only mandatory"
+                                            label-off="All properties">
+                                </umb-toggle>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <p>Creates variations for all Team pages</p>
+                                </td>
+                                <td>
+                                    <umb-button action="vm.createPageVariations('team')"
+                                                type="button"
+                                                button-style="action"
+                                                state="vm.teamButtonState"
+                                                label="Create Team Variations"
+                                                disabled="vm.teamButtonState === 'busy'">
+                                    </umb-button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <p>Creates variations for all Location pages</p>
+                                </td>
+                                <td>
+                                    <umb-button action="vm.createPageVariations('location')"
+                                                type="button"
+                                                button-style="action"
+                                                state="vm.locationButtonState"
+                                                label="Create Location Variations"
+                                                disabled="vm.locationButtonState === 'busy'">
+                                    </umb-button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <p>Creates variations for all Blog pages</p>
+                                </td>
+                                <td>
+                                    <umb-button action="vm.createPageVariations('blog')"
+                                                type="button"
+                                                button-style="action"
+                                                state="vm.blogButtonState"
+                                                label="Create Blog Variations"
+                                                disabled="vm.blogButtonState === 'busy'">
+                                    </umb-button>
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <p>Creates variations for all Widget elements</p>
+                                </td>
+                                <td>
+                                    <umb-button action="vm.createPageVariations('widgets')"
+                                                type="button"
+                                                button-style="action"
+                                                state="vm.widgetsButtonState"
+                                                label="Create Widget Variations"
+                                                disabled="vm.widgetsButtonState === 'busy'">
+                                    </umb-button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <p>Create custom page variations by doctype alias</p>
+                                </td>
+                                <td>
+                                    <input type="text" ng-model="vm.doctypeAlias" placeholder="Enter alias" /><br />
+                                    <umb-button action="vm.createVariationsForAlias()"
+                                                type="button"
+                                                button-style="action"
+                                                state="vm.aliasButtonState"
+                                                label="Create Alias Variations"
+                                                disabled="vm.aliasButtonState === 'busy' || vm.doctypeAlias === ''">
+                                    </umb-button>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </umb-box-content>
+            </umb-box>
+
+            <umb-box ng-show="vm.response">
+                <umb-box-header title="Response"></umb-box-header>
+                <umb-box-content>
+                    <pre style="white-space:pre-wrap; font-family:Consolas, serif">{{vm.response}}</pre>
+                </umb-box-content>
+            </umb-box>
+
+        </div>
+
+    </umb-editor-view>
+</div>

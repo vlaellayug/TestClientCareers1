@@ -1,0 +1,19 @@
+name: Build UAT Umbraco using Build Server
+
+on:
+  workflow_dispatch:
+
+jobs:
+  do-it:
+    uses: HappydanceDev/.github/.github/workflows/build-V10-headless.yml@master
+    with:
+      run_number: ${{ github.run_number }}
+      build_platform: Any CPU
+      build_configuration: UAT
+      environment_name: Staging
+    secrets:
+      solution_name: ${{ secrets.SOLUTION_NAME }}
+      website_name: ${{ secrets.UAT_WEBSITE_NAME }}
+      server_name: ${{ secrets.UAT_SERVER_COMPUTER_NAME }}
+      username: ${{ secrets.UAT_USERNAME }}
+      password: ${{ secrets.UAT_PASSWORD }}

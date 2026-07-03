@@ -1,0 +1,44 @@
+﻿<div ng-controller="Ph.Media.Controller as vm">
+
+    <div class="umb-dialog-body with-footer sort-order">
+
+        <div class="umb-pane">
+
+            <umb-load-indicator ng-show="vm.loading">
+            </umb-load-indicator>
+
+            <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+            <p>This will use an AI vision service to add <strong>alt text</strong> descriptions to all images in your Media library. It will then translate the alt text into all configured languages.</p>
+
+            <p><strong>Note:</strong> You should review the generated text to ensure it is accurate as we cannot guarantee this. If an image already has alt text it will not be overwritten.</p>
+
+            <hr />
+
+            <div class="control-group umb-control-group">
+                <br />
+                <umb-button action="vm.addAltText()"
+                            type="button"
+                            button-style="success"
+                            state="vm.buttonState"
+                            label="Add Alt Text"
+                            size="l"
+                            disabled="vm.buttonState === 'busy'">
+                </umb-button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="umb-dialog-footer btn-toolbar umb-btn-toolbar">
+        <umb-button type="button"
+                    button-style="link"
+                    action="vm.close()"
+                    label-key="general_close">
+        </umb-button>
+    </div>
+
+
+</div>

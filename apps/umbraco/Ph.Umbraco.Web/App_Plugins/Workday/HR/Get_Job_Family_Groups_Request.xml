@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+	<env:Body>
+		<bsvc:Get_Job_Family_Groups_Request xmlns:bsvc="urn:com.workday/bsvc">
+			<bsvc:Response_Filter>
+				<bsvc:Page>{{Page}}</bsvc:Page>
+				<bsvc:Count>{{Count}}</bsvc:Count>
+			</bsvc:Response_Filter>
+			<bsvc:Response_Group>
+				<bsvc:Include_Reference>true</bsvc:Include_Reference>
+				<bsvc:Include_Job_Profile_Info_Data>false</bsvc:Include_Job_Profile_Info_Data>
+			</bsvc:Response_Group>
+		</bsvc:Get_Job_Family_Groups_Request>
+	</env:Body>
+</env:Envelope>

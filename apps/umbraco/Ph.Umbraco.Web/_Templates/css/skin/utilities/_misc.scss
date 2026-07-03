@@ -1,0 +1,168 @@
+/* Table of Contents
+==================================================
+
+    #color-scheme
+    #featured
+    #header content
+
+   ==================================================
+*/
+
+:root {
+    scroll-padding-top: 100px;
+}
+
+//
+// Accessibility: focus-visible styles using 'outline' for WCAG compliance
+//
+
+//links
+a, 
+//buttons
+.btn, button,
+//form fields 
+.form-control, .form-select, select, input, .ts-control,
+//accordion
+.accordion-button, 
+//pagination
+.page-link, .pagination .elipsis span,
+//class name for @extend usage (e.g. swiper controls)
+.focus-outline {
+    &:focus-visible {
+        outline: $input-btn-focus-width solid $input-btn-focus-color;
+        outline-offset: 0;
+
+        //focusing elements on dark background
+        .footer &,
+        .navbar-dark &,
+        .dark &,
+        .cta-banner & {
+            outline: $input-btn-focus-width solid rgba($white, 0.5);    
+        }
+    }
+}
+//misc elements
+.video-control {
+    &:focus-visible {
+        outline: $input-btn-focus-width solid rgba($white, 0.5);
+    }
+}
+
+body {
+    letter-spacing: letter-spacing(base);
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto; //main + footer (header is fixed) if header is fixed on desktop remove the breakpoint and code within
+    grid-template-columns: 100%;
+
+    @include media-breakpoint-up(lg) {
+        grid-template-rows: auto 1fr auto;
+    }
+}
+
+.header-content {
+    margin: 1rem 0;
+}
+
+
+//
+// Layout utility classes
+//
+
+//
+//container right edge
+// Full width container with padding on left to 'mimic' container edge
+// Note: need to take into account base container padding ('$container-padding-x') otherwise the mimicked edge will not line up to the base container's true edge
+//
+.container-right-edge {
+    padding-left: calc((100% - (540px - $container-padding-x)) / 2);
+    @include media-breakpoint-up(md) {
+        padding-left: calc((100% - (720px - $container-padding-x)) / 2);
+    }
+    @include media-breakpoint-up(lg) {
+        padding-left: calc((100% - (960px - $container-padding-x)) / 2);
+    }
+    @include media-breakpoint-up(xl) {
+        padding-left: calc((100% - (1140px - $container-padding-x)) / 2);
+    }
+    @include media-breakpoint-up(xxl) {
+        padding-left: calc((100% - (1320px - $container-padding-x)) / 2);
+    }
+}
+
+//
+//container right edge
+// Full width container with padding on right to 'mimic' container edge
+// Note: need to take into account base container padding ('$container-padding-x') otherwise the mimicked edge will not line up to the base container's true edge
+//
+.container-left-edge {
+    padding-right: calc((100% - (540px - $container-padding-x)) / 2);
+    @include media-breakpoint-up(md) {
+        padding-right: calc((100% - (720px - $container-padding-x)) / 2);
+    }
+    @include media-breakpoint-up(lg) {
+        padding-right: calc((100% - (960px - $container-padding-x)) / 2);
+    }
+    @include media-breakpoint-up(xl) {
+        padding-right: calc((100% - (1140px - $container-padding-x)) / 2);
+    }
+    @include media-breakpoint-up(xxl) {
+        padding-right: calc((100% - (1320px - $container-padding-x)) / 2);
+    }
+}
+
+//UNCOMMENT FOR COLOR-SCHEME SETTINGS
+/*:root {
+    color-scheme: light dark;
+}
+
+//body styles reset for color-scheme to work
+body {
+    color: inherit;
+    background-color: initial;
+}
+
+@media (prefers-color-scheme: dark) {
+    .list-group-item-info {
+        background: $primary;
+    }
+
+    .page-item:not(.active) .page-link, .card-cookie-category, .related-jobs, .form-control, .file-upload, .input-group-text, .form-select, .search-form, .ts-control, .card, .card-job, .list-group-item, .accordion-item, .accordion-button {
+        background-color: transparent !important;
+    }
+
+    .breadcrumb-item::before, .breadcrumb-item.active, .blockquote-footer, .table, .sub-nav .nav-link, .blog-meta time, .form-control::placeholder, .form-control, .input-group-text, .form-select, .ts-control input, .clear-button, .sitemap li a, .list-group-item, .accordion-button {
+        color: $white !important;
+    }
+
+    .job-search {
+        background-color: $dark !important;
+    }
+
+    .tns-nav button:hover, .tns-nav-active {
+        background-color: $white;
+    }
+
+    .card, .card-job, .list-group-item, .accordion-item {
+        border-color: $white !important;
+    }
+
+    .accordion-button {
+        &::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        }
+    }
+
+    .btn-add-job .icon-sprite {
+        &:hover, &:active, &:focus {
+            fill: $white !important;
+            stroke: $white !important;
+        }
+    }
+    .btn-remove-job .icon-sprite {
+        fill: $white !important;
+        stroke: $white !important;
+    }
+}*/
+//COLOR-SCHEME COMMENT ENDS HERE
+

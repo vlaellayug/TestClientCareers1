@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+	<env:Body>
+		<bsvc:Server_Timestamp_Get xmlns:bsvc="urn:com.workday/bsvc"/>
+	</env:Body>
+</env:Envelope>

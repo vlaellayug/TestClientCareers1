@@ -1,0 +1,17 @@
+﻿<div ng-controller="Ph.VideoUrlController">
+
+    <div class="text-input">
+        <input name="videoUrl" type="url" ng-model="inputUrl" ng-blur="urlBlur()" ng-change="urlBlur()" class="umb-property-editor umb-textstring" placeholder="Paste in video URL" maxlength="300" />
+    </div>
+
+    <p style="margin-top:10px" ng-show="valid">
+        <iframe width="300" height="169" ng-src="{{embedUrl}}" frameborder="0" allowfullscreen></iframe>
+    </p>
+    <p style="margin-top:10px" class="text-error" ng-show="!valid && inputUrl">
+        <small>
+            Not a recognised video URL
+            <span ng-if="additionalErrorMessage"> ({{additionalErrorMessage}})</span>
+        </small>
+    </p>
+
+</div>

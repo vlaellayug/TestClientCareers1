@@ -1,0 +1,5 @@
+<Project>
+    <ItemGroup>
+        <None Update="appsettings-schema*.json" Visible="false" />
+    </ItemGroup>
+</Project>

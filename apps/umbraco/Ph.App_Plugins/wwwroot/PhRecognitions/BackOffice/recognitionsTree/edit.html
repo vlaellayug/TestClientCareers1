@@ -1,0 +1,59 @@
+﻿<div ng-controller="Ph.Recognitions.Edit.Controller as vm">
+
+    <form name="recognitionForm" val-form-manager>
+        <umb-editor-view>
+            <umb-editor-header name="'Update Recognition'"
+                               name-locked="true"
+                               hide-alias="true"
+                               hide-description="true"
+                               hide-icon="true">
+            </umb-editor-header>
+
+            <umb-editor-container class="form-horizontal">
+                <umb-box>
+                    <umb-box-header title="Recognition"></umb-box-header>
+
+                    <umb-box-content>
+
+                        <umb-property ng-if="!vm.isLoading" property="property" ng-repeat="property in vm.properties">
+                            <umb-property-editor model="property"></umb-property-editor>
+                        </umb-property>
+
+                        <umb-load-indicator ng-if="vm.isLoading"></umb-load-indicator>
+
+                    </umb-box-content>
+                </umb-box>
+            </umb-editor-container>
+
+            <umb-editor-footer>
+
+                <umb-editor-footer-content-left>
+                    <umb-button action="vm.close()"
+                                type="button"
+                                button-style="link"
+                                shortcut="esc"
+                                label="Back to list">
+                    </umb-button>
+                    <umb-button action="vm.sendEmail()"
+                                type="button"
+                                button-style="info"
+                                label="Send Email"
+                                state="vm.sendEmailButtonState">
+                    </umb-button>
+                </umb-editor-footer-content-left>
+
+                <umb-editor-footer-content-right>                   
+                    <umb-button action="vm.save(model)"
+                                type="button"
+                                button-style="success"
+                                label="Save"
+                                state="vm.saveButtonState">
+                    </umb-button>
+                </umb-editor-footer-content-right>
+
+            </umb-editor-footer>
+
+        </umb-editor-view>
+    </form>
+    
+</div>

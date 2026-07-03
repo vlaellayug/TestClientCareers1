@@ -1,0 +1,26 @@
+﻿<?xml version='1.0' encoding='UTF-8'?>
+<env:Envelope xmlns:env="http://schemas.xmlsoap.org/soap/envelope/">
+	<env:Body>
+		<bsvc:Get_Job_Postings_Request xmlns:bsvc="urn:com.workday/bsvc">
+			<bsvc:Request_Criteria>
+				<bsvc:Show_Only_Active_Job_Postings>true</bsvc:Show_Only_Active_Job_Postings>
+				<bsvc:Show_Only_External_Job_Postings>true</bsvc:Show_Only_External_Job_Postings>
+				<bsvc:Exclude_Future_Job_Postings>false</bsvc:Exclude_Future_Job_Postings>
+				<bsvc:Job_Posting_Site_Reference>
+					<bsvc:ID bsvc:type="Job_Posting_Site_ID">{{Job_Posting_Site_ID}}</bsvc:ID>
+				</bsvc:Job_Posting_Site_Reference>
+			</bsvc:Request_Criteria>
+			<bsvc:Response_Filter>
+				<bsvc:Page>{{Page}}</bsvc:Page>
+				<bsvc:Count>{{Count}}</bsvc:Count>
+			</bsvc:Response_Filter>
+			<bsvc:Response_Group>
+				<bsvc:Include_Reference>false</bsvc:Include_Reference>
+				<bsvc:Include_Job_Requisition_Restrictions_Data>false</bsvc:Include_Job_Requisition_Restrictions_Data>
+				<bsvc:Include_Job_Requisition_Definition_Data>false</bsvc:Include_Job_Requisition_Definition_Data>
+				<bsvc:Include_Qualifications>false</bsvc:Include_Qualifications>
+				<bsvc:Include_Job_Requisition_Attachments>false</bsvc:Include_Job_Requisition_Attachments>
+			</bsvc:Response_Group>
+		</bsvc:Get_Job_Postings_Request>
+	</env:Body>
+</env:Envelope>

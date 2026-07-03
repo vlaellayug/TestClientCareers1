@@ -1,0 +1,165 @@
+/* Table of Contents
+==================================================
+
+   #job side filter
+	#job listing
+	#related jobs
+	#job listing CSS grid layout
+
+   ==================================================
+*/
+
+/* ==========================================================================
+#job side filter
+========================================================================== */
+.search-form-toggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: .75rem 0;
+	width: 100%;
+	font-weight: 700;
+	font-size: 1.25rem;
+	color: $body-color;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	&:focus {
+		outline: none;
+	}
+	&[aria-expanded=true] {
+		.icon-sprite {
+			transform: rotate(180deg);
+		}
+	}
+}
+
+.search-form {
+	position: relative;
+	padding: .5rem 1.5rem;
+	border: $card-border-width solid $card-border-color;
+	background-color: $card-bg;
+	border-radius: $card-border-radius;
+	box-shadow: $card-box-shadow;
+	@include media-breakpoint-up(lg) {
+		margin-bottom: 2rem;
+		padding: 1.5rem;
+	}
+	legend {
+		margin-bottom: 1rem;
+	}
+    .custom-control, .input-group, .select2, select {
+        margin-top: .5rem;
+    }	
+	.clear-filter {	
+		margin: 0 0 .5rem 0;
+		font-size: $font-size-sm;
+		color: $primary;		
+		white-space: nowrap;
+	}
+	.form-check {
+		label {
+			margin-top: 0;
+		}
+	}
+	//tom select clear button
+	.clear-button {
+		background: transparent !important;
+		position: absolute;
+		top: 50%;
+		right: 0;
+		transform: translateY(-55%);
+		font-size: 1.25rem;
+		display: none;
+	}
+	.has-items {
+		.clear-button {
+			display: block;
+		}
+	}
+}
+
+#job-filter {
+	@include media-breakpoint-up(lg) {
+		display: block !important;
+		height: auto !important;
+	}
+	@include media-breakpoint-down(lg) {
+		fieldset {
+			padding-bottom: 1.5rem;
+		}
+	}
+    .btn[type=submit] {
+        margin: 0;
+    }
+}
+
+/* ==========================================================================
+#job listing
+========================================================================== */
+.job-count {
+	font-size: $font-size-sm;
+}
+
+/* ==========================================================================
+#related jobs
+========================================================================== */
+.related-jobs {
+	margin: $grid-gutter-width 0;
+	padding: 1.5rem 1.5rem 0;
+	border: $card-border-width solid $card-border-color;
+	background-color: $card-bg;
+	border-radius: $card-border-radius;
+	.card-job {		
+		margin: 0;
+		
+		.job-meta {
+			margin: 0;
+		}
+	}
+	
+}
+
+/* ==========================================================================
+#job listing CSS grid layout
+========================================================================== */
+
+.jobs-grid-wrapper {
+    display: grid;
+    grid-row-gap: 2rem;
+    grid-column-gap: 0;
+    grid-template-rows: repeat(3, auto);
+    grid-template-columns: 1fr;    
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: 320px 1fr;
+        grid-template-rows: auto 1fr;  
+        grid-row-gap: 0;
+        grid-column-gap: 50px;
+    }  
+
+    .main-col {
+        grid-row: 2;
+        grid-column: 1;
+        margin: 0 !important;
+        @include media-breakpoint-up(lg) {
+            grid-column: 2;
+            grid-row: span 2;
+        }
+    }
+    .sidebar-filter {
+        grid-row: 1;
+        grid-column: 1;
+        @include media-breakpoint-up(lg) {
+            grid-column: 1;
+            grid-row: 1;
+        }
+    }
+    .sidebar-related {
+        grid-row: 3;
+        grid-column: 1;
+        @include media-breakpoint-up(lg) {
+            grid-column: 1;
+            grid-row: 2;
+        }
+    }
+}

@@ -1,0 +1,19 @@
+﻿{
+  "propertyEditors": [
+    {
+      "alias": "Ph.LatLng",
+      "name": "Latitude/Longitude Editor",
+      "icon": "icon-map-location",
+      "group": "Ph.Creative",
+      "editor": {
+        "view": "~/App_Plugins/Ph.LatLng/Ph.LatLng.Editor.html",
+        "valueType": "STRING"
+      },
+      "prevalues": {
+      }
+    }
+  ],
+  "javascript": [
+    "~/App_Plugins/Ph.LatLng/Ph.LatLng.Controller.js"
+  ]
+}

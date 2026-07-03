@@ -1,0 +1,94 @@
+﻿<div ng-controller="Ph.AtsJobSearch.Controller as vm" class="ph-vacancies">
+
+    <umb-editor-view footer="model.infiniteMode" header="false" class="umb-scrollable">
+        <div class="umb-pane">
+
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon icon-search"></span> ATS Job Search <small>{{vm.config.atsName}}</small></h1>
+                    <p>This lets you perform a search against the underlying ATS. The capabilities of this will depend on the ATS and the integration. Keyword searches might only return the top x results. You <em>must</em> supply one of the fields requested below:</p>
+                    <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+                </umb-box-content>
+            </umb-box>
+
+            <form class="form-horizontal" autocomplete="off" ng-submit="vm.submitForm()">
+                <fieldset>
+                    <div class="control-group">
+                        <label class="control-label" for="ats-id">Job ID</label>
+                        <div class="controls">
+                            <input type="text" id="ats-id" placeholder="{{vm.config.atsName}} Id" autocomplete="off" ng-model="vm.search.id" style="min-width:300px" maxlength="64">
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label" for="ats-ref">Reference</label>
+                        <div class="controls">
+                            <input type="text" id="ats-ref" placeholder="ATS Job Code" autocomplete="off" ng-model="vm.search.reference" style="min-width:300px">
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label" for="ats-keyword">Keyword</label>
+                        <div class="controls">
+                            <input type="text" id="ats-keyword" placeholder="Search titles" autocomplete="off" ng-model="vm.search.keyword" style="min-width:300px">
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <div class="controls">
+                            <button class="btn btn-primary" type="submit">Search</button>
+                            <button type="button" class="btn" ng-show="vm.search.id || vm.search.reference || vm.search.keyword || vm.jobs" ng-click="vm.clearForm()" style="margin-left:10px">Clear</button>
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+
+            <div ng-show="vm.jobs">
+                <umb-box>
+                    <umb-box-content>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Title</th>
+                                    <th>Reference</th>
+                                    <th>Location</th>
+                                    <th>Status</th>
+                                    <th>Visibility</th>
+                                    <th>Created</th>
+                                    <th>Updated</th>
+                                </tr>
+                            </thead>
+                            <tr ng-repeat="j in vm.jobs">
+                                <td><a ng-click="vm.openAtsJobDetail(j.id)"><code>{{j.id}}</code></a></td>
+                                <td>{{j.title}}</td>
+                                <td>{{j.reference}}</td>
+                                <td>{{j.location}}</td>
+                                <td>{{j.status}}</td>
+                                <td>{{j.visibility}}</td>
+                                <td>{{j.created}}</td>
+                                <td>{{j.updated}}</td>
+                            </tr>
+                        </table>
+                    </umb-box-content>
+                </umb-box>
+            </div>
+
+            <div ng-repeat="a in vm.alerts">
+                <p class="alert alert-{{a.alertType.toLowerCase()}}">{{a.message}}</p>
+            </div>
+
+        </div>
+
+        <umb-editor-footer ng-if="model.infiniteMode">
+            <umb-editor-footer-content-right>
+                <umb-button type="button"
+                            button-style="link"
+                            label-key="general_close"
+                            shortcut="esc"
+                            action="model.close()">
+                </umb-button>
+            </umb-editor-footer-content-right>
+        </umb-editor-footer>
+
+    </umb-editor-view>
+
+</div>

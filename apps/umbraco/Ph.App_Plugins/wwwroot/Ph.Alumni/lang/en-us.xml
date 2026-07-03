@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language alias="en-us">
+    <area alias="sections">
+        <key alias="alumni">Alumni</key>
+    </area>
+    <area alias="treeHeaders">
+        <key alias="alumniMembers">Members</key>
+    </area>
+</language>

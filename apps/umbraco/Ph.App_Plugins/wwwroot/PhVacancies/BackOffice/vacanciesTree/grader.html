@@ -1,0 +1,206 @@
+﻿<div ng-controller="Ph.JobGrader.Controller as vm" class="ph-vacancies ph-grader">
+
+    <umb-editor-view footer="false" header="false" class="umb-scrollable">
+        <div class="umb-pane">
+
+            <umb-load-indicator ng-show="vm.isLoading"></umb-load-indicator>
+
+            <!-- Header, search box and Go button -->
+            <umb-box>
+                <umb-box-content>
+                    <h1><span class="color-indigo icon icon-dashboard"></span> Job Grader <i class="muted">(beta!)</i></h1>
+                    <p class="muted">Your job content automatically graded! Use the search below to find your vacancies and then click Grade Vacancies to perform the grading.</p>
+
+                    <form class="form-horizontal">
+                        <div class="control-group">
+                            <input type="search" ng-model="vm.searchJobs" class="input-xxlarge" placeholder="Find vacancies to grade..." />
+                            <button type="submit" ng-click="vm.searchVacancies()" class="btn btn-primary">Submit</button>
+                            <button ng-show="vm.searchJobs" type="button" ng-click="vm.clearSearchJobs()" class="btn">Clear</button>
+                        </div>
+                    </form>
+
+                    <umb-button action="vm.gradeJobs()" type="button" button-style="success" size="l" icon="icon-wand" state="vm.graderButtonState" label="Grade Vacancies" disabled="vm.loading"></umb-button>
+
+                </umb-box-content>
+            </umb-box>
+
+            <div class="progress">
+                <div class="bar bar-success" ng-style="{width: vm.progressBar + '%'}"></div>
+            </div>
+
+            <!-- Filters shown after grading -->
+            <umb-box ng-show="vm.hasGrading">
+                <umb-box-content>
+                    <form class="form-inline">
+                        <umb-toggle ng-show="vm.settings.lint"
+                                    on-click="vm.criteria.linter = !vm.criteria.linter"
+                                    checked="vm.criteria.linter" show-labels="true"
+                                    style="float:left; padding-right:30px;"
+                                    label-on="Show content issues"
+                                    label-off="Hide content issues"
+                                    label-position="right">
+                        </umb-toggle>
+
+                        <umb-toggle ng-show="vm.settings.readability"
+                                    on-click="vm.criteria.readability = !vm.criteria.readability"
+                                    checked="vm.criteria.readability"
+                                    style="float: left; padding-right: 30px;"
+                                    show-labels="true"
+                                    label-on="Show readability issues"
+                                    label-off="Hide readability issues"
+                                    label-position="right">
+                        </umb-toggle>
+
+                        <umb-toggle ng-show="vm.settings.genderBias"
+                                    on-click="vm.criteria.gender = !vm.criteria.gender"
+                                    checked="vm.criteria.gender"
+                                    style="float: left; padding-right: 30px;"
+                                    show-labels="true"
+                                    label-on="Show gender bias issues"
+                                    label-off="Hide gender bias issues"
+                                    label-position="right">
+                        </umb-toggle>
+
+                        <umb-toggle ng-show="vm.settings.sentiment"
+                                    on-click="vm.criteria.sentiment = !vm.criteria.sentiment"
+                                    checked="vm.criteria.sentiment"
+                                    style="float: left; padding-right: 30px;"
+                                    show-labels="true"
+                                    label-on="Show sentiment issues"
+                                    label-off="Hide sentiment issues"
+                                    label-position="right">
+                        </umb-toggle>
+                    </form>
+                </umb-box-content>
+            </umb-box>
+
+            <!-- The job vacancies list -->
+            <div ng-show="vm.vacanciesTable">
+                <div>
+                    <div ng-repeat="v in vm.vacancies | filter:vm.filterResults">
+
+                        <umb-box x="{{r = v.grading}}">
+                            <div class="umb-box-header box-opener f">
+                                <h4>
+                                    <a href="{{v.url}}" target="_blank">{{v.title}}</a> <code>{{v.reference}}</code>
+                                </h4>
+                                <div style="float:right">
+                                    <umb-icon icon="icon-umb-content" class="label {{r.linter.result.ragScore}}"></umb-icon>
+                                    <umb-icon icon="icon-book-alt-2" class="label {{r.readability.result.ragScore}}"></umb-icon>
+                                    <umb-icon icon="icon-male-and-female" class="label {{r.genderAnalysis.result.ragScore}}"></umb-icon>
+                                </div>
+                            </div>
+
+                            <umb-box-content ng-show="r">
+
+                                <!-- Content -->
+                                <div ng-show="r.hasLinter" class="contentItem">
+                                    <strong class="label {{r.linter.result.ragScore}}"><umb-icon icon="icon-umb-content"></umb-icon> Description </strong>
+                                    {{r.linter.result.description}}
+                                    <button type="button" class="btn btn-info" ng-show="r.linter.items.length > 0" ng-click="r.linter.open = !r.linter.open" aria-label="Details" title="View details"><span class="icon icon-info"></span></button>
+                                </div>
+
+                                <div id="linter-{{r.id}}" ng-if="r.linter.open">
+                                    <br />
+                                    <table class="table">
+                                        <colgroup>
+                                            <col style="width:15%" />
+                                            <col style="width:80%" />
+                                            <col style="width:5%" />
+                                        </colgroup>
+                                        <thead>
+                                            <tr><th>Severity</th><th>Message</th><th>Line</th></tr>
+                                        </thead>
+                                        <tbody ng-repeat="item in r.linter.items">
+                                            <tr>
+                                                <td><span class="label {{item.severity}}">{{item.severity}}</span></td>
+                                                <td>
+                                                    {{item.message}}
+                                                    <span title="{{item.description}}" class="icon-info"></span>
+                                                </td>
+                                                <td>{{item.line}}</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="3" class="contentLine"><small ng-bind-html="vm.unsafe(item.contentLine)"></small></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- Readability -->
+                                <div ng-show="r.hasReadability" class="contentItem">
+                                    <stong class="label {{r.readability.result.ragScore}}"><umb-icon icon="icon-book-alt-2"></umb-icon> Readabilty </stong>
+                                    {{r.readability.result.description}}
+                                    <button type="button" class="btn btn-info" ng-click="r.readability.open = !r.readability.open" aria-label="Details" title="View details"><span class="icon icon-info"></span></button>
+                                    <div id="readability-{{r.id}}" ng-if="r.readability.open">
+                                        <br />
+                                        <table class="table">
+                                            <thead><tr><th>Grade Level</th><th>Fesch-Kincaid Reading Ease Score</th><th>Words</th><th>Sentences</th><th>Avg. Words per Sentence</th></tr></thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>{{r.readability.fleschKincaid.gradeLevel}}</td>
+                                                    <td>{{r.readability.fleschKincaid.readingEaseScore}}</td>
+                                                    <td>{{r.readability.wordCount}}</td>
+                                                    <td>{{r.readability.sentenceCount}}</td>
+                                                    <td>{{r.readability.averageWordsPerSentence | number:2}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- Gender Analysis -->
+                                <div ng-show="r.hasGenderAnalysis" class="contentItem">
+                                    <strong class="label {{r.genderAnalysis.result.ragScore}}"><umb-icon icon="icon-male-and-female"></umb-icon> Gender Bias </strong>
+                                    {{r.genderAnalysis.result.description}}
+                                    <button type="button" class="btn btn-info" ng-show="r.genderAnalysis.feminineWordCount > 0 || r.genderAnalysis.masculineWordCount > 0" ng-click="r.genderAnalysis.open=!r.genderAnalysis.open" aria-label="Details" title="View details"><span class="icon icon-info"></span></button>
+                                </div>
+                                <div id="gender-{{r.id}}" ng-if="r.genderAnalysis.open">
+                                    <br />
+                                    <table class="table">
+                                        <colgroup>
+                                            <col style="width:20%" />
+                                            <col style="width:80%" />
+                                        </colgroup>
+                                        <tbody>
+                                            <tr ng-show="r.genderAnalysis.masculineWordCount > 0">
+                                                <th>Masculine Coded Words</th>
+                                                <td>{{ r.genderAnalysis.masculineWords.join(", ") }}</td>
+                                                <td><a class="btn" href="https://gender-decoder.katmatfield.com/about" target="_blank" title="Read more (opens in a new window)"><umb-icon icon="icon-help-alt"></umb-icon></a></td>
+                                            </tr>
+                                            <tr ng-show="r.genderAnalysis.feminineWordCount > 0">
+                                                <th>Feminine Coded Words</th>
+                                                <td>{{ r.genderAnalysis.feminineWords.join(", ") }}</td>
+                                                <td><a class="btn" href="https://gender-decoder.katmatfield.com/about" target="_blank" title="Read more (opens in a new window)"><umb-icon icon="icon-help-alt"></umb-icon></a></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- Sentiment -->
+                                <div ng-show="r.hasSentiment" class="contentItem">
+                                    <strong class="label {{r.sentiment.result.ragScore}}"><umb-icon icon="icon-smiley"></umb-icon> Sentiment </strong>
+                                    <div>
+                                        {{r.sentiment.result.description}} ({{r.sentiment.percent}}% positive)
+                                    </div>
+                                </div>
+                            </umb-box-content>
+                        </umb-box>
+                    </div>
+
+                    <div class="pagination pagination-centered" aria-label="Pagination">
+                        <umb-pagination page-number="vm.currentPage"
+                                        total-pages="vm.totalPages"
+                                        on-next="vm.nextPage"
+                                        on-prev="vm.prevPage"
+                                        on-go-to-page="vm.setPage">
+                        </umb-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </umb-editor-view>
+
+</div>
+

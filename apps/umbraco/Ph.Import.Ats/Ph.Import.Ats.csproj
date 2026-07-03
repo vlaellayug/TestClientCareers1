@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<PackageReference Include="Umbraco.Cms" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Ph.Ats.MockAts\Ph.Ats.MockAts.csproj" />
+		<ProjectReference Include="..\Ph.Ats.SuccessFactors\Ph.Ats.SuccessFactors.csproj" />
+		<ProjectReference Include="..\Ph.Ats.WorkdayDirect\Ph.Ats.WorkdayDirect.csproj" />
+		<ProjectReference Include="..\Ph.Azure.Import\Ph.Azure.Import.csproj" />
+		<ProjectReference Include="..\Ph.Ats.Ashby\Ph.Ats.Ashby.csproj" />
+		<ProjectReference Include="..\Ph.Ats.Greenhouse\Ph.Ats.Greenhouse.csproj" />
+		<ProjectReference Include="..\Ph.Ats.Icims\Ph.Ats.Icims.csproj" />
+		<ProjectReference Include="..\Ph.Ats.Lever\Ph.Ats.Lever.csproj" />
+		<ProjectReference Include="..\Ph.Gts.Api\Ph.Gts.Api.csproj" />
+		<ProjectReference Include="..\Ph.Gts.Import\Ph.Gts.Import.csproj" />
+		<ProjectReference Include="..\Ph.Geocoding\Ph.Geocoding.csproj" />
+		<ProjectReference Include="..\Ph.JobsBoard\Ph.JobsBoard.csproj" />
+		<ProjectReference Include="..\Ph.Modules\Ph.Modules.csproj" />
+		<ProjectReference Include="..\Ph.Ats.SmartRecruiters\Ph.Ats.SmartRecruiters.csproj" />
+		<ProjectReference Include="..\Ph.Ats.Workday\Ph.Ats.Workday.csproj" />
+	</ItemGroup>
+</Project>
