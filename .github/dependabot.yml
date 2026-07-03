@@ -11,7 +11,7 @@ updates:
     registries:
       - github-happydance
     schedule:
-      interval: "weekly"
+      interval: "daily"
     allow:
       # Scoped deliberately: Base's other real dependencies (Umbraco, Azure
       # SDKs, etc.) stay off Dependabot's radar until there's a policy for
