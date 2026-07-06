@@ -10,9 +10,12 @@
       },
       "HappyDance.ContentBlocks": {
         "type": "Direct",
-        "requested": "[1.0.0, )",
-        "resolved": "1.0.0",
-        "contentHash": "jYzXEe7BMI2Xz35XoNFXUTh4kN75SoD7M0yAE2hAFoleU5MG4VBK1yMTJFfF0htWueDFv8qeaH6ysAh48KqVlw=="
+        "requested": "[2.0.0, )",
+        "resolved": "2.0.0",
+        "contentHash": "VDRGnPv0GfKzMtA1XaE0L3eq3gcbo7aGHlbvAB+iLrd9VErRxosL0InG2jqL5tvgftVz9uDh7jl/F5VCYLaPVg==",
+        "dependencies": {
+          "Umbraco.Cms": "13.14.0"
+        }
       },
       "Microsoft.AspNetCore.Mvc.Testing": {
         "type": "Direct",
