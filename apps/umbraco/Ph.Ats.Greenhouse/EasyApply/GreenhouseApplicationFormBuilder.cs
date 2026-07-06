@@ -1001,7 +1001,7 @@ namespace Ph.Ats.Greenhouse.EasyApply
             }
 
             return string.Join(' ',
-                value.Split(['-', '_', ' '], StringSplitOptions.RemoveEmptyEntries)
+                value.Split(new[] { '-', '_', ' ' }, StringSplitOptions.RemoveEmptyEntries)
                     .Select(part => char.ToUpperInvariant(part[0]) + part[1..].ToLowerInvariant()));
         }
 
