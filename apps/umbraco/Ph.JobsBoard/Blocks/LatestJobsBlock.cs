@@ -6,6 +6,7 @@ using Ph.ContentApi.Contracts;
 using Ph.ContentApi.Contracts.Extensions;
 using Ph.ContentApi.Contracts.Models;
 using Ph.JobsBoard.Content;
+using Ph.ContentBlocks;
 using Ph.Modules.Blocks;
 using Umbraco.Cms.Core.Dictionary;
 using Umbraco.Cms.Core.Models;

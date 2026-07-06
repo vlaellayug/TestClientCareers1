@@ -2,6 +2,15 @@
   "version": 2,
   "dependencies": {
     "net8.0": {
+      "HappyDance.ContentBlocks": {
+        "type": "Direct",
+        "requested": "[2.0.0, )",
+        "resolved": "2.0.0",
+        "contentHash": "VDRGnPv0GfKzMtA1XaE0L3eq3gcbo7aGHlbvAB+iLrd9VErRxosL0InG2jqL5tvgftVz9uDh7jl/F5VCYLaPVg==",
+        "dependencies": {
+          "Umbraco.Cms": "13.14.0"
+        }
+      },
       "Microsoft.Extensions.Http": {
         "type": "Direct",
         "requested": "[8.0.1, )",
@@ -3095,6 +3104,7 @@
       "ph.basepackage": {
         "type": "Project",
         "dependencies": {
+          "HappyDance.ContentBlocks": "[2.0.0, )",
           "Microsoft.Azure.Core.Spatial": "[1.2.0-beta.1, )",
           "Ph.Video": "[1.0.0, )",
           "Schema.NET.Pending": "[13.0.0, )",
@@ -3123,6 +3133,7 @@
       "ph.contentapi.contracts": {
         "type": "Project",
         "dependencies": {
+          "HappyDance.ContentBlocks": "[2.0.0, )",
           "Ph.BasePackage": "[1.0.0, )",
           "Umbraco.Cms": "[13.14.0, )"
         }
@@ -3217,6 +3228,7 @@
       "ph.video": {
         "type": "Project",
         "dependencies": {
+          "HappyDance.ContentBlocks": "[2.0.0, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.3, )",
           "Umbraco.Cms": "[13.14.0, )"
         }

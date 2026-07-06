@@ -1,4 +1,5 @@
-﻿using Ph.Modules.Blocks.Elements;
+﻿using Ph.ContentBlocks.Elements;
+using Ph.Modules.Blocks.Elements;
 using Ph.Modules.Extensions;
 using Umbraco.Cms.Core.Models.Blocks;
 using Umbraco.Cms.Core.Models.PublishedContent;

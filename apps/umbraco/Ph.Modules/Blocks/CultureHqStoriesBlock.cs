@@ -3,6 +3,9 @@ using Ph.BasePackage.Core;
 using Ph.ContentApi.Contracts.Models.CultureHq;
 using Umbraco.Cms.Core.Models.PublishedContent;
 
+using Ph.ContentBlocks;
+using Ph.ContentBlocks.Elements;
+
 namespace Ph.Modules.Blocks
 {
     /// <summary>

@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Ph.BasePackage.Core;
 using Ph.ContentApi.Contracts.Attributes;
+using Ph.ContentBlocks.Elements;
 using Ph.Modules.Blocks.Elements;
 using Umbraco.Cms.Core.Models;
 using Umbraco.Cms.Core.Models.PublishedContent;

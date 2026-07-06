@@ -7,6 +7,9 @@ using Umbraco.Cms.Core.Models;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.Strings;
 
+using Ph.ContentBlocks;
+using Ph.ContentBlocks.Elements;
+
 namespace Ph.Modules.Blocks.ContentRepository
 {
     [PublishedModel("itemTestimonialCard")]

@@ -3,6 +3,9 @@ using Ph.Modules.Locations;
 using Ph.Modules.Teams;
 using Umbraco.Cms.Core.Models.PublishedContent;
 
+using Ph.ContentBlocks;
+using Ph.ContentBlocks.Elements;
+
 namespace Ph.Modules.Blocks.ContentRepository
 {
     [PublishedModel("itemFactCard")]

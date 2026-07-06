@@ -7,6 +7,9 @@ using Ph.Modules.Services;
 using Umbraco.Cms.Core.Models.PublishedContent;
 using Umbraco.Cms.Core.Web;
 
+using Ph.ContentBlocks;
+using Ph.ContentBlocks.Elements;
+
 namespace Ph.Modules.Blocks
 {
     /// <summary>

@@ -1,8 +1,12 @@
 using System.ComponentModel.DataAnnotations;
 using Ph.BasePackage.Converters.EnhancedLinkPicker;
 using Ph.BasePackage.Core;
+using Ph.ContentBlocks.ContentRepository;
 using Ph.Modules.Blocks.ContentRepository;
 using Umbraco.Cms.Core.Models.PublishedContent;
+
+using Ph.ContentBlocks;
+using Ph.ContentBlocks.Elements;
 
 namespace Ph.Modules.Blocks
 {

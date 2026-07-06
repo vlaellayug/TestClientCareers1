@@ -47,17 +47,6 @@ namespace Ph.ContentApi.Contracts.Models
     }
 
     /// <summary>
-    /// Route information for content items.
-    /// </summary>
-    public class RouteInfo
-    {
-        /// <summary>
-        /// The URL path for this content item.
-        /// </summary>
-        public string Path { get; set; } = string.Empty;
-    }
-
-    /// <summary>
     /// Culture-specific information for multi-language content.
     /// </summary>
     public class CultureInfo

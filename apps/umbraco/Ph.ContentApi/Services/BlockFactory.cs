@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Ph.ContentBlocks;
 using Ph.Modules.Blocks;
 using Ph.Modules.Blog;
 using System.Collections.Concurrent;

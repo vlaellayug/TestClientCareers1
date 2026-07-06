@@ -1,8 +1,12 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Ph.ContentBlocks.Elements;
 using Ph.Modules.Blocks.Elements;
 using Ph.Modules.Extensions;
 using Umbraco.Cms.Core.Models.PublishedContent;
+
+using Ph.ContentBlocks;
+using Ph.ContentBlocks.Elements;
 
 namespace Ph.Modules.Blocks
 {

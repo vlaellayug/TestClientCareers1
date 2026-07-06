@@ -3,6 +3,7 @@ using Microsoft.Extensions.Hosting;
 using Ph.BasePackage.Core;
 using Ph.Dashboards.Models;
 using Ph.Modules;
+using Ph.ContentBlocks.Elements;
 using Ph.Modules.Blocks.Elements;
 using Ph.Modules.Cookies;
 using Ph.Modules.Services;

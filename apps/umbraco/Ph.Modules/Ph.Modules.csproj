@@ -4,6 +4,7 @@
 		<NoWarn>$(NoWarn);1591;1573</NoWarn>
 	</PropertyGroup>
 	<ItemGroup>
+		<PackageReference Include="HappyDance.ContentBlocks" />
 		<PackageReference Include="Microsoft.Extensions.Http" />
 		<PackageReference Include="Smidge.Nuglify" />
 		<PackageReference Include="Umbraco.Cms" />

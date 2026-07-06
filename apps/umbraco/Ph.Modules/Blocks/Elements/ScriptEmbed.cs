@@ -2,6 +2,9 @@
 using Ph.Modules.Cookies;
 using Umbraco.Cms.Core.Models.PublishedContent;
 
+using Ph.ContentBlocks;
+using Ph.ContentBlocks.Elements;
+
 namespace Ph.Modules.Blocks.Elements
 {
     public class ScriptEmbed : ElementBase

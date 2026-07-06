@@ -1,3 +1,4 @@
+using Ph.ContentBlocks;
 using Ph.Modules.Blocks;
 
 namespace Ph.ContentApi.Services

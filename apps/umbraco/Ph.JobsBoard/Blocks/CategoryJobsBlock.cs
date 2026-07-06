@@ -8,6 +8,7 @@ using Ph.JobsBoard.Content;
 using Ph.JobsBoard.Extensions;
 using Ph.JobsBoard.Search;
 using Ph.Modules;
+using Ph.ContentBlocks;
 using Ph.Modules.Blocks;
 using Umbraco.Cms.Core.Dictionary;
 using Umbraco.Cms.Core.Models;

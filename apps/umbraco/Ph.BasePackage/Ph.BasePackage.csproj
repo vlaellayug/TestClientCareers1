@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<ItemGroup>
+		<PackageReference Include="HappyDance.ContentBlocks" />
 		<PackageReference Include="Microsoft.Azure.Core.Spatial" />
 		<PackageReference Include="Schema.NET.Pending" />
 		<PackageReference Include="Umbraco.Cms" />

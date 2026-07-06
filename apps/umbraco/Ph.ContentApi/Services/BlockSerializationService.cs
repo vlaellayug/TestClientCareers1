@@ -1,5 +1,6 @@
 using Ph.ContentApi.Contracts.Models;
 using Ph.ContentApi.Processing;
+using Ph.ContentBlocks;
 using Ph.Modules.Blocks;
 using Umbraco.Cms.Core.Models.Blocks;
 
