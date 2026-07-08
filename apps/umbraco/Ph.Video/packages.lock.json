@@ -4,9 +4,9 @@
     "net8.0": {
       "HappyDance.ContentBlocks": {
         "type": "Direct",
-        "requested": "[2.0.0, )",
-        "resolved": "2.0.0",
-        "contentHash": "VDRGnPv0GfKzMtA1XaE0L3eq3gcbo7aGHlbvAB+iLrd9VErRxosL0InG2jqL5tvgftVz9uDh7jl/F5VCYLaPVg==",
+        "requested": "[2.0.1, )",
+        "resolved": "2.0.1",
+        "contentHash": "p8eWyn61TiPm1S6fQJeZF0dH5MYkxOdTodSnhc4EmPeaGCs8++GOB1YfP/vkGUsyd1A5LthIKIotNRTUz6C4yA==",
         "dependencies": {
           "Umbraco.Cms": "13.14.0"
         }
